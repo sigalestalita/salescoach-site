@@ -92,6 +92,44 @@ Qual dor do seu time você resolveria primeiro? Chama no direct.
 
 #ServiceAsASoftware #IA #FabricaDeSolucoes #SoftwareSobMedida #NEXA
 
+## LinkedIn · documento (capa B + cards 2 a 6)
+
+Link: https://nexatech.ia.br/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=service-as-software#fabrica
+
+### Curta
+
+O software, por si só, é mais uma ferramenta pro time aprender, alimentar e operar.
+
+O Service-as-a-Software inverte isso: a tecnologia assume o trabalho e entrega o resultado de ponta a ponta. É isso que a NEXA constrói, sob medida.
+
+Conheça a fábrica de soluções da NEXA: https://nexatech.ia.br/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=service-as-software#fabrica
+
+#ServiceAsASoftware #InteligenciaArtificial #Tecnologia
+
+### Longa
+
+Por 20 anos, as empresas compraram ferramenta.
+
+Licença, implantação, treinamento, integração. E no fim o trabalho continuou na mesa do time: alimentando sistema, copiando dado de um lugar pro outro, cobrindo buraco com planilha.
+
+O software, por si só, é mais uma demanda entre todas as outras do dia a dia.
+
+A virada já tem data. Até 2028, um terço dos softwares corporativos vai ter IA agêntica, aquela que executa a tarefa em vez de só ajudar a fazer. Em 2024, eram menos de 1% (Gartner).
+
+É aí que entra o Service-as-a-Software:
+→ em vez de o time operar o software, o software opera pelo time;
+→ em vez de pagar por acesso a um sistema, você paga pelo resultado;
+→ em vez de uma ferramenta feita pra todo mundo, uma solução feita pro seu processo.
+
+Na NEXA, você paga pela sua dor real resolvida, com IA e tecnologia onde e como realmente fazem sentido. Sob medida, com visão de negócio e gente decidindo o que importa.
+
+Passe o documento pra ver como funciona a nossa fábrica de soluções.
+
+E se a sua empresa tem um processo que ainda depende de planilha, retrabalho e boa vontade, comece por aqui:
+https://nexatech.ia.br/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=service-as-software#fabrica
+
+#ServiceAsASoftware #InteligenciaArtificial #IAAgentica #TransformacaoDigital #NEXA
+
 ---
 
 Fonte do dado (carrossel, card 3, e legenda longa do carrossel): Gartner, comunicado à imprensa de
