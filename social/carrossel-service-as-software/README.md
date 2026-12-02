@@ -24,3 +24,5 @@ Space Grotesk 300 nos títulos, DM Sans no texto, JetBrains Mono nos rótulos, l
 node render.cjs   # out/carrossel-01.jpg … 06, out/estatico-fluxo.jpg, out/estatico-foto.jpg
 ```
 Legendas em `legenda.md`.
+
+PDF para o LinkedIn (capa = estático B, depois os cards 2 a 6): `python3 linkedin-pdf.py` → `out/nexa-service-as-software-linkedin.pdf`.
