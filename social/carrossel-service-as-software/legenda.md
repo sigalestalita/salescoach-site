@@ -132,42 +132,23 @@ https://nexatech.ia.br/?utm_source=linkedin&utm_medium=organic_social&utm_campai
 
 ## LinkedIn · post pessoal da Talita (compartilhando o post da NEXA)
 
-### Versão principal
+tem uma coisa que me incomoda faz tempo.
 
-a pergunta errada sobre ia nas empresas é "qual ferramenta a gente compra?".
+a gente vive comprando ferramenta pra resolver problema. e quase sempre o problema continua lá, só que agora com um login a mais.
 
-passamos 20 anos comprando acesso. licença, implantação, treinamento, integração. todo sistema novo prometia tirar trabalho do time e, na prática, virava mais uma coisa pra alimentar, conferir e manter.
+eu mesma já fiz isso várias vezes. assinei sistema achando que ia ganhar tempo e, no fim, era eu que trabalhava pra ele: alimentando, conferindo, lembrando o time de usar.
 
-o software, por si só, virou só mais uma demanda no meio de todas as outras.
+quando abri a nexa, eu sabia bem o que eu não queria construir: mais uma ferramenta dessas.
 
-o que tá mudando agora não é a tecnologia ficar mais inteligente. é o valor mudar de lugar: sai do acesso e vai pro resultado.
+eu queria o contrário. tecnologia que pega o trabalho pra si e devolve pronto. que nasce olhando pro processo de verdade da empresa, com toda a bagunça que ele tem, e não de uma lista de funcionalidades.
 
-o gartner projeta que até 2028 um terço dos softwares corporativos vai ter ia agêntica, aquela que executa a tarefa em vez de só ajudar a fazer. em 2024, era menos de 1%.
+foi assim com o sales coach, que nasceu da vontade de nenhuma reunião de venda se perder. foi assim com o atlas, de ouvir de verdade o que o time sente. e é assim que a gente quer trabalhar com cada empresa que chega com uma dor.
 
-isso muda a pergunta que todo gestor deveria se fazer. não é "que ferramenta tá faltando?". é "que trabalho ainda tá na mesa do meu time e não deveria estar?".
+o mercado tá chamando isso de service-as-a-software. eu chamo de parar de vender acesso e começar a entregar resultado.
 
-e muda também o jeito de construir:
-→ começa pelo processo, não pela ferramenta;
-→ ia onde ela resolve de verdade, não em tudo;
-→ gente decidindo o que importa, porque critério não dá pra terceirizar.
+ainda tem muito chão. mas eu prefiro ser cobrada pelo resultado do que pelo número de logins.
 
-na nexa a gente chama isso de service-as-a-software: você paga pela dor resolvida, não pelo acesso a mais um sistema. foi assim, partindo de uma dor real, que nasceram o sales coach e o atlas.
-
-a nexa soltou um carrossel sobre isso, deixo aqui embaixo.
-
-e me conta: qual processo da sua empresa ainda roda na base da planilha, do retrabalho e da boa vontade?
-
-#serviceasasoftware #inteligenciaartificial #lideranca
-
-### Versão curta
-
-passamos 20 anos comprando acesso a software. e o trabalho continuou na mesa do time.
-
-com a ia agêntica, o valor muda de lugar: sai do acesso e vai pro resultado. a pergunta deixa de ser "que ferramenta a gente compra?" e vira "que trabalho a gente tira da mesa do time?".
-
-é isso que a gente constrói na nexa. deixo aqui o carrossel que a gente soltou sobre service-as-a-software. 👇
-
-#serviceasasoftware #inteligenciaartificial
+a nexa soltou um carrossel explicando melhor, deixo aqui embaixo 👇
 
 ---
 
