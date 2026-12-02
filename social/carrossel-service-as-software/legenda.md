@@ -72,19 +72,23 @@ Qual tarefa do seu time você entregaria primeiro? Chama no direct.
 
 ### Curta
 
-O software que trabalha por você. A NEXA constrói. Chama no direct.
+O software que trabalha por você. Na NEXA, você paga pela dor resolvida, não pelo acesso a mais um sistema. Chama no direct.
 
 #ServiceAsASoftware #NEXA
 
 ### Longa
 
-Durante anos, software foi mais uma ferramenta pro time aprender, alimentar e operar.
+O software, por si só, é apenas mais uma ferramenta pro time aprender, alimentar e operar. Mais uma demanda entre todas as outras do dia a dia.
 
-Service-as-a-Software inverte isso: a tecnologia assume o trabalho e entrega o resultado. Você não paga pra ter acesso a um sistema; paga pelo trabalho feito.
+O Service-as-a-Software inverte isso: a tecnologia assume o trabalho e entrega o resultado de ponta a ponta.
 
-É isso que a NEXA constrói, sob medida, pro processo da sua empresa: com visão de negócio, IA na construção e gente decidindo o que importa.
+Você não paga por acesso limitado a um sistema, nem um aluguel altíssimo por algo que nunca vai ser seu.
 
-Qual tarefa do seu time você tiraria da mesa primeiro? Chama no direct.
+Na NEXA, você paga pela sua dor real resolvida, com IA e tecnologia implementadas onde e como realmente fazem sentido.
+
+Sob medida, pro processo da sua empresa: com visão de negócio e gente decidindo o que importa.
+
+Qual dor do seu time você resolveria primeiro? Chama no direct.
 
 #ServiceAsASoftware #IA #FabricaDeSolucoes #SoftwareSobMedida #NEXA
 
