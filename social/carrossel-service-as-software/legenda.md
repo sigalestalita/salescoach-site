@@ -134,40 +134,40 @@ https://nexatech.ia.br/?utm_source=linkedin&utm_medium=organic_social&utm_campai
 
 ### Versão principal
 
-A pergunta errada sobre IA nas empresas é "qual ferramenta a gente compra?".
+a pergunta errada sobre ia nas empresas é "qual ferramenta a gente compra?".
 
-Passamos 20 anos comprando acesso. Licença, implantação, treinamento, integração. Todo sistema novo prometia tirar trabalho do time e, na prática, virava mais uma coisa pra alimentar, conferir e manter.
+passamos 20 anos comprando acesso. licença, implantação, treinamento, integração. todo sistema novo prometia tirar trabalho do time e, na prática, virava mais uma coisa pra alimentar, conferir e manter.
 
-O software, por si só, virou só mais uma demanda no meio de todas as outras.
+o software, por si só, virou só mais uma demanda no meio de todas as outras.
 
-O que tá mudando agora não é a tecnologia ficar mais inteligente. É o valor mudar de lugar: sai do acesso e vai pro resultado.
+o que tá mudando agora não é a tecnologia ficar mais inteligente. é o valor mudar de lugar: sai do acesso e vai pro resultado.
 
-O Gartner projeta que até 2028 um terço dos softwares corporativos vai ter IA agêntica, aquela que executa a tarefa em vez de só ajudar a fazer. Em 2024, era menos de 1%.
+o gartner projeta que até 2028 um terço dos softwares corporativos vai ter ia agêntica, aquela que executa a tarefa em vez de só ajudar a fazer. em 2024, era menos de 1%.
 
-Isso muda a pergunta que todo gestor deveria se fazer. Não é "que ferramenta tá faltando?". É "que trabalho ainda tá na mesa do meu time e não deveria estar?".
+isso muda a pergunta que todo gestor deveria se fazer. não é "que ferramenta tá faltando?". é "que trabalho ainda tá na mesa do meu time e não deveria estar?".
 
-E muda também o jeito de construir:
+e muda também o jeito de construir:
 → começa pelo processo, não pela ferramenta;
-→ IA onde ela resolve de verdade, não em tudo;
+→ ia onde ela resolve de verdade, não em tudo;
 → gente decidindo o que importa, porque critério não dá pra terceirizar.
 
-Na NEXA a gente chama isso de Service-as-a-Software: você paga pela dor resolvida, não pelo acesso a mais um sistema. Foi assim, partindo de uma dor real, que nasceram o Sales Coach e o Atlas.
+na nexa a gente chama isso de service-as-a-software: você paga pela dor resolvida, não pelo acesso a mais um sistema. foi assim, partindo de uma dor real, que nasceram o sales coach e o atlas.
 
-A NEXA soltou um carrossel sobre isso, deixo aqui embaixo.
+a nexa soltou um carrossel sobre isso, deixo aqui embaixo.
 
-E me conta: qual processo da sua empresa ainda roda na base da planilha, do retrabalho e da boa vontade?
+e me conta: qual processo da sua empresa ainda roda na base da planilha, do retrabalho e da boa vontade?
 
-#ServiceAsASoftware #InteligenciaArtificial #Lideranca
+#serviceasasoftware #inteligenciaartificial #lideranca
 
 ### Versão curta
 
-Passamos 20 anos comprando acesso a software. E o trabalho continuou na mesa do time.
+passamos 20 anos comprando acesso a software. e o trabalho continuou na mesa do time.
 
-Com a IA agêntica, o valor muda de lugar: sai do acesso e vai pro resultado. A pergunta deixa de ser "que ferramenta a gente compra?" e vira "que trabalho a gente tira da mesa do time?".
+com a ia agêntica, o valor muda de lugar: sai do acesso e vai pro resultado. a pergunta deixa de ser "que ferramenta a gente compra?" e vira "que trabalho a gente tira da mesa do time?".
 
-É isso que a gente constrói na NEXA. Deixo aqui o carrossel que a gente soltou sobre Service-as-a-Software. 👇
+é isso que a gente constrói na nexa. deixo aqui o carrossel que a gente soltou sobre service-as-a-software. 👇
 
-#ServiceAsASoftware #InteligenciaArtificial
+#serviceasasoftware #inteligenciaartificial
 
 ---
 
