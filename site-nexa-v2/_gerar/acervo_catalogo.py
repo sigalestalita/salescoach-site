@@ -37,6 +37,13 @@ add(dict(id='destaque-fabrica', titulo='Destaque · Fábrica de soluções', pro
          pasta=S + 'instagram-nexa/destaques', capa=S + 'instagram-nexa/jpg/capas/c9-fabrica.jpg',
          telas=[S + 'instagram-nexa/jpg/stories/d9-*.jpg'], medida='9:16 · 6 stories', serie='Destaques do perfil',
          texto=_sec('instagram-nexa/destaques/roteiro.md', '## 9 · Fábrica')))
+add(dict(id='service-as-software', titulo='Você não precisa de mais um software (Service-as-a-Software)', produto='nexa', editoria='Conteúdo', formato='Carrossel',
+         pasta=S + 'carrossel-service-as-software', telas=[S + 'carrossel-service-as-software/out/carrossel-*.jpg'], medida='4:5 · 6 telas',
+         legenda=_sec('carrossel-service-as-software/legenda.md', '## Carrossel'), serie='Fábrica de soluções'))
+add(dict(id='service-as-software-estaticos', titulo='Fluxograma honesto e "E se o software trabalhasse pra você?"', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'carrossel-service-as-software', telas=[S + 'carrossel-service-as-software/out/estatico-*.jpg'], medida='4:5 · 2 peças',
+         legenda=_arq('carrossel-service-as-software/legenda.md'), serie='Fábrica de soluções',
+         nota='Dois estáticos alternativos: o fluxograma é o principal; o da foto, a opção mais direta.'))
 
 # Série editorial na pegada do @nowdays (social/serie-nowdays)
 NOWDAYS = [

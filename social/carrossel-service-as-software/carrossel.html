@@ -1,0 +1,109 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>NEXA · Service-as-a-Software (carrossel)</title>
+<link rel="stylesheet" href="nexa-fonts.css">
+<style>
+/* Identidade NEXA, versão light: osso, tinta, oliva e lima; Space Grotesk 300 nos títulos,
+   DM Sans no texto e JetBrains Mono nos rótulos. Estética: degradê claro para lima, foto P&B
+   granulada em pílula, título grande e fonte do dado na arte. */
+:root{--osso:#f3f4ee;--osso2:#e8eae1;--tinta:#10120e;--dim:#4f5547;--dim2:#7a8070;--oliva:#587406;--lima:#d4f969;--linha:rgba(16,18,14,.16);
+  --display:'Space Grotesk',sans-serif;--body:'DM Sans',sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#999;font-family:var(--body);color:var(--tinta);-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px;
+  background:linear-gradient(180deg,var(--osso) 0%,#f1f3e8 42%,#e6f4b4 74%,var(--lima) 100%)}
+.slide.forte{background:linear-gradient(180deg,var(--osso) 0%,#eef2dc 36%,#dcf38a 72%,var(--lima) 100%)}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.topo{position:absolute;top:70px;left:78px;right:78px;display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.topo img{height:22px;width:auto;display:block}
+.pilula{position:absolute;border-radius:999px;overflow:hidden;background:#222}
+.pilula img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.95)}
+.pilula::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.t{position:absolute;left:78px;right:78px;font-family:var(--display);font-weight:300;letter-spacing:-.045em;line-height:1.02}
+.ol{color:var(--oliva)}
+.rot{font-family:var(--mono);font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.fonte{position:absolute;left:78px;right:78px;bottom:70px;font-family:var(--mono);font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta);opacity:.75;line-height:1.5}
+.seta{position:absolute;right:78px;bottom:66px;font-family:var(--mono);font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta)}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--linha);font-size:33px;letter-spacing:-.015em;line-height:1.2}
+.linha span:first-child{color:var(--dim2)}
+.linha span:last-child{font-weight:500}
+.passo{display:grid;grid-template-columns:100px 1fr;padding:28px 0;border-top:1px solid rgba(16,18,14,.55)}
+.passo .n{font-family:var(--mono);font-size:19px;letter-spacing:.2em;padding-top:12px;color:var(--oliva)}
+.passo .nome{font-family:var(--display);font-weight:400;font-size:44px;letter-spacing:-.035em}
+.passo .d{font-size:29px;line-height:1.3;margin-top:6px;color:var(--dim)}
+</style></head><body>
+
+<!-- 1. Capa -->
+<section class="slide">
+  <div class="topo"><img src="img/nexa.svg" alt="NEXA"><span>Service-as-a-Software</span></div>
+  <div class="pilula" style="left:78px;top:180px;width:924px;height:430px"><img src="img/foto-cabeca.jpg" style="object-position:50% 62%"></div>
+  <h1 class="t" style="top:660px;font-size:96px">Você não precisa de mais um software. <span class="ol">Precisa do problema resolvido.</span></h1>
+  <div class="seta">arrasta →</div>
+</section>
+
+<!-- 2. O jeito antigo -->
+<section class="slide">
+  <div class="topo"><img src="img/nexa.svg" alt="NEXA"><span>02 / 06</span></div>
+  <h2 class="t" style="top:180px;font-size:88px">Nos últimos 20 anos, sua empresa comprou ferramenta.</h2>
+  <div class="rot" style="position:absolute;left:78px;top:540px;font-size:27px;line-height:2;color:var(--tinta)">
+    + licença<br>+ implantação<br>+ treinamento<br>+ integração<br>+ mais uma aba aberta
+  </div>
+  <div class="pilula" style="right:78px;top:500px;width:350px;height:520px"><img src="img/foto-silhueta.jpg" style="object-position:55% 40%"></div>
+  <h2 class="t" style="top:1090px;font-size:64px">E o trabalho continuou<br><span style="font-weight:500">com o seu time.</span></h2>
+</section>
+
+<!-- 3. Dado -->
+<section class="slide forte">
+  <div class="topo"><img src="img/nexa.svg" alt="NEXA"><span>03 / 06</span></div>
+  <h2 class="t" style="top:180px;font-size:72px">A virada já tem data.</h2>
+  <div style="position:absolute;left:78px;top:320px;width:470px">
+    <div style="font-family:var(--display);font-weight:300;font-size:250px;letter-spacing:-.07em;line-height:1">33%</div>
+    <p style="font-size:32px;line-height:1.3;margin-top:14px">dos softwares corporativos vão ter <b style="font-weight:500">IA agêntica</b> até 2028.</p>
+  </div>
+  <div style="position:absolute;left:590px;top:320px;width:420px">
+    <div style="font-family:var(--display);font-weight:300;font-size:250px;letter-spacing:-.07em;line-height:1;color:transparent;-webkit-text-stroke:2px var(--oliva)">&lt;1%</div>
+    <p style="font-size:32px;line-height:1.3;margin-top:14px;color:var(--dim)">era o número em 2024.</p>
+  </div>
+  <p class="t" style="top:1000px;font-size:52px;border-top:1px solid var(--tinta);padding-top:34px">IA agêntica é software que executa a tarefa, não só ajuda a fazer.</p>
+  <div class="fonte">Fonte: Gartner, comunicado à imprensa, jun. 2025.</div>
+</section>
+
+<!-- 4. Comparação -->
+<section class="slide">
+  <div class="topo"><img src="img/nexa.svg" alt="NEXA"><span>04 / 06</span></div>
+  <h2 class="t" style="top:180px;font-size:80px">SaaS vendia acesso.<br><span class="ol">Service-as-a-Software entrega o trabalho feito.</span></h2>
+  <div style="position:absolute;left:78px;right:78px;top:590px">
+    <div class="rot" style="display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-bottom:18px;border-bottom:1.5px solid var(--tinta)">
+      <span>SaaS</span><span style="color:var(--oliva)">Service-as-a-Software</span></div>
+    <div class="linha"><span>Você opera o software</span><span>O software opera por você</span></div>
+    <div class="linha"><span>Paga pela licença</span><span>Paga pelo resultado</span></div>
+    <div class="linha"><span>Feito pra todo mundo</span><span>Feito pro seu processo</span></div>
+    <div class="linha"><span>Mais uma ferramenta pro time aprender</span><span>Menos trabalho na mesa do time</span></div>
+  </div>
+  <p class="t" style="top:1150px;font-size:50px">A diferença não é a tecnologia.<br>É quem carrega o trabalho.</p>
+</section>
+
+<!-- 5. Fábrica -->
+<section class="slide forte">
+  <div class="topo"><img src="img/nexa.svg" alt="NEXA"><span>05 / 06</span></div>
+  <div class="rot" style="position:absolute;left:78px;top:180px;color:var(--oliva)">Fábrica de soluções NEXA</div>
+  <h2 class="t" style="top:230px;font-size:80px">A gente não vende ferramenta. Constrói a solução.</h2>
+  <div style="position:absolute;left:78px;right:78px;top:540px">
+    <div class="passo"><span class="n">01</span><div><div class="nome">Visão de negócio</div><div class="d">A gente entra no processo, não só na reunião.</div></div></div>
+    <div class="passo"><span class="n">02</span><div><div class="nome">Construção com IA</div><div class="d">Software sob medida, integrado ao que você já usa.</div></div></div>
+    <div class="passo"><span class="n">03</span><div><div class="nome">Critério humano</div><div class="d">A IA acelera. Quem decide é gente.</div></div></div>
+    <div class="passo"><span class="n">04</span><div><div class="nome">Evolução contínua</div><div class="d">A solução acompanha a operação. Não vira legado.</div></div></div>
+  </div>
+</section>
+
+<!-- 6. CTA -->
+<section class="slide">
+  <div class="topo"><img src="img/nexa.svg" alt="NEXA"><span>06 / 06</span></div>
+  <h2 class="t" style="top:180px;font-size:84px">Qual processo da sua empresa ainda depende de planilha, retrabalho e boa vontade?</h2>
+  <div class="pilula" style="left:78px;top:640px;width:924px;height:330px"><img src="img/foto-maos.jpg" style="object-position:60% 55%"></div>
+  <p class="t" style="top:1030px;font-size:54px">Manda no direct. A gente te diz <span style="font-weight:500">se dá pra resolver, e como.</span></p>
+  <div class="fonte">nexa · fábrica de soluções</div>
+</section>
+</body></html>
