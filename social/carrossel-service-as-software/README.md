@@ -8,7 +8,7 @@ Space Grotesk 300 nos títulos, DM Sans no texto, JetBrains Mono nos rótulos, l
 
 | Peça | Arquivo | Estética |
 |---|---|---|
-| Carrossel (6) | `carrossel.html` | degradê osso → lima, foto P&B granulada em pílula, dado com fonte na arte |
+| Carrossel (6) | `carrossel.html` | escuro (tinta com grão), fotos P&B, caixa alta Inter Tight 800 e destaque só em lima, dado com fonte na arte |
 | Estático | `estatico-fluxo.html` | fluxograma em traço de mão (rough.js), quadro final em lima |
 | Estático com foto, versão A | `estatico-foto.html` | pegada @nowdays: foto P&B, caixa alta Inter Tight 800, logo pequeno embaixo |
 | Estático com foto, versão B | `estatico-foto-b.html` | a mesma foto, título que afirma a solução ("A NEXA constrói") e uma linha explicando Service-as-a-Software |
