@@ -18,13 +18,23 @@ Fluxograma honesto pra decidir se você precisa de uma fábrica de soluções. S
 
 #FabricaDeSolucoes #SoftwareSobMedida #NEXA
 
-## Estático · foto (alternativo)
+## Estático · foto, versão A
 
 E se o software trabalhasse pra você, e não o contrário?
 
 Service-as-a-Software é tecnologia que entrega o trabalho feito. A NEXA constrói, sob medida, pro seu processo. Chama no direct.
 
 #ServiceAsASoftware #IA #NEXA
+
+## Estático · foto, versão B
+
+Durante anos, software foi mais uma ferramenta pro time aprender, alimentar e operar.
+
+Service-as-a-Software inverte isso: a tecnologia assume o trabalho e entrega o resultado. É isso que a NEXA constrói, sob medida, pro processo da sua empresa.
+
+Qual tarefa do seu time você tiraria da mesa primeiro? Chama no direct.
+
+#ServiceAsASoftware #IA #FabricaDeSolucoes #NEXA
 
 ---
 

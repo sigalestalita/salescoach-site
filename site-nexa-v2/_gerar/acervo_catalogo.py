@@ -40,10 +40,10 @@ add(dict(id='destaque-fabrica', titulo='Destaque · Fábrica de soluções', pro
 add(dict(id='service-as-software', titulo='Você não precisa de mais um software (Service-as-a-Software)', produto='nexa', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-service-as-software', telas=[S + 'carrossel-service-as-software/out/carrossel-*.jpg'], medida='4:5 · 6 telas',
          legenda=_sec('carrossel-service-as-software/legenda.md', '## Carrossel'), serie='Fábrica de soluções'))
-add(dict(id='service-as-software-estaticos', titulo='Fluxograma honesto e "E se o software trabalhasse pra você?"', produto='nexa', editoria='Conteúdo', formato='Post',
-         pasta=S + 'carrossel-service-as-software', telas=[S + 'carrossel-service-as-software/out/estatico-*.jpg'], medida='4:5 · 2 peças',
+add(dict(id='service-as-software-estaticos', titulo='Fluxograma honesto e estáticos com foto (A e B)', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'carrossel-service-as-software', telas=[S + 'carrossel-service-as-software/out/estatico-*.jpg'], medida='4:5 · 3 peças',
          legenda=_arq('carrossel-service-as-software/legenda.md'), serie='Fábrica de soluções',
-         nota='Dois estáticos alternativos: o fluxograma é o principal; o da foto, a opção mais direta.'))
+         nota='O fluxograma é o estático principal; os dois com foto são alternativas (A pergunta, B afirma a solução).'))
 
 # Série editorial na pegada do @nowdays (social/serie-nowdays)
 NOWDAYS = [

@@ -1,7 +1,7 @@
-// node render.cjs  →  out/carrossel-01.jpg … 06, out/estatico-fluxo.jpg, out/estatico-foto.jpg
+// node render.cjs  →  out/carrossel-01.jpg … 06, out/estatico-fluxo.jpg, out/estatico-foto.jpg, out/estatico-foto-b.jpg
 const { chromium } = require('playwright');
 const path = require('path');
-const pecas = [['carrossel.html', 'carrossel'], ['estatico-fluxo.html', 'estatico-fluxo'], ['estatico-foto.html', 'estatico-foto']];
+const pecas = [['carrossel.html', 'carrossel'], ['estatico-fluxo.html', 'estatico-fluxo'], ['estatico-foto.html', 'estatico-foto'], ['estatico-foto-b.html', 'estatico-foto-b']];
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
