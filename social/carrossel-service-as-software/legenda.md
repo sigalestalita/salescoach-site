@@ -132,23 +132,27 @@ https://nexatech.ia.br/?utm_source=linkedin&utm_medium=organic_social&utm_campai
 
 ## LinkedIn · post pessoal da Talita (compartilhando o post da NEXA)
 
-tem uma coisa que me incomoda faz tempo.
+Texto da Talita, com ajustes pequenos. Ao postar, marcar a página digitando @Nexa: AI & Tech Solutions.
 
-a gente vive comprando ferramenta pra resolver problema. e quase sempre o problema continua lá, só que agora com um login a mais.
+a gente vive alugando ferramenta absurdamente cara no ledo engano de que ela vai resolver o problema, e acaba pagando por um software que entrega menos de 20% de solução real pra dor.
 
-eu mesma já fiz isso várias vezes. assinei sistema achando que ia ganhar tempo e, no fim, era eu que trabalhava pra ele: alimentando, conferindo, lembrando o time de usar.
+e quase sempre o problema continua lá, só que agora com um login e um prejuízo a mais no centro de custos de cada time.
 
-quando abri a nexa, eu sabia bem o que eu não queria construir: mais uma ferramenta dessas.
+eu mesma já fiz isso várias vezes nesses mais de 10 anos no mundo do marketing e growth.
 
-eu queria o contrário. tecnologia que pega o trabalho pra si e devolve pronto. que nasce olhando pro processo de verdade da empresa, com toda a bagunça que ele tem, e não de uma lista de funcionalidades.
+assinei uma quantidade horrível de sistemas achando que ia ganhar tempo e, no fim, era eu que trabalhava pra eles: alimentando, conferindo, lembrando o time de usar.
 
-foi assim com o sales coach, que nasceu da vontade de nenhuma reunião de venda se perder. foi assim com o atlas, de ouvir de verdade o que o time sente. e é assim que a gente quer trabalhar com cada empresa que chega com uma dor.
+quando abri a @Nexa: AI & Tech Solutions, sabia (muito) bem o que eu não queria construir pros nossos clientes: mais uma ferramenta dessas pra tapar buraco e, depois, virar churn por falta de uso.
 
-o mercado tá chamando isso de service-as-a-software. eu chamo de parar de vender acesso e começar a entregar resultado.
+eu queria o contrário.
 
-ainda tem muito chão. mas eu prefiro ser cobrada pelo resultado do que pelo número de logins.
+tecnologia que pega o trabalho pra si e devolve pronto, que já nasce olhando pro processo de verdade das empresas, e não de uma lista de funcionalidades.
 
-a nexa soltou um carrossel explicando melhor, deixo aqui embaixo 👇
+foi assim com o sales coach, que nasceu da vontade de nenhuma reunião de venda se perder. foi assim com o atlas, de ouvir de verdade o que as pessoas têm a dizer. e é assim que a gente quer trabalhar com cada negócio que chega com uma dor pra gente.
+
+o mercado tá chamando isso de service-as-a-software, mas eu chamo de parar de vender acesso e começar a entregar resultado: solução de verdade, de ponta a ponta.
+
+a nexa soltou um carrossel explicando melhor como a gente faz isso com ia agêntica, implementando tecnologia onde faz sentido 👇
 
 ---
 
