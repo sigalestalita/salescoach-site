@@ -2,7 +2,7 @@
 
 Case mais simples da linha Service-as-a-Software, na mesma estética escura de `../carrossel-case-cotacao`.
 Clínica odontológica fictícia e números de um cenário típico; a arte avisa que é ilustrativo nas telas 2 a 5
-e no rodapé do resultado. Fotos com pessoas (recepcionista, paciente, dentista); o crachá do dentista fica desfocado.
+e no rodapé do resultado. Capa com um consultório odontológico atual (cadeira vazia: o paciente que faltou); nas outras telas, fotos com pessoas (recepcionista, paciente, dentista); o crachá do dentista fica desfocado.
 
 1. Capa: 1 em cada 4 pacientes faltava. Como o Service-as-a-Software resolveu.
 2. A dor: 3 dentistas, uma recepcionista confirmando consulta no WhatsApp; horário vazio é dinheiro que não volta.
