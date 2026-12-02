@@ -1,0 +1,130 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>NEXA · Case ilustrativo: 1 em cada 4 pacientes faltava (carrossel)</title>
+<link rel="stylesheet" href="inter.css">
+<link rel="stylesheet" href="nexa-fonts.css">
+<style>
+/* Versão escura, na mesma pegada do estático com foto: fundo tinta com grão,
+   fotos P&B, títulos em caixa alta Inter Tight 800, texto em DM Sans, rótulos
+   em JetBrains Mono e destaque só em lima. Logo NEXA claro. */
+:root{--tinta:#10120e;--osso:#f3f4ee;--dim:rgba(243,244,238,.68);--dim2:rgba(243,244,238,.42);--lima:#d4f969;--linha:rgba(243,244,238,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#666;font-family:'DM Sans',sans-serif;color:var(--osso);-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px;background:var(--tinta)}
+.slide::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.3;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(.62)}
+.veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,18,14,.35) 0%,rgba(16,18,14,0) 28%,rgba(16,18,14,.25) 50%,rgba(16,18,14,.92) 100%)}
+.z{position:absolute;z-index:3}
+.topo{top:66px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,244,238,.8)}
+.topo img{height:22px;display:block}
+.t{left:70px;right:70px;font-family:'Inter Tight',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.92}
+.t em{font-style:normal;color:var(--lima)}
+.pilula{position:absolute;z-index:3;border-radius:999px;overflow:hidden;background:#000}
+.pilula img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(.8)}
+.pilula::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.rot{font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.corpo{font-size:32px;line-height:1.35;color:var(--dim)}
+.corpo b{font-weight:500;color:var(--osso)}
+.pe{left:70px;right:70px;bottom:66px;display:flex;justify-content:space-between;align-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--linha);font-size:32px;letter-spacing:-.01em;line-height:1.22}
+.linha span:first-child{color:var(--dim2);text-decoration:line-through;text-decoration-color:rgba(243,244,238,.25)}
+.linha span:last-child{font-weight:500;color:var(--osso)}
+.passo{display:grid;grid-template-columns:96px 1fr;padding:28px 0;border-top:1px solid var(--linha)}
+.passo .n{font-family:'JetBrains Mono',monospace;font-size:19px;letter-spacing:.2em;padding-top:10px;color:var(--lima)}
+.passo .nome{font-family:'Inter Tight',sans-serif;font-weight:800;text-transform:uppercase;font-size:44px;letter-spacing:-.035em}
+.passo .d{font-size:29px;line-height:1.3;margin-top:6px;color:var(--dim)}
+</style></head><body>
+<style>
+.tab{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--linha);font-size:31px;line-height:1.22;letter-spacing:-.01em}
+.tab span:first-child{color:var(--osso);font-weight:500}
+.tab span:last-child{color:var(--dim)}
+.big{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.06em;line-height:.9}
+</style></head><body>
+</head><body>
+
+<!-- 1. Capa -->
+<section class="slide">
+  <img class="fundo" src="img/foto-cadeiras.jpg" style="object-position:50% 50%">
+  <div class="veu" style="background:linear-gradient(180deg,rgba(16,18,14,.7) 0%,rgba(16,18,14,.1) 22%,rgba(16,18,14,.3) 48%,rgba(16,18,14,.95) 100%)"></div>
+  <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>Case · Service-as-a-Software</span></div>
+  <div class="z" style="left:70px;right:70px;bottom:170px">
+    <h1 class="t" style="position:static;font-size:112px">1 em cada 4 pacientes faltava.</h1>
+    <h2 class="t" style="position:static;font-size:54px;margin-top:30px;color:var(--lima)">Como o Service-as-a-Software resolveu.</h2>
+    <p style="margin-top:64px;font-size:30px;color:rgba(243,244,238,.82)">Case ilustrativo de uma clínica odontológica.</p>
+  </div>
+  <div class="z pe"><span>Fábrica de soluções</span></div>
+</section>
+
+<!-- 2. O negócio e a dor -->
+<section class="slide">
+  <img class="fundo" src="img/foto-celular.jpg" style="object-position:50% 40%;filter:grayscale(1) contrast(1.25) brightness(.5) blur(7px);transform:scale(1.05)">
+  <div class="veu" style="background:linear-gradient(180deg,rgba(16,18,14,.85) 0%,rgba(16,18,14,.4) 35%,rgba(16,18,14,.85) 65%,rgba(16,18,14,.97) 100%)"></div>
+  <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>Case ilustrativo</span></div>
+  <div class="z rot" style="left:70px;top:180px;color:var(--lima)">A dor</div>
+  <h2 class="z t" style="top:232px;font-size:80px">Uma clínica com 3 dentistas e uma recepcionista.</h2>
+  <div class="z" style="left:70px;right:70px;bottom:130px">
+    <p class="corpo" style="font-size:38px;color:var(--osso)">Ela passava a manhã confirmando consulta no WhatsApp, paciente por paciente.</p>
+    <p class="corpo" style="font-size:38px;margin-top:26px">E mesmo assim, 1 em cada 4 não aparecia.</p>
+    <h3 class="t" style="position:static;font-size:64px;margin-top:56px;color:var(--lima)">Horário vazio é dinheiro que não volta.</h3>
+  </div>
+</section>
+
+<!-- 3. O que já tinham tentado -->
+<section class="slide">
+  <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>Case ilustrativo</span></div>
+  <div class="z rot" style="left:70px;top:180px;color:var(--lima)">Antes da NEXA</div>
+  <h2 class="z t" style="top:232px;font-size:84px">Eles já tinham um sistema de agenda com lembrete automático.</h2>
+  <div class="z" style="left:70px;right:70px;top:640px">
+    <div class="tab"><span>O lembrete saía.</span><span>O paciente ignorava.</span></div>
+    <div class="tab"><span>O paciente respondia.</span><span>Ninguém lia a resposta.</span></div>
+    <div class="tab"><span>O horário vagava.</span><span>Ficava vazio.</span></div>
+  </div>
+  <p class="z t" style="top:1080px;font-size:60px">E a recepção continuava <em>no WhatsApp, uma por uma.</em></p>
+</section>
+
+<!-- 4. A solução -->
+<section class="slide">
+  <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>Case ilustrativo</span></div>
+  <div class="z rot" style="left:70px;top:180px;color:var(--lima)">O que a NEXA construiu</div>
+  <h2 class="z t" style="top:232px;font-size:80px">Um agente que conversa com o paciente. <em>A recepção cuida do resto.</em></h2>
+  <div class="z" style="left:70px;right:70px;top:600px">
+    <div class="passo"><span class="n">01</span><div><div class="nome">Confirma</div><div class="d">Conversa no WhatsApp, no tom da clínica, e entende a resposta.</div></div></div>
+    <div class="passo"><span class="n">02</span><div><div class="nome">Remarca</div><div class="d">Se o paciente não pode, oferece outro horário na hora.</div></div></div>
+    <div class="passo"><span class="n">03</span><div><div class="nome">Preenche</div><div class="d">Horário que vagou vai pra quem está na lista de espera.</div></div></div>
+    <div class="passo"><span class="n">04</span><div><div class="nome">Chama a recepção</div><div class="d">Só nos casos que precisam de gente.</div></div></div>
+  </div>
+</section>
+
+<!-- 5. Resultado e modelo -->
+<section class="slide">
+  <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>Case ilustrativo</span></div>
+  <div class="z rot" style="left:70px;top:180px;color:var(--lima)">O resultado</div>
+  <div class="z" style="left:70px;right:70px;top:250px">
+    <div style="display:flex;align-items:baseline;gap:34px">
+      <span class="big" style="font-size:132px;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(243,244,238,.5)">1 em 4</span>
+      <span class="big" style="font-size:70px;color:var(--dim)">→</span>
+      <span class="big" style="font-size:132px;white-space:nowrap;color:var(--lima)">1 em 12</span>
+    </div>
+    <p class="corpo" style="margin-top:20px">pacientes faltando.</p>
+    <div style="margin-top:60px;padding-top:46px;border-top:1px solid var(--linha);display:flex;align-items:baseline;gap:36px">
+      <span class="big" style="font-size:170px;color:var(--lima)">3 h</span>
+      <p class="corpo" style="max-width:520px">por dia de volta pra recepção cuidar de quem está na clínica.</p>
+    </div>
+  </div>
+  <p class="z t" style="top:1020px;font-size:62px">Sem licença por usuário. <em>A clínica paga por consulta confirmada.</em></p>
+  <div class="z pe"><span>Números ilustrativos de um cenário típico</span></div>
+</section>
+
+<!-- 6. CTA -->
+<section class="slide">
+  <img class="fundo" src="img/foto-celular-2.jpg" style="object-position:50% 50%;filter:grayscale(1) contrast(1.25) brightness(.45) blur(7px);transform:scale(1.05)">
+  <div class="veu"></div>
+  <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>Service-as-a-Software</span></div>
+  <h2 class="z t" style="top:520px;font-size:80px">Que tarefa da sua empresa ainda depende de alguém mandando <em>mensagem uma por uma?</em></h2>
+  <p class="z corpo" style="left:70px;right:70px;top:1090px;font-size:36px;color:var(--osso)">Conta pra gente no direct.<br>A gente te diz se dá pra resolver, e como.</p>
+  <div class="z pe" style="justify-content:center"><img src="img/nexa-claro.svg" alt="NEXA" style="height:24px"></div>
+</section>
+</body></html>
