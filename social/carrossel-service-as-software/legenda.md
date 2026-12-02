@@ -130,6 +130,45 @@ https://nexatech.ia.br/?utm_source=linkedin&utm_medium=organic_social&utm_campai
 
 #ServiceAsASoftware #InteligenciaArtificial #IAAgentica #TransformacaoDigital #NEXA
 
+## LinkedIn · post pessoal da Talita (compartilhando o post da NEXA)
+
+### Versão principal
+
+A pergunta errada sobre IA nas empresas é "qual ferramenta a gente compra?".
+
+Foram 20 anos aprendendo a comprar acesso. Licença, implantação, treinamento, integração. Cada sistema novo prometia tirar trabalho do time e, na prática, virava mais uma coisa pra alimentar, conferir e manter.
+
+O software, por si só, virou mais uma demanda entre todas as outras.
+
+O que muda agora não é a tecnologia ficar mais inteligente. É a unidade de valor mudar de lugar: do acesso para o resultado.
+
+O Gartner projeta que, até 2028, um terço dos softwares corporativos vai ter IA agêntica, a que executa a tarefa em vez de só ajudar a fazer. Em 2024, eram menos de 1%.
+
+Isso muda a pergunta que um gestor deveria fazer. Não é "qual ferramenta falta?". É "qual trabalho ainda está na mesa do meu time e não deveria estar?".
+
+E muda também como a gente constrói:
+→ começa pelo processo, não pela ferramenta;
+→ IA onde ela realmente resolve, não em tudo;
+→ gente decidindo o que importa, porque critério não se terceiriza.
+
+É isso que a gente chama de Service-as-a-Software na NEXA: você paga pela dor resolvida, não pelo acesso a mais um sistema. Foi desse jeito, partindo de uma dor real, que nasceram o Sales Coach e o Atlas.
+
+A NEXA publicou um carrossel sobre isso. Compartilho aqui embaixo.
+
+Me conta: qual processo da sua empresa ainda depende de planilha, retrabalho e boa vontade?
+
+#ServiceAsASoftware #InteligenciaArtificial #Lideranca
+
+### Versão curta
+
+Durante 20 anos, empresas compraram acesso a software. O trabalho continuou na mesa do time.
+
+Com a IA agêntica, a unidade de valor muda de lugar: do acesso para o resultado. A pergunta deixa de ser "qual ferramenta a gente compra?" e passa a ser "qual trabalho a gente tira da mesa do time?".
+
+É isso que a gente constrói na NEXA. Compartilho o carrossel que publicamos sobre Service-as-a-Software. 👇
+
+#ServiceAsASoftware #InteligenciaArtificial
+
 ---
 
 Fonte do dado (carrossel, card 3, e legenda longa do carrossel): Gartner, comunicado à imprensa de
