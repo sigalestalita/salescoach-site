@@ -48,5 +48,5 @@ https://nexatech.ia.br/?utm_source=linkedin&utm_medium=organic_social&utm_campai
 
 ---
 
-Fotos: Unsplash — Adhitya Sibikumar (sala de espera, capa), Lynn Van den Broeck (recepcionista, tela 2),
+Fotos: Unsplash — Kari Bjorn Photography (consultório, capa; karibjorn.com), Lynn Van den Broeck (recepcionista, tela 2),
 Ruan Richard Rodrigues (paciente com o celular, tela 3), Ozkan Guner (dentista, tela 6; crachá desfocado).
