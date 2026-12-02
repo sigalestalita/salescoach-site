@@ -40,6 +40,10 @@ add(dict(id='destaque-fabrica', titulo='Destaque · Fábrica de soluções', pro
 add(dict(id='service-as-software', titulo='Você não precisa de mais um software (Service-as-a-Software)', produto='nexa', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-service-as-software', telas=[S + 'carrossel-service-as-software/out/carrossel-*.jpg'], medida='4:5 · 6 telas',
          legenda=_sec('carrossel-service-as-software/legenda.md', '## Carrossel'), serie='Fábrica de soluções'))
+add(dict(id='case-cotacao', titulo='Case ilustrativo: 3 dias pra sair uma cotação', produto='nexa', editoria='Conteúdo', formato='Carrossel',
+         pasta=S + 'carrossel-case-cotacao', telas=[S + 'carrossel-case-cotacao/out/case-*.jpg'], medida='4:5 · 8 telas',
+         legenda=_sec('carrossel-case-cotacao/legenda.md', '## Instagram'), serie='Fábrica de soluções',
+         nota='Case ilustrativo: distribuidora e números fictícios, de um cenário típico. PDF para o LinkedIn em out/.'))
 add(dict(id='service-as-software-estaticos', titulo='Fluxograma honesto e estáticos com foto (A e B)', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'carrossel-service-as-software', telas=[S + 'carrossel-service-as-software/out/estatico-*.jpg'], medida='4:5 · 3 peças',
          legenda=_arq('carrossel-service-as-software/legenda.md'), serie='Fábrica de soluções',
