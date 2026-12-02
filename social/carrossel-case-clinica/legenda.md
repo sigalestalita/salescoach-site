@@ -1,7 +1,7 @@
 # Legendas · Case ilustrativo: 1 em cada 4 pacientes faltava (NEXA)
 
 O case é ilustrativo: a clínica e os números representam um cenário típico, não um cliente real.
-A arte diz isso na capa, no canto de cada tela e no rodapé do resultado.
+A arte diz isso no canto das telas 2 a 5 e no rodapé do resultado (a capa diz só "Case de uma clínica odontológica").
 
 ## Instagram
 
@@ -48,4 +48,5 @@ https://nexatech.ia.br/?utm_source=linkedin&utm_medium=organic_social&utm_campai
 
 ---
 
-Fotos: Unsplash — Adhitya Sibikumar (sala de espera, capa), Dan Edge (tela 2, desfocada), CHOSS (tela 6, desfocada).
+Fotos: Unsplash — Adhitya Sibikumar (sala de espera, capa), Lynn Van den Broeck (recepcionista, tela 2),
+Ruan Richard Rodrigues (paciente com o celular, tela 3), Ozkan Guner (dentista, tela 6; crachá desfocado).
