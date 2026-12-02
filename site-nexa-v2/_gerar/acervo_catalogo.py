@@ -40,6 +40,10 @@ add(dict(id='destaque-fabrica', titulo='Destaque · Fábrica de soluções', pro
 add(dict(id='service-as-software', titulo='Você não precisa de mais um software (Service-as-a-Software)', produto='nexa', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-service-as-software', telas=[S + 'carrossel-service-as-software/out/carrossel-*.jpg'], medida='4:5 · 6 telas',
          legenda=_sec('carrossel-service-as-software/legenda.md', '## Carrossel'), serie='Fábrica de soluções'))
+add(dict(id='sc-reunioes-ouvidas', titulo='Quantas reuniões do seu time você ouviu esta semana?', produto='sales-coach', editoria='Comercial', formato='Carrossel',
+         pasta=S + 'carrossel-sales-coach', telas=[S + 'carrossel-sales-coach/out/sc-*.jpg'], medida='4:5 · 8 telas',
+         legenda=_sec('carrossel-sales-coach/legenda.md', '## Instagram'), serie='Fábrica de soluções',
+         nota='Telas reais do produto (extensão e visual novo do app) com dados de exemplo. PDF para o LinkedIn em out/.'))
 add(dict(id='case-clinica', titulo='Case ilustrativo: 1 em cada 4 pacientes faltava', produto='nexa', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-case-clinica', telas=[S + 'carrossel-case-clinica/out/case-*.jpg'], medida='4:5 · 6 telas',
          legenda=_sec('carrossel-case-clinica/legenda.md', '## Instagram'), serie='Fábrica de soluções',
