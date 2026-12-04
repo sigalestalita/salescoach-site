@@ -48,6 +48,10 @@ add(dict(id='case-clinica', titulo='Case ilustrativo: 1 em cada 4 pacientes falt
          pasta=S + 'carrossel-case-clinica', telas=[S + 'carrossel-case-clinica/out/case-*.jpg'], medida='4:5 · 6 telas',
          legenda=_sec('carrossel-case-clinica/legenda.md', '## Instagram'), serie='Fábrica de soluções',
          nota='Case ilustrativo: clínica e números fictícios, de um cenário típico. PDF para o LinkedIn em out/.'))
+add(dict(id='muse-brasil', titulo='Muse chega ao Brasil: o que muda na IA agêntica', produto='nexa', editoria='Conteúdo', formato='Carrossel',
+         pasta=S + 'post-muse-brasil', telas=[S + 'post-muse-brasil/out/muse-*.jpg'], medida='4:5 · 6 telas',
+         legenda=_sec('post-muse-brasil/legenda.md', '## Instagram'), serie='IA agêntica',
+         nota='Comentário sobre o lançamento do Muse (Meta) no Brasil em 03/12/2026, sem logo da Meta. Tela 3 é ilustração NEXA. PDF para o LinkedIn em out/.'))
 add(dict(id='case-cotacao', titulo='Case ilustrativo: 3 dias pra sair uma cotação', produto='nexa', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-case-cotacao', telas=[S + 'carrossel-case-cotacao/out/case-*.jpg'], medida='4:5 · 8 telas',
          legenda=_sec('carrossel-case-cotacao/legenda.md', '## Instagram'), serie='Fábrica de soluções',
