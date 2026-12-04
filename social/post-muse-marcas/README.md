@@ -1,4 +1,4 @@
-# NEXA · As maiores marcas do país dentro de um agente de IA (carrossel, 8 telas, 1080×1350)
+# NEXA · As maiores marcas do país dentro de um agente de IA (carrossel, 8 telas, 4:5, exportado em 2160×2700)
 
 Post da NEXA sobre o hype do lançamento do Muse (Meta) no Brasil, em 03/12/2026, e a adoção de agentes de
 IA nas grandes empresas. Linha clara e minimalista: branco com névoa azul leve (a cor do Muse), Inter Tight
@@ -16,7 +16,7 @@ branco original, como reprodução. As telas não têm rodapé nem numeração: 
 8. Chamada: o Muse trabalha pro consumidor; quem trabalha pela sua operação? · NEXA, Service-as-a-Software.
 
 ```bash
-node render.cjs          # out/marcas-01.jpg … marcas-08.jpg
+node render.cjs          # out/marcas-01.jpg … marcas-08.jpg, em 2160×2700
 python3 linkedin-pdf.py  # out/nexa-muse-marcas-linkedin.pdf
 ```
 Legendas (Instagram curta e longa, LinkedIn) e fontes em `legenda.md`.

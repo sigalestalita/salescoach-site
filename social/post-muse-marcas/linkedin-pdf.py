@@ -1,6 +1,6 @@
 """PDF do carrossel para o LinkedIn: os 8 cards.
 
-Cada página tem o tamanho exato da arte (1080 × 1350) e leva o JPG original
+Cada página tem 1080 × 1350 e leva o JPG em 2x (2160 × 2700) original
 sem recompressão, então não sobra faixa branca nem perde qualidade.
 python3 linkedin-pdf.py → out/nexa-muse-marcas-linkedin.pdf
 """
@@ -33,9 +33,11 @@ for nome in PAGINAS:
     dados = open(os.path.join(AQUI, 'out', nome + '.jpg'), 'rb').read()
     w, h = tamanho_jpg(dados)
     img = add(b'<< /Type /XObject /Subtype /Image /Width %d /Height %d /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length %d >>\nstream\n' % (w, h, len(dados)) + dados + b'\nendstream')
-    conteudo = b'q %d 0 0 %d 0 0 cm /Im Do Q' % (w, h)
+    # imagem em 2x (2160×2700) numa página de 1080×1350: fica nítida ao ampliar
+    pw, ph = w // 2, h // 2
+    conteudo = b'q %d 0 0 %d 0 0 cm /Im Do Q' % (pw, ph)
     c = add(b'<< /Length %d >>\nstream\n' % len(conteudo) + conteudo + b'\nendstream')
-    paginas.append(add(b'<< /Type /Page /Parent %d 0 R /MediaBox [0 0 %d %d] /Resources << /XObject << /Im %d 0 R >> >> /Contents %d 0 R >>' % (arvore, w, h, img, c)))
+    paginas.append(add(b'<< /Type /Page /Parent %d 0 R /MediaBox [0 0 %d %d] /Resources << /XObject << /Im %d 0 R >> >> /Contents %d 0 R >>' % (arvore, pw, ph, img, c)))
 objs[catalogo - 1] = b'<< /Type /Catalog /Pages %d 0 R >>' % arvore
 objs[arvore - 1] = b'<< /Type /Pages /Kids [%s] /Count %d >>' % (b' '.join(b'%d 0 R' % p for p in paginas), len(paginas))
 
