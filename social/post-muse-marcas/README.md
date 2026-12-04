@@ -1,14 +1,14 @@
 # NEXA · As maiores marcas do país dentro de um agente de IA (carrossel, 8 telas, 1080×1350)
 
 Post da NEXA sobre o hype do lançamento do Muse (Meta) no Brasil, em 03/12/2026, e a adoção de agentes de
-IA nas grandes empresas. Linha "espaço do agente": preto profundo com luz volumétrica, Inter Tight pesada
-(sem serifa e sem itálico), mascotes da campanha recortados flutuando como produto e a linguagem do próprio
-agente (mapa de conexões, registro de execução, medidores com brilho). As telas 1 e 4 usam a campanha do
-@muse no Instagram como reprodução (recortes em img/rec/), com crédito. A tela 2 é ilustração NEXA.
+IA nas grandes empresas. Linha clara e minimalista: branco com névoa azul leve (a cor do Muse), Inter Tight
+sem itálico, filetes finos e números grandes e leves, sem cartões nem brilho. O logo do Muse (ícone
+vetorizado em img/muse-icone.svg) faz o papel do agente. As fotos da campanha do @muse entram com o fundo
+branco original, como reprodução, com crédito.
 
-1. Capa: o agente no centro e as marcas em órbita · "As maiores marcas do país já estão dentro de um agente."
-2. O que é: o Muse não responde, executa (registro de tarefas, ilustração) · Google e OpenAI na mesma semana.
-3. Quem está dentro: mapa de conexões com mais de 20 parceiros.
+1. Capa: o ícone do Muse no centro e as marcas ao redor · "As maiores marcas do país já estão dentro de um agente."
+2. O que é: o Muse não responde, executa (5 ações) · Google e OpenAI na mesma semana.
+3. Quem está dentro: mais de 20 parceiros por setor.
 4. O detalhe: VTEX, uma integração e a loja inteira entra junto · quem tem sistema conectado entra primeiro.
 5. Os números: 76% das empresas brasileiras já operam agentes (Brasil × EUA × média global).
 6. O outro lado: 80% voltaram atrás por governança · 34% têm política de segurança para agentes.
