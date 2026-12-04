@@ -1,0 +1,41 @@
+<!-- 10. CONTATO: a foto à esquerda, esfumada no preto; texto e formulário à direita. O envio é o da home
+     (assets/lead.js → função lead-site → CRM, aba Inbound). -->
+<section class="migracao" id="contato" data-secao="contato">
+  <figure class="foto migracao__foto">
+    <picture>
+      <source media="(max-width: 760px)" srcset="/img/migracao-vertical-800.webp 800w, /img/migracao-vertical-1200.webp 1200w" sizes="100vw">
+      <img src="/img/migracao-1800.webp" srcset="/img/migracao-1100.webp 1100w, /img/migracao-1800.webp 1800w, /img/migracao-2400.webp 2400w" sizes="(max-width: 760px) 100vw, 62vw" width="2400" height="1592" alt="Pessoa trabalhando no notebook à noite, num balcão de madeira com uma luminária acesa" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+  <div class="migracao__conteudo">
+    <div class="migracao__texto" data-revela>
+      <h2 class="titulo">
+        <span class="linha"><span>Conta o que</span></span>
+        <span class="linha"><span>trava hoje.</span></span>
+      </h2>
+      <p class="corpo">Uma conversa de diagnóstico, sem custo e sem proposta genérica. A gente responde em até 1 dia útil.</p>
+    </div>
+    <div class="conv" data-revela>
+      <form class="lead-form form-nexa" data-formulario="home" novalidate>
+        <label class="campo"><span class="campo__rotulo">Nome *</span><input class="campo__input" name="nome" autocomplete="name" required><span class="campo__linha" aria-hidden="true"></span></label>
+        <label class="campo"><span class="campo__rotulo">WhatsApp *</span><input class="campo__input" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(51) 98765-4321" required><span class="campo__linha" aria-hidden="true"></span></label>
+        <label class="campo"><span class="campo__rotulo">E-mail de trabalho *</span><input class="campo__input" name="email" type="email" autocomplete="email" required><span class="campo__linha" aria-hidden="true"></span></label>
+        <label class="campo"><span class="campo__rotulo">Empresa</span><input class="campo__input" name="empresa" autocomplete="organization"><span class="campo__linha" aria-hidden="true"></span></label>
+        <label class="campo"><span class="campo__rotulo">O que você quer resolver?</span><select class="campo__input" name="interesse"><option value="">Selecione</option><option>Automatizar um processo</option><option>Agente de IA</option><option>Sistema sob medida</option><option>Integrar sistemas e dados</option><option>Produto digital</option><option>Consultoria de IA</option><option>Sales Coach</option><option>Atlas</option><option>Ainda não sei</option></select><span class="campo__linha" aria-hidden="true"></span></label>
+        <label class="campo"><span class="campo__rotulo">Nº de funcionários</span><select class="campo__input" name="funcionarios"><option value="">Selecione</option><option>1 a 10</option><option>11 a 50</option><option>51 a 200</option><option>201 a 500</option><option>501 a 1.000</option><option>Mais de 1.000</option></select><span class="campo__linha" aria-hidden="true"></span></label>
+        <label class="conv-isca" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+        <div class="form-nexa__envio">
+          <button class="botao" type="submit"><span class="rola" data-texto="Agendar minha conversa">Agendar minha conversa</span></button>
+          <p class="form-nexa__nota">* obrigatórios. Ao enviar, você concorda com a <a class="link" href="/privacidade/">política de privacidade</a>.</p>
+        </div>
+        <p class="lead-msg" aria-live="polite"></p>
+      </form>
+      <div class="conv-ok" role="status">
+        <p class="conv-ok__titulo"><span class="ponto ponto--vivo" aria-hidden="true"></span><b>Obrigado!</b></p>
+        <p class="corpo">A Dandara, executiva comercial da NEXA, vai te chamar no WhatsApp em até 1 dia útil pra marcar a conversa.</p>
+        <a class="botao" href="https://wa.me/5551981736796?text=Ol%C3%A1%2C%20Dandara%21%20Vim%20pelo%20site%20da%20NEXA%20e%20quero%20entender%20como%20voc%C3%AAs%20podem%20ajudar%20a%20minha%20empresa.%20Podemos%20conversar%3F" target="_blank" rel="noopener"><span class="rola" data-texto="Falar agora no WhatsApp">Falar agora no WhatsApp</span></a>
+      </div>
+      <a class="form-nexa__wa link" href="https://wa.me/5551981736796?text=Ol%C3%A1%2C%20Dandara%21%20Vim%20pelo%20site%20da%20NEXA%20e%20quero%20entender%20como%20voc%C3%AAs%20podem%20ajudar%20a%20minha%20empresa.%20Podemos%20conversar%3F" target="_blank" rel="noopener">Prefere o WhatsApp? +55 51 98173-6796</a>
+    </div>
+  </div>
+</section>
