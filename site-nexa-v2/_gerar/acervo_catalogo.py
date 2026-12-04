@@ -52,6 +52,10 @@ add(dict(id='muse-brasil', titulo='Muse chega ao Brasil: o que muda na IA agênt
          pasta=S + 'post-muse-brasil', telas=[S + 'post-muse-brasil/out/muse-*.jpg'], medida='4:5 · 6 telas',
          legenda=_sec('post-muse-brasil/legenda.md', '## Instagram'), serie='IA agêntica',
          nota='Comentário sobre o lançamento do Muse (Meta) no Brasil em 03/12/2026, sem logo da Meta. Tela 3 é ilustração NEXA. PDF para o LinkedIn em out/.'))
+add(dict(id='muse-marcas', titulo='As maiores marcas do país dentro de um agente de IA', produto='nexa', editoria='Conteúdo', formato='Carrossel',
+         pasta=S + 'post-muse-marcas', telas=[S + 'post-muse-marcas/out/marcas-*.jpg'], medida='4:5 · 8 telas',
+         legenda=_sec('post-muse-marcas/legenda.md', '## Instagram'), serie='IA agêntica',
+         nota='Hype do Muse (Meta) no Brasil e adoção de agentes de IA nas empresas. Telas 1 e 4 usam a campanha do @muse como reprodução, com crédito. Números com fonte. PDF para o LinkedIn em out/.'))
 add(dict(id='case-cotacao', titulo='Case ilustrativo: 3 dias pra sair uma cotação', produto='nexa', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-case-cotacao', telas=[S + 'carrossel-case-cotacao/out/case-*.jpg'], medida='4:5 · 8 telas',
          legenda=_sec('carrossel-case-cotacao/legenda.md', '## Instagram'), serie='Fábrica de soluções',
