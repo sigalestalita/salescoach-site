@@ -31,7 +31,8 @@ body{background:#ccc;font-family:'DM Sans',sans-serif;color:var(--tinta);-webkit
 .foto{position:absolute;z-index:2;mix-blend-mode:multiply}
 svg.l{position:absolute;inset:0;z-index:1}
 /* listas */
-.linha{display:grid;grid-template-columns:74px 1fr;align-items:baseline;padding:26px 0;border-top:1px solid var(--fio)}
+.linha{display:grid;grid-template-columns:1fr;align-items:baseline;padding:26px 0;border-top:1px solid var(--fio)}
+.linha .n[hidden]{display:none}
 .linha .n{font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.2em;color:var(--cinza2)}
 .linha .v{font-family:'Inter Tight',sans-serif;font-weight:500;font-size:46px;letter-spacing:-.035em;line-height:1.05}
 .linha .v span{color:var(--cinza2)}
@@ -56,7 +57,7 @@ svg.l{position:absolute;inset:0;z-index:1}
 
 <!-- 01 · CAPA -->
 <section class="slide" style="--ny:30%">
-  <div class="z topo"><img src="img/nexa-escuro.svg" alt="NEXA"><span>IA nas empresas · 12/2026</span></div>
+  <div class="z topo"><img src="img/nexa-escuro.svg" alt="NEXA"><span></span></div>
   <svg class="l" viewBox="0 0 1080 1350"><g fill="none" stroke="#e3e5e9" stroke-width="1">
     <circle cx="540" cy="430" r="150"/><circle cx="540" cy="430" r="300" stroke-dasharray="3 7"/></g></svg>
   <img class="muse" src="img/muse-icone.svg" style="left:455px;top:345px;width:170px" alt="Muse">
@@ -64,9 +65,8 @@ svg.l{position:absolute;inset:0;z-index:1}
   <img class="foto" src="img/decolar.jpg" style="left:740px;top:150px;width:300px" alt="">
   <img class="foto" src="img/renner.jpg" style="left:110px;top:470px;width:250px" alt="">
   <img class="foto" src="img/kavak.jpg" style="left:720px;top:470px;width:250px" alt="">
-  <p class="z rot" style="left:72px;top:830px">O agente de IA da Meta chegou ao Brasil</p>
+  <p class="z rot" style="left:72px;top:812px;font-size:25px;letter-spacing:.16em;color:#5f636b">O agente de IA da Meta chegou ao Brasil</p>
   <h1 class="z t" style="top:878px;font-size:96px">As maiores marcas<br>do país já estão<br><span class="c">dentro de um agente.</span></h1>
-  <div class="z pe"><span>Imagens: reprodução @muse / Instagram</span><span><b>01</b> / 08</span></div>
 </section>
 
 <!-- 02 · EXECUTA -->
@@ -76,14 +76,13 @@ svg.l{position:absolute;inset:0;z-index:1}
   <p class="z rot" style="left:180px;top:200px">Muse · 03.12.2026</p>
   <h2 class="z t" style="top:300px;font-size:116px">Não responde.<br><span class="c">Executa.</span></h2>
   <div class="z" style="left:72px;right:72px;top:600px">
-    <div class="linha"><span class="n">01</span><span class="v">Compara preços <span>entre lojas</span></span></div>
-    <div class="linha"><span class="n">02</span><span class="v">Acompanha pedidos <span>e voos</span></span></div>
-    <div class="linha"><span class="n">03</span><span class="v">Compra ingressos <span>e reserva viagens</span></span></div>
-    <div class="linha"><span class="n">04</span><span class="v">Preenche formulários <span>e negocia</span></span></div>
-    <div class="linha" style="border-bottom:1px solid var(--fio)"><span class="n">05</span><span class="v">Pede aprovação <span>antes de comprar</span></span></div>
+    <div class="linha"><span class="n" hidden>01</span><span class="v">Compara preços <span>entre lojas</span></span></div>
+    <div class="linha"><span class="n" hidden>02</span><span class="v">Acompanha pedidos <span>e voos</span></span></div>
+    <div class="linha"><span class="n" hidden>03</span><span class="v">Compra ingressos <span>e reserva viagens</span></span></div>
+    <div class="linha"><span class="n" hidden>04</span><span class="v">Preenche formulários <span>e negocia</span></span></div>
+    <div class="linha" style="border-bottom:1px solid var(--fio)"><span class="n" hidden>05</span><span class="v">Pede aprovação <span>antes de comprar</span></span></div>
   </div>
   <p class="z corpo" style="left:72px;right:72px;top:1140px;font-size:23px">Na mesma semana, o Google liberou as Tarefas do Gemini e a OpenAI ampliou o Dots. <b>A corrida dos agentes chegou ao consumidor.</b></p>
-  <div class="z pe"><span>Fontes: Meta · Times Brasil, 03/12/2026</span><span><b>02</b> / 08</span></div>
 </section>
 
 <!-- 03 · QUEM ESTÁ DENTRO -->
@@ -99,7 +98,6 @@ svg.l{position:absolute;inset:0;z-index:1}
     <div class="setor"><span class="s">Saúde</span><span class="m">RD Saúde <span>e</span> Wellhub</span></div>
     <div class="setor" style="border-bottom:1px solid var(--fio)"><span class="s">E mais</span><span class="m">Rappi, Cinépolis, Cogna, Gocase <span>e as lojas</span> VTEX</span></div>
   </div>
-  <div class="z pe"><span>Fontes: Meta · Times Brasil · InvestNews</span><span><b>03</b> / 08</span></div>
 </section>
 
 <!-- 04 · VTEX -->
@@ -120,7 +118,6 @@ svg.l{position:absolute;inset:0;z-index:1}
   <span class="loja c" style="left:660px;top:930px;font-size:28px">e muitas outras</span>
   <div class="fio" style="left:72px;right:72px;top:1010px"></div>
   <p class="z corpo" style="left:72px;right:72px;top:1040px"><b>Quem tem sistema conectado entra primeiro.</b> O agente só compra e consulta onde consegue conversar com o sistema da empresa.</p>
-  <div class="z pe"><span>Fonte: @muse / Instagram, 03/12/2026</span><span><b>04</b> / 08</span></div>
 </section>
 
 <!-- 05 · 76% -->
@@ -134,7 +131,6 @@ svg.l{position:absolute;inset:0;z-index:1}
     <div class="cmp"><span class="p">EUA</span><div class="tr"><div class="en" style="width:67%"></div></div><span class="v">67%</span></div>
     <div class="cmp"><span class="p">Média global</span><div class="tr"><div class="en" style="width:62%"></div></div><span class="v">62%</span></div>
   </div>
-  <div class="z pe"><span>Fonte: Sinch, The AI Production Paradox, 2026 · 2.527 executivos</span><span><b>05</b> / 08</span></div>
 </section>
 
 <!-- 06 · O OUTRO LADO -->
@@ -145,16 +141,13 @@ svg.l{position:absolute;inset:0;z-index:1}
   <div class="z" style="left:72px;width:440px;top:560px">
     <div class="mega" style="font-size:220px">80<small>%</small></div>
     <p class="corpo" style="margin-top:34px;font-size:25px">já <b>pararam ou voltaram atrás</b> em alguma implementação de IA por governança.</p>
-    <p class="rot" style="margin-top:18px;font-size:13px">Sinch, 2026</p>
   </div>
   <div class="fio" style="left:540px;top:570px;width:1px;height:430px"></div>
   <div class="z" style="left:580px;width:430px;top:560px">
     <div class="mega" style="font-size:220px">34<small>%</small></div>
     <p class="corpo" style="margin-top:34px;font-size:25px">das médias e grandes <b>têm política de segurança</b> para agentes de IA.</p>
-    <p class="rot" style="margin-top:18px;font-size:13px">ABES/IDC, 2026</p>
   </div>
   <p class="z corpo" style="left:72px;right:72px;top:1110px;font-size:25px">O próprio Muse pede aprovação antes de comprar. <b>Agente bom executa com regra, dado protegido e uma pessoa onde importa.</b></p>
-  <div class="z pe"><span>Fontes: Sinch · ABES/IDC</span><span><b>06</b> / 08</span></div>
 </section>
 
 <!-- 07 · PRA SUA EMPRESA -->
@@ -162,11 +155,10 @@ svg.l{position:absolute;inset:0;z-index:1}
   <div class="z topo"><img src="img/nexa-escuro.svg" alt="NEXA"><span>O que muda pra sua empresa</span></div>
   <h2 class="z t" style="top:180px;font-size:100px">O recado do Muse<br><span class="c">é pras empresas.</span></h2>
   <div class="z" style="left:72px;right:72px;top:470px">
-    <div class="linha" style="padding:34px 0"><span class="n">01</span><div><div class="v">Seu cliente vai chegar com um agente.</div><p class="corpo" style="font-size:24px;margin-top:10px">Quem não está conectado some da busca, do pedido e da comparação.</p></div></div>
-    <div class="linha" style="padding:34px 0"><span class="n">02</span><div><div class="v">Agente que executa precisa de processo.</div><p class="corpo" style="font-size:24px;margin-top:10px">Dados organizados e sistemas que conversam vêm antes da IA, não depois.</p></div></div>
-    <div class="linha" style="padding:34px 0;border-bottom:1px solid var(--fio)"><span class="n">03</span><div><div class="v">Quem opera com IA sai na frente.</div><p class="corpo" style="font-size:24px;margin-top:10px">As grandes já colocaram agentes pra trabalhar. O espaço agora é das médias.</p></div></div>
+    <div class="linha" style="padding:34px 0"><span class="n" hidden>01</span><div><div class="v">Seu cliente vai chegar com um agente.</div><p class="corpo" style="font-size:24px;margin-top:10px">Quem não está conectado some da busca, do pedido e da comparação.</p></div></div>
+    <div class="linha" style="padding:34px 0"><span class="n" hidden>02</span><div><div class="v">Agente que executa precisa de processo.</div><p class="corpo" style="font-size:24px;margin-top:10px">Dados organizados e sistemas que conversam vêm antes da IA, não depois.</p></div></div>
+    <div class="linha" style="padding:34px 0;border-bottom:1px solid var(--fio)"><span class="n" hidden>03</span><div><div class="v">Quem opera com IA sai na frente.</div><p class="corpo" style="font-size:24px;margin-top:10px">As grandes já colocaram agentes pra trabalhar. O espaço agora é das médias.</p></div></div>
   </div>
-  <div class="z pe"><span>Leitura NEXA</span><span><b>07</b> / 08</span></div>
 </section>
 
 <!-- 08 · CHAMADA -->
@@ -177,7 +169,6 @@ svg.l{position:absolute;inset:0;z-index:1}
   <div class="fio" style="left:72px;right:72px;top:720px"></div>
   <p class="z corpo" style="left:72px;right:130px;top:756px">A NEXA constrói agentes, automações e sistemas sob medida que <b>executam o trabalho do seu time</b>, ligados ao que a empresa já usa. Você não compra mais uma ferramenta: <b>paga pela dor resolvida.</b></p>
   <div class="z" style="left:72px;top:1000px"><span class="botao">Conte a sua dor em nexatech.ia.br <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-  <div class="z pe"><span>NEXA · Fábrica de soluções com IA e tecnologia</span><span><b>08</b> / 08</span></div>
 </section>
 
 </body></html>

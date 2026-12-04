@@ -4,7 +4,7 @@ Post da NEXA sobre o hype do lançamento do Muse (Meta) no Brasil, em 03/12/2026
 IA nas grandes empresas. Linha clara e minimalista: branco com névoa azul leve (a cor do Muse), Inter Tight
 sem itálico, filetes finos e números grandes e leves, sem cartões nem brilho. O logo do Muse (ícone
 vetorizado em img/muse-icone.svg) faz o papel do agente. As fotos da campanha do @muse entram com o fundo
-branco original, como reprodução, com crédito.
+branco original, como reprodução. As telas não têm rodapé nem numeração: crédito e fontes vão na legenda.
 
 1. Capa: o ícone do Muse no centro e as marcas ao redor · "As maiores marcas do país já estão dentro de um agente."
 2. O que é: o Muse não responde, executa (5 ações) · Google e OpenAI na mesma semana.

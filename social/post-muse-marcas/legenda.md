@@ -1,8 +1,8 @@
 # Legendas · As maiores marcas do país dentro de um agente de IA (NEXA)
 
 Comentário da NEXA sobre o lançamento do Muse (Meta) no Brasil, em 03/12/2026, e a adoção de agentes de
-IA nas empresas. As imagens das telas 1 e 4 são reprodução da campanha do perfil @muse no Instagram, com
-crédito. Os números são de pesquisas citadas com fonte; nenhum número é da NEXA.
+IA nas empresas. As imagens das telas 1 e 4 são reprodução da campanha do perfil @muse no Instagram; o
+crédito e as fontes vão na legenda (as telas não têm rodapé). Os números são de pesquisas citadas com fonte; nenhum número é da NEXA.
 
 ## Instagram
 
@@ -13,6 +13,8 @@ O Muse, agente de IA da Meta, chegou ao Brasil. E não chegou sozinho: Magalu, N
 O recado não é pro consumidor. É pras empresas.
 
 Arrasta →
+
+Imagens: reprodução @muse. Dados: Sinch e ABES/IDC, 2026.
 
 #IAnasEmpresas #AgentesDeIA #Muse #NEXA
 
@@ -34,6 +36,8 @@ Na NEXA, a gente constrói agentes, automações e sistemas sob medida que execu
 
 Conta a sua dor em nexatech.ia.br
 
+Imagens: reprodução @muse. Fontes: Meta, Times Brasil, Sinch (The AI Production Paradox, 2026) e ABES/IDC (2026).
+
 #IAnasEmpresas #AgentesDeIA #IAAgentica #Muse #ServiceAsASoftware #FabricaDeSolucoes #NEXA
 
 ## LinkedIn · documento
@@ -53,6 +57,8 @@ As grandes já colocaram agentes pra trabalhar. O espaço agora é das médias, 
 
 É isso que a NEXA faz como fábrica de soluções: agentes, automações e sistemas sob medida, no modelo Service-as-a-Software. Você paga pela dor resolvida, não por mais uma licença.
 https://nexatech.ia.br/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=muse-marcas
+
+Imagens: reprodução @muse no Instagram.
 
 #IAnasEmpresas #AgentesDeIA #ServiceAsASoftware #NEXA
 
