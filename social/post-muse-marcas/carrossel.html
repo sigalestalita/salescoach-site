@@ -1,207 +1,243 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <title>NEXA · As maiores marcas do país dentro de um agente de IA (carrossel)</title>
 <link rel="stylesheet" href="inter.css">
-<link rel="stylesheet" href="instrument.css">
 <link rel="stylesheet" href="nexa-fonts.css">
 <style>
-/* Linha editorial premium: papel marfim e tinta, títulos em Instrument Serif com itálico,
-   rótulos em JetBrains Mono, lima só como luz. As imagens da campanha do Muse são reprodução
-   do perfil @muse no Instagram (comentário da NEXA, com crédito). Fatos e fontes: legenda.md. */
-:root{--tinta:#10120e;--papel:#f5f4ef;--osso:#f3f4ee;--lima:#d4f969;--lima-e:#6f8c0e;
-  --cinza:#5f625b;--cinza2:#8d9088;--linha:rgba(16,18,14,.12);--linha-c:rgba(243,244,238,.14)}
+/* Linha "espaço do agente": preto profundo com luz volumétrica, sans pesada sem itálico, as imagens
+   da campanha do @muse recortadas e flutuando como produto, e a linguagem visual do próprio agente
+   (mapa de conexões, registro de execução, medidores com brilho). Lima só como luz.
+   Imagens: reprodução da campanha do @muse no Instagram, com crédito. Fatos e fontes: legenda.md. */
+:root{--preto:#07080a;--osso:#f2f3ee;--d1:rgba(242,243,238,.72);--d2:rgba(242,243,238,.46);--d3:rgba(242,243,238,.14);
+  --lima:#d4f969;--lima-b:rgba(212,249,105,.55)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#777;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
-.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px;background:var(--papel);color:var(--tinta)}
-.slide.esc{background:var(--tinta);color:var(--osso)}
-/* grão fino */
-.slide::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>")}
-.slide.esc::after{mix-blend-mode:overlay;opacity:.3}
+body{background:#333;font-family:'DM Sans',sans-serif;color:var(--osso);-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px;background:var(--preto)}
+/* luz de fundo e grão */
+.slide::before{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(900px 700px at var(--lx,50%) var(--ly,38%),rgba(212,249,105,.13),transparent 60%),
+             radial-gradient(1200px 900px at 50% 120%,rgba(120,140,255,.06),transparent 60%)}
+.slide::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .z{position:absolute;z-index:3}
-.topo{top:64px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;
-  font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza)}
-.esc .topo{color:rgba(243,244,238,.62)}
+.topo{top:62px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:17px;letter-spacing:.22em;text-transform:uppercase;color:var(--d2)}
 .topo img{height:21px;display:block}
-.pe{left:72px;right:72px;bottom:62px;display:flex;justify-content:space-between;align-items:center;
-  font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza2)}
-.esc .pe{color:rgba(243,244,238,.45)}
-.pe .pg b{font-weight:400;color:var(--tinta)} .esc .pe .pg b{color:var(--lima)}
-.t{left:72px;right:72px;font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.02em;line-height:.98}
-.t i{font-style:italic;color:var(--lima-e)} .esc .t i{color:var(--lima)}
-.rot{font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza)}
-.rot b{font-weight:400;color:var(--lima-e)} .esc .rot{color:rgba(243,244,238,.62)} .esc .rot b{color:var(--lima)}
-.corpo{font-size:30px;line-height:1.42;color:var(--cinza)} .corpo b{font-weight:500;color:var(--tinta)}
-.esc .corpo{color:rgba(243,244,238,.7)} .esc .corpo b{color:var(--osso)}
-.fio{height:1px;background:var(--linha)} .esc .fio{background:var(--linha-c)}
-.fonte{font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.08em;color:var(--cinza2);line-height:1.5}
-.esc .fonte{color:rgba(243,244,238,.42)}
-
-/* cartões das imagens: fundo branco puro, como as fotos de produto da campanha */
-.card{position:absolute;background:#fff;border-radius:26px;overflow:hidden;
-  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(16,18,14,.06),0 30px 60px -30px rgba(16,18,14,.35)}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
-.card .tag{position:absolute;left:16px;bottom:14px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--tinta);background:rgba(245,244,239,.92);padding:7px 11px;border-radius:999px;box-shadow:0 0 0 1px var(--linha)}
-
-/* 01 capa: mosaico */
-.mosaico{left:72px;right:72px;top:150px;height:560px}
-.lima-luz{position:absolute;border-radius:50%;filter:blur(80px);background:radial-gradient(circle,rgba(212,249,105,.55),transparent 65%);z-index:1}
-
-/* listas */
-.verbo{display:grid;grid-template-columns:64px 1fr;align-items:baseline;padding:20px 0;border-top:1px solid var(--linha-c)}
-.verbo .n{font-family:'JetBrains Mono',monospace;font-size:17px;letter-spacing:.2em;color:var(--lima)}
-.verbo .v{font-family:'Instrument Serif',serif;font-size:52px;letter-spacing:-.015em;line-height:1}
-.verbo .v small{font-family:'DM Sans',sans-serif;font-size:22px;color:rgba(243,244,238,.55);letter-spacing:0;margin-left:10px}
-
-.setor{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:baseline;padding:27px 0;border-top:1px solid var(--linha)}
-.setor .s{font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza)}
-.setor .m{font-family:'Instrument Serif',serif;font-size:44px;line-height:1.12;letter-spacing:-.01em}
-.setor .m span{color:var(--cinza2)}
-
-/* barras */
-.barra{display:grid;grid-template-columns:200px 1fr 120px;align-items:center;gap:22px;padding:16px 0}
-.barra .p{font-family:'JetBrains Mono',monospace;font-size:17px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,244,238,.7)}
-.barra .trilho{height:14px;border-radius:999px;background:rgba(243,244,238,.08);overflow:hidden}
-.barra .enche{height:100%;border-radius:999px;background:rgba(243,244,238,.4)}
-.barra.br .enche{background:linear-gradient(90deg,#a9d63a,var(--lima));box-shadow:0 0 24px rgba(212,249,105,.5)}
-.barra .v{font-family:'Instrument Serif',serif;font-size:46px;text-align:right}
+.topo .vivo{display:inline-flex;align-items:center;gap:10px;color:var(--d1)}
+.topo .vivo i{width:9px;height:9px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 5px rgba(212,249,105,.15),0 0 18px var(--lima)}
+.pe{left:70px;right:70px;bottom:58px;display:flex;justify-content:space-between;align-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--d2)}
+.pe b{font-weight:400;color:var(--lima)}
+.t{left:70px;right:70px;font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.045em;line-height:.95;color:var(--osso)}
+.t em{font-style:normal;color:var(--lima);text-shadow:0 0 40px rgba(212,249,105,.35)}
+.rot{font-family:'JetBrains Mono',monospace;font-size:17px;letter-spacing:.22em;text-transform:uppercase;color:var(--d2)}
+.rot b{font-weight:400;color:var(--lima)}
+.corpo{font-size:29px;line-height:1.42;color:var(--d1)} .corpo b{font-weight:500;color:var(--osso)}
+.vidro{border-radius:30px;background:linear-gradient(180deg,rgba(242,243,238,.075),rgba(242,243,238,.025));
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(242,243,238,.09),0 40px 90px -40px rgba(0,0,0,.9)}
+/* mascote recortado: o pé some num chão de luz */
+.boneco{position:absolute;z-index:2;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));
+  -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+.boneco.longe{filter:blur(1.6px) brightness(.72) drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.chao{position:absolute;z-index:1;border-radius:50%;background:radial-gradient(closest-side,rgba(212,249,105,.32),transparent);filter:blur(10px)}
+svg.rede{position:absolute;inset:0;z-index:1}
+.no{position:absolute;z-index:3;transform:translate(-50%,-50%);font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--osso);padding:10px 15px;border-radius:999px;background:rgba(7,8,10,.82);white-space:nowrap;
+  box-shadow:0 0 0 1px rgba(212,249,105,.35),0 0 30px rgba(212,249,105,.12)}
+.no.forte{color:var(--preto);background:var(--lima);box-shadow:0 0 0 1px var(--lima),0 0 50px rgba(212,249,105,.6)}
+.no.fraco{box-shadow:0 0 0 1px rgba(242,243,238,.16)}
+/* núcleo do agente */
+.nucleo{position:absolute;z-index:2;border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 38% 32%,#f6ffd9 0,#d4f969 22%,#5d7a0c 58%,#10140a 78%);
+  box-shadow:0 0 120px rgba(212,249,105,.55),0 0 0 1px rgba(212,249,105,.4),inset -20px -30px 60px rgba(0,0,0,.45)}
+.anel{position:absolute;z-index:1;border-radius:50%;transform:translate(-50%,-50%);border:1px solid rgba(242,243,238,.12)}
+.anel.l{border-color:rgba(212,249,105,.3);border-style:dashed}
+/* registro de execução */
+.log{left:70px;right:70px;top:630px;padding:34px 36px}
+.log-cab{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--d3);
+  font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--d2)}
+.log-cab b{font-weight:400;color:var(--osso)}
+.passo{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid rgba(242,243,238,.07)}
+.passo .h{font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--d2);letter-spacing:.08em}
+.passo .a{font-size:30px;line-height:1.2;color:var(--osso)} .passo .a span{color:var(--d2)}
+.st{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.st.ok{color:var(--lima);box-shadow:0 0 0 1px rgba(212,249,105,.4)}
+.st.esp{color:var(--preto);background:var(--lima);box-shadow:0 0 28px rgba(212,249,105,.5)}
+.passo:last-child{border-bottom:0}
+/* medidores */
+.medidor{position:absolute;z-index:3;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--lima) calc(var(--p)*1%),rgba(242,243,238,.08) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--e,18px)),#000 calc(100% - var(--e,18px) + 1px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - var(--e,18px)),#000 calc(100% - var(--e,18px) + 1px))}
+.halo{position:absolute;z-index:2;border-radius:50%;box-shadow:0 0 90px rgba(212,249,105,.22),inset 0 0 60px rgba(212,249,105,.08)}
+.num{position:absolute;z-index:4;transform:translate(-50%,-50%);text-align:center;font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.05em;line-height:.9;white-space:nowrap}
+.barra{display:grid;grid-template-columns:210px 1fr 110px;align-items:center;gap:22px;padding:15px 0}
+.barra .p{font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--d1)}
+.barra .tr{height:12px;border-radius:999px;background:rgba(242,243,238,.07);overflow:hidden}
+.barra .en{height:100%;border-radius:999px;background:rgba(242,243,238,.32)}
+.barra.br .en{background:linear-gradient(90deg,#9cc42f,var(--lima));box-shadow:0 0 22px rgba(212,249,105,.6)}
+.barra .v{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:40px;letter-spacing:-.04em;text-align:right;color:var(--d1)}
 .barra.br .v{color:var(--lima)}
-
-.grande{font-family:'Instrument Serif',serif;font-size:300px;line-height:.8;letter-spacing:-.04em}
-.ponto3{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:36px 0;border-top:1px solid var(--linha)}
-.ponto3 .n{font-family:'Instrument Serif',serif;font-style:italic;font-size:58px;line-height:.9;color:var(--lima-e)}
-.ponto3 h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:46px;line-height:1.02;letter-spacing:-.015em}
-.ponto3 p{margin-top:10px;font-size:25px;line-height:1.42;color:var(--cinza)}
-
-.botao{display:inline-flex;align-items:center;gap:16px;padding:24px 34px;border-radius:999px;background:var(--lima);color:var(--tinta);
-  font-family:'Inter Tight',sans-serif;font-weight:600;font-size:30px;letter-spacing:-.01em;box-shadow:0 0 60px rgba(212,249,105,.35)}
-.botao svg{width:28px;height:28px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* cartões de vidro numerados */
+.cart{display:grid;grid-template-columns:86px 1fr;gap:6px;padding:34px 36px;margin-bottom:20px}
+.cart .n{font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:.2em;color:var(--lima);padding-top:10px}
+.cart h3{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:44px;letter-spacing:-.035em;line-height:1.02}
+.cart p{margin-top:12px;font-size:25px;line-height:1.42;color:var(--d1)}
+.botao{display:inline-flex;align-items:center;gap:16px;padding:26px 36px;border-radius:999px;background:var(--lima);color:var(--preto);
+  font-family:'Inter Tight',sans-serif;font-weight:700;font-size:31px;letter-spacing:-.02em;box-shadow:0 0 80px rgba(212,249,105,.45)}
+.botao svg{width:28px;height:28px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body>
 
-<!-- 01 · CAPA -->
-<section class="slide">
-  <div class="z topo"><img src="img/nexa-escuro.svg" alt="NEXA"><span>Leitura da semana · 12/2026</span></div>
-  <div class="lima-luz" style="width:700px;height:500px;left:190px;top:260px;opacity:.55"></div>
-  <div class="z mosaico">
-    <div class="card" style="left:0;top:0;width:300px;height:300px"><img src="img/natura-avon.jpg" alt=""></div>
-    <div class="card" style="left:318px;top:0;width:300px;height:300px"><img src="img/magalu.jpg" alt=""></div>
-    <div class="card" style="left:636px;top:0;width:300px;height:300px"><img src="img/decolar.jpg" alt=""></div>
-    <div class="card" style="left:0;top:318px;width:222px;height:222px"><img src="img/rd-saude.jpg" alt=""></div>
-    <div class="card" style="left:238px;top:318px;width:222px;height:222px"><img src="img/renner.jpg" alt=""></div>
-    <div class="card" style="left:476px;top:318px;width:222px;height:222px"><img src="img/kavak.jpg" alt=""></div>
-    <div class="card" style="left:714px;top:318px;width:222px;height:222px"><img src="img/vtex.jpg" alt=""></div>
-  </div>
-  <p class="z rot" style="left:72px;top:770px">Muse · o agente de IA da Meta chegou ao Brasil</p>
-  <h1 class="z t" style="top:820px;font-size:104px">As maiores marcas<br>do país já estão<br><i>dentro de um agente.</i></h1>
-  <div class="z pe"><span>Imagens: reprodução @muse / Instagram</span><span class="pg"><b>01</b> / 08 &nbsp;→</span></div>
+<!-- 01 · CAPA: o agente no centro, as marcas em órbita -->
+<section class="slide" style="--ly:34%">
+  <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span class="vivo"><i></i>IA nas empresas · 12/2026</span></div>
+  <svg class="rede" viewBox="0 0 1080 1350"><g stroke="rgba(212,249,105,.32)" stroke-width="1.2" fill="none">
+    <path d="M540 470 C 430 420, 320 380, 230 360"/><path d="M540 470 C 650 420, 760 380, 860 350"/>
+    <path d="M540 470 C 420 540, 320 600, 230 660"/><path d="M540 470 C 660 540, 760 600, 860 660"/>
+    <path d="M540 470 L 540 250"/></g></svg>
+  <div class="anel" style="left:540px;top:470px;width:420px;height:420px"></div>
+  <div class="anel l" style="left:540px;top:470px;width:640px;height:640px"></div>
+  <div class="anel" style="left:540px;top:470px;width:900px;height:900px;border-color:rgba(242,243,238,.06)"></div>
+  <div class="nucleo" style="left:540px;top:470px;width:150px;height:150px"></div>
+  <div class="no forte" style="left:540px;top:590px">Muse</div>
+  <img class="boneco longe" src="img/rec/vtex.png" style="left:478px;top:120px;width:124px" alt="">
+  <img class="boneco" src="img/rec/natura-avon.png" style="left:60px;top:190px;width:250px" alt="">
+  <img class="boneco" src="img/rec/decolar.png" style="left:770px;top:170px;width:250px" alt="">
+  <img class="boneco" src="img/rec/renner.png" style="left:70px;top:520px;width:230px" alt="">
+  <img class="boneco" src="img/rec/kavak.png" style="left:790px;top:520px;width:230px" alt="">
+  <div class="chao" style="left:40px;top:770px;width:300px;height:60px"></div>
+  <div class="chao" style="left:760px;top:770px;width:300px;height:60px"></div>
+  <p class="z rot" style="left:70px;top:900px">O Muse, agente de IA da Meta, chegou ao Brasil</p>
+  <h1 class="z t" style="top:946px;font-size:92px">As maiores marcas<br>do país já estão <em>dentro<br>de um agente.</em></h1>
+  <div class="z pe"><span>Imagens: reprodução @muse / Instagram</span><span><b>01</b> / 08 &nbsp;→</span></div>
 </section>
 
-<!-- 02 · O QUE É -->
-<section class="slide esc">
+<!-- 02 · EXECUTA: registro de execução do agente -->
+<section class="slide" style="--lx:80%;--ly:20%">
   <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>O que aconteceu</span></div>
-  <div class="lima-luz" style="width:620px;height:520px;right:-180px;top:-120px;opacity:.35"></div>
-  <p class="z rot" style="left:72px;top:190px"><b>03.12.2026</b> · lançamento no Brasil</p>
-  <h2 class="z t" style="top:238px;font-size:112px">O Muse não responde.<br><i>Executa.</i></h2>
-  <div class="z" style="left:72px;right:72px;top:530px">
-    <div class="verbo"><span class="n">01</span><span class="v">Compara preços <small>entre lojas</small></span></div>
-    <div class="verbo"><span class="n">02</span><span class="v">Acompanha pedidos <small>e confere voos</small></span></div>
-    <div class="verbo"><span class="n">03</span><span class="v">Compra ingressos <small>e reserva viagens</small></span></div>
-    <div class="verbo"><span class="n">04</span><span class="v">Preenche formulários <small>e negocia</small></span></div>
-    <div class="verbo" style="border-bottom:1px solid var(--linha-c)"><span class="n">05</span><span class="v"><i style="font-style:italic;color:var(--lima)">Pede aprovação</i> <small>antes de comprar ou enviar</small></span></div>
+  <p class="z rot" style="left:70px;top:180px"><b>03.12.2026</b> · lançamento no Brasil</p>
+  <h2 class="z t" style="top:226px;font-size:118px">O Muse não<br>responde. <em>Executa.</em></h2>
+  <div class="z vidro log">
+    <div class="log-cab"><span><b>Muse</b> · tarefas</span><span>ilustração</span></div>
+    <div class="passo"><span class="h">09:12</span><span class="a">Compara preços <span>entre lojas</span></span><span class="st ok">feito</span></div>
+    <div class="passo"><span class="h">09:14</span><span class="a">Acompanha o pedido <span>e confere o voo</span></span><span class="st ok">feito</span></div>
+    <div class="passo"><span class="h">09:15</span><span class="a">Preenche formulários <span>e negocia</span></span><span class="st ok">feito</span></div>
+    <div class="passo"><span class="h">09:16</span><span class="a">Compra 2 ingressos <span>de cinema</span></span><span class="st esp">sua aprovação</span></div>
   </div>
-  <p class="z corpo" style="left:72px;right:72px;top:1080px;font-size:26px">No WhatsApp, no app e em muse.ai. Na mesma semana, o Google liberou as Tarefas do Gemini e a OpenAI ampliou o Dots: <b>a corrida dos agentes chegou ao consumidor.</b></p>
-  <div class="z pe"><span>Fontes: Meta · Times Brasil, 03/12/2026</span><span class="pg"><b>02</b> / 08 &nbsp;→</span></div>
+  <p class="z corpo" style="left:70px;right:70px;top:1120px;font-size:25px">No WhatsApp, no app e em muse.ai. Na mesma semana, o Google liberou as Tarefas do Gemini e a OpenAI ampliou o Dots: <b>a corrida dos agentes chegou ao consumidor.</b></p>
+  <div class="z pe"><span>Fontes: Meta · Times Brasil, 03/12/2026</span><span><b>02</b> / 08 &nbsp;→</span></div>
 </section>
 
-<!-- 03 · QUEM ESTÁ DENTRO -->
-<section class="slide">
-  <div class="z topo"><img src="img/nexa-escuro.svg" alt="NEXA"><span>Quem está dentro</span></div>
-  <p class="z rot" style="left:72px;top:180px">Estreia com <b>mais de 20 parceiros</b></p>
-  <h2 class="z t" style="top:226px;font-size:104px">Não é teste de startup.<br><i>É o varejo grande.</i></h2>
-  <div class="z" style="left:72px;right:72px;top:520px">
-    <div class="setor"><span class="s">Varejo</span><span class="m">Magalu, Shopee, Carrefour, Atacadão <span>e</span> Sam's Club</span></div>
-    <div class="setor"><span class="s">Moda e beleza</span><span class="m">Renner, Riachuelo, Natura, Avon, Grupo Boticário <span>e</span> Arezzo</span></div>
-    <div class="setor"><span class="s">Viagem e carros</span><span class="m">Decolar, CVC, Localiza, Movida <span>e</span> Kavak</span></div>
-    <div class="setor"><span class="s">Saúde</span><span class="m">RD Saúde <span>e</span> Wellhub</span></div>
-    <div class="setor" style="border-bottom:1px solid var(--linha)"><span class="s">E mais</span><span class="m">Rappi, Cinépolis, Cogna, Gocase <span>e as lojas</span> VTEX</span></div>
-  </div>
-  <div class="z pe"><span>Fontes: Meta · Times Brasil · InvestNews</span><span class="pg"><b>03</b> / 08 &nbsp;→</span></div>
+<!-- 03 · QUEM ESTÁ DENTRO: mapa de conexões -->
+<section class="slide" style="--ly:62%">
+  <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>Quem está dentro</span></div>
+  <p class="z rot" style="left:70px;top:180px">Estreia com <b>mais de 20 parceiros</b></p>
+  <h2 class="z t" style="top:226px;font-size:100px">Não é teste de<br>startup. <em>É o varejo<br>grande.</em></h2>
+  <svg class="rede" viewBox="0 0 1080 1350"><g stroke="rgba(212,249,105,.28)" stroke-width="1.2" fill="none">
+    <path d="M540 850 L 250 640"/><path d="M540 850 L 540 640"/><path d="M540 850 L 830 640"/>
+    <path d="M540 850 L 200 850"/><path d="M540 850 L 880 850"/>
+    <path d="M540 850 L 250 1060"/><path d="M540 850 L 540 1080"/><path d="M540 850 L 830 1060"/>
+    <path d="M540 850 L 150 740"/><path d="M540 850 L 930 740"/><path d="M540 850 L 150 960"/><path d="M540 850 L 930 960"/>
+  </g></svg>
+  <div class="anel l" style="left:540px;top:850px;width:300px;height:300px"></div>
+  <div class="nucleo" style="left:540px;top:850px;width:110px;height:110px"></div>
+  <div class="no forte" style="left:540px;top:850px">Muse</div>
+  <div class="no" style="left:250px;top:640px">Magalu</div>
+  <div class="no" style="left:540px;top:640px">Renner</div>
+  <div class="no" style="left:830px;top:640px">Natura · Avon</div>
+  <div class="no" style="left:150px;top:740px">Carrefour</div>
+  <div class="no" style="left:900px;top:740px">Grupo Boticário</div>
+  <div class="no" style="left:200px;top:850px">RD Saúde</div>
+  <div class="no" style="left:880px;top:850px">Decolar</div>
+  <div class="no" style="left:150px;top:960px">Localiza</div>
+  <div class="no" style="left:930px;top:960px">Riachuelo</div>
+  <div class="no" style="left:250px;top:1060px">Shopee</div>
+  <div class="no" style="left:540px;top:1080px">VTEX</div>
+  <div class="no" style="left:830px;top:1060px">Kavak</div>
+  <p class="z corpo" style="left:70px;right:70px;top:1150px;font-size:23px;text-align:center;color:var(--d2)">e CVC, Movida, Arezzo, Atacadão, Sam's Club, Rappi, Wellhub, Cinépolis, Cogna, Gocase…</p>
+  <div class="z pe"><span>Fontes: Meta · Times Brasil · InvestNews</span><span><b>03</b> / 08 &nbsp;→</span></div>
 </section>
 
-<!-- 04 · A LIÇÃO DA VTEX -->
-<section class="slide">
-  <div class="z topo"><img src="img/nexa-escuro.svg" alt="NEXA"><span>O detalhe que importa</span></div>
-  <div class="lima-luz" style="width:520px;height:420px;left:-120px;top:240px;opacity:.5"></div>
-  <div class="z card" style="left:72px;top:170px;width:470px;height:470px"><img src="img/vtex.jpg" alt=""><span class="tag">VTEX</span></div>
-  <div class="z" style="left:586px;right:72px;top:200px">
-    <p class="rot">Uma integração</p>
-    <p class="t" style="position:static;font-size:66px;margin-top:16px">e a loja inteira<br>entra junto.</p>
-    <p class="corpo" style="margin-top:26px;font-size:25px">Pela VTEX, o Muse já encontra produtos na <b>C&amp;A, Asics, Pague Menos, Whirlpool, Electrolux</b> e em muitas outras lojas.</p>
+<!-- 04 · VTEX: uma conexão, muitas lojas -->
+<section class="slide" style="--lx:24%;--ly:44%">
+  <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>O detalhe que importa</span></div>
+  <p class="z rot" style="left:70px;top:180px">Uma integração</p>
+  <h2 class="z t" style="top:226px;font-size:104px">E a loja inteira<br><em>entra junto.</em></h2>
+  <img class="boneco" src="img/rec/vtex.png" style="left:70px;top:480px;width:360px" alt="">
+  <div class="chao" style="left:40px;top:900px;width:420px;height:70px"></div>
+  <svg class="rede" viewBox="0 0 1080 1350"><g stroke="rgba(212,249,105,.4)" stroke-width="1.4" fill="none">
+    <path d="M420 690 C 560 690, 600 520, 760 520"/><path d="M420 690 C 560 690, 600 610, 760 610"/>
+    <path d="M420 690 L 760 700"/><path d="M420 690 C 560 690, 600 790, 760 790"/><path d="M420 690 C 560 690, 600 880, 760 880"/>
+  </g></svg>
+  <div class="no" style="left:850px;top:520px">C&amp;A</div>
+  <div class="no" style="left:850px;top:610px">Asics</div>
+  <div class="no" style="left:850px;top:700px">Pague Menos</div>
+  <div class="no" style="left:850px;top:790px">Whirlpool</div>
+  <div class="no" style="left:850px;top:880px">Electrolux</div>
+  <div class="no fraco" style="left:850px;top:960px;color:var(--d2)">+ muitas lojas</div>
+  <div class="z vidro" style="left:70px;right:70px;top:1040px;padding:30px 36px">
+    <p class="corpo" style="font-size:27px"><b>Quem tem sistema conectado entra primeiro.</b> O agente só compra, consulta e acompanha onde consegue conversar com o sistema da empresa.</p>
   </div>
-  <h2 class="z t" style="top:745px;font-size:100px">Quem tem sistema<br>conectado <i>entra primeiro.</i></h2>
-  <div class="z fio" style="left:72px;right:72px;top:1000px"></div>
-  <p class="z corpo" style="left:72px;right:72px;top:1036px">O agente só compra, consulta e acompanha onde ele consegue <b>conversar com o sistema da empresa</b>. Catálogo, estoque e pedido organizados e acessíveis viraram a nova vitrine.</p>
-  <div class="z pe"><span>Fonte: @muse / Instagram, 03/12/2026</span><span class="pg"><b>04</b> / 08 &nbsp;→</span></div>
+  <div class="z pe"><span>Fonte: @muse / Instagram, 03/12/2026</span><span><b>04</b> / 08 &nbsp;→</span></div>
 </section>
 
-<!-- 05 · NÃO É HYPE -->
-<section class="slide esc">
+<!-- 05 · 76% -->
+<section class="slide" style="--ly:40%">
   <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>Os números</span></div>
-  <div class="lima-luz" style="width:760px;height:560px;left:-160px;top:220px;opacity:.28"></div>
-  <p class="z rot" style="left:72px;top:190px">Agentes de IA em produção</p>
-  <div class="z grande" style="left:62px;top:250px;color:var(--lima)">76%</div>
-  <p class="z t" style="left:72px;right:72px;top:520px;font-size:60px">das empresas brasileiras já operam<br>agentes de IA. <i>Acima dos EUA.</i></p>
-  <div class="z" style="left:72px;right:72px;top:740px">
-    <div class="barra br"><span class="p">Brasil</span><div class="trilho"><div class="enche" style="width:76%"></div></div><span class="v">76%</span></div>
-    <div class="barra"><span class="p">EUA</span><div class="trilho"><div class="enche" style="width:67%"></div></div><span class="v">67%</span></div>
-    <div class="barra"><span class="p">Média global</span><div class="trilho"><div class="enche" style="width:62%"></div></div><span class="v">62%</span></div>
+  <p class="z rot" style="left:70px;top:180px">Agentes de IA em produção</p>
+  <div class="anel" style="left:540px;top:540px;width:580px;height:580px"></div>
+  <div class="halo" style="left:290px;top:290px;width:500px;height:500px"></div>
+  <div class="medidor" style="--p:76;--e:22px;left:290px;top:290px;width:500px;height:500px"></div>
+  <div class="num" style="left:540px;top:515px;font-size:190px;color:var(--osso)">76<span style="font-size:96px;color:var(--lima)">%</span></div>
+  <div class="num" style="left:540px;top:640px;font-family:'JetBrains Mono',monospace;font-weight:400;font-size:17px;letter-spacing:.22em;color:var(--d2);text-transform:uppercase">das empresas brasileiras</div>
+  <h2 class="z t" style="top:850px;font-size:58px">já operam agentes de IA.<br><em>Acima dos EUA.</em></h2>
+  <div class="z" style="left:70px;right:70px;top:1010px">
+    <div class="barra br"><span class="p">Brasil</span><div class="tr"><div class="en" style="width:76%"></div></div><span class="v">76%</span></div>
+    <div class="barra"><span class="p">EUA</span><div class="tr"><div class="en" style="width:67%"></div></div><span class="v">67%</span></div>
+    <div class="barra"><span class="p">Média global</span><div class="tr"><div class="en" style="width:62%"></div></div><span class="v">62%</span></div>
   </div>
-  <p class="z corpo" style="left:72px;right:72px;top:1030px;font-size:26px">O Muse é a parte que o consumidor vê. <b>Dentro das empresas, os agentes já estão trabalhando.</b></p>
-  <div class="z pe"><span>Fonte: Sinch, The AI Production Paradox, 2026 · 2.527 executivos</span><span class="pg"><b>05</b> / 08 &nbsp;→</span></div>
+  <div class="z pe"><span>Fonte: Sinch, The AI Production Paradox, 2026 · 2.527 executivos</span><span><b>05</b> / 08 &nbsp;→</span></div>
 </section>
 
 <!-- 06 · O OUTRO LADO -->
-<section class="slide">
-  <div class="z topo"><img src="img/nexa-escuro.svg" alt="NEXA"><span>O outro lado</span></div>
-  <p class="z rot" style="left:72px;top:180px">Adotar ficou fácil</p>
-  <h2 class="z t" style="top:226px;font-size:104px">O difícil é<br><i>sustentar.</i></h2>
-  <div class="z" style="left:72px;right:72px;top:500px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
-    <div style="border-top:2px solid var(--tinta);padding-top:26px">
-      <div class="grande" style="font-size:190px">80%</div>
-      <p class="corpo" style="margin-top:20px;font-size:26px">das empresas brasileiras já <b>pararam ou voltaram atrás</b> em alguma implementação de IA por problemas de governança.</p>
-      <p class="fonte" style="margin-top:16px">Sinch, 2026</p>
-    </div>
-    <div style="border-top:2px solid var(--tinta);padding-top:26px">
-      <div class="grande" style="font-size:190px">34%</div>
-      <p class="corpo" style="margin-top:20px;font-size:26px">das médias e grandes empresas <b>têm política de segurança</b> específica para agentes de IA.</p>
-      <p class="fonte" style="margin-top:16px">ABES/IDC, Mercado Brasileiro de Software 2026</p>
-    </div>
-  </div>
-  <p class="z corpo" style="left:72px;right:72px;top:1080px;font-size:27px">O próprio Muse pede aprovação antes de comprar. <b>Agente bom é o que executa com regra, dado protegido e uma pessoa onde importa.</b></p>
-  <div class="z pe"><span>Fontes: Sinch · ABES/IDC</span><span class="pg"><b>06</b> / 08 &nbsp;→</span></div>
+<section class="slide" style="--ly:55%">
+  <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>O outro lado</span></div>
+  <p class="z rot" style="left:70px;top:180px">Adotar ficou fácil</p>
+  <h2 class="z t" style="top:226px;font-size:112px">O difícil é<br><em>sustentar.</em></h2>
+  <div class="halo" style="left:95px;top:520px;width:380px;height:380px"></div>
+  <div class="medidor" style="--p:80;--e:16px;left:95px;top:520px;width:380px;height:380px"></div>
+  <div class="num" style="left:285px;top:710px;font-size:120px">80<span style="font-size:60px;color:var(--lima)">%</span></div>
+  <div class="halo" style="left:605px;top:520px;width:380px;height:380px"></div>
+  <div class="medidor" style="--p:34;--e:16px;left:605px;top:520px;width:380px;height:380px"></div>
+  <div class="num" style="left:795px;top:710px;font-size:120px">34<span style="font-size:60px;color:var(--lima)">%</span></div>
+  <p class="z corpo" style="left:70px;width:430px;top:940px;font-size:24px;text-align:center">já <b>pararam ou voltaram atrás</b> em alguma implementação de IA por governança <span style="display:block;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.1em;color:var(--d2)">SINCH, 2026</span></p>
+  <p class="z corpo" style="left:580px;width:430px;top:940px;font-size:24px;text-align:center">das médias e grandes <b>têm política de segurança</b> para agentes de IA <span style="display:block;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.1em;color:var(--d2)">ABES/IDC, 2026</span></p>
+  <p class="z corpo" style="left:70px;right:70px;top:1130px;font-size:25px">O próprio Muse pede aprovação antes de comprar. <b>Agente bom executa com regra, dado protegido e uma pessoa onde importa.</b></p>
+  <div class="z pe"><span>Fontes: Sinch · ABES/IDC</span><span><b>06</b> / 08 &nbsp;→</span></div>
 </section>
 
 <!-- 07 · PRA SUA EMPRESA -->
-<section class="slide">
-  <div class="z topo"><img src="img/nexa-escuro.svg" alt="NEXA"><span>O que muda pra sua empresa</span></div>
-  <h2 class="z t" style="top:170px;font-size:96px">O recado do Muse<br><i>não é pro consumidor.</i></h2>
-  <div class="z" style="left:72px;right:72px;top:460px">
-    <div class="ponto3"><span class="n">1</span><div><h3>Seu cliente vai chegar com um agente.</h3><p>Quem não está conectado some da busca, do pedido e da comparação.</p></div></div>
-    <div class="ponto3"><span class="n">2</span><div><h3>Agente que executa precisa de processo.</h3><p>Dados organizados e sistemas que conversam vêm antes da IA, não depois.</p></div></div>
-    <div class="ponto3" style="border-bottom:1px solid var(--linha)"><span class="n">3</span><div><h3>A vantagem é de quem opera com IA, não de quem testa.</h3><p>As grandes já colocaram agentes pra trabalhar. O espaço agora é das médias.</p></div></div>
+<section class="slide" style="--lx:85%;--ly:15%">
+  <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>O que muda pra sua empresa</span></div>
+  <h2 class="z t" style="top:180px;font-size:96px">O recado do Muse<br><em>é pras empresas.</em></h2>
+  <div class="z" style="left:70px;right:70px;top:440px">
+    <div class="vidro cart"><span class="n">01</span><div><h3>Seu cliente vai chegar com um agente.</h3><p>Quem não está conectado some da busca, do pedido e da comparação.</p></div></div>
+    <div class="vidro cart"><span class="n">02</span><div><h3>Agente que executa precisa de processo.</h3><p>Dados organizados e sistemas que conversam vêm antes da IA, não depois.</p></div></div>
+    <div class="vidro cart"><span class="n">03</span><div><h3>Quem opera com IA sai na frente.</h3><p>As grandes já colocaram agentes pra trabalhar. O espaço agora é das médias.</p></div></div>
   </div>
-  <div class="z pe"><span>Leitura NEXA</span><span class="pg"><b>07</b> / 08 &nbsp;→</span></div>
+  <div class="z pe"><span>Leitura NEXA</span><span><b>07</b> / 08 &nbsp;→</span></div>
 </section>
 
 <!-- 08 · CHAMADA -->
-<section class="slide esc">
+<section class="slide" style="--ly:62%">
   <div class="z topo"><img src="img/nexa-claro.svg" alt="NEXA"><span>Fábrica de soluções com IA</span></div>
-  <div class="lima-luz" style="width:820px;height:640px;left:130px;top:300px;opacity:.32"></div>
-  <p class="z rot" style="left:72px;top:200px">Service-as-a-Software</p>
-  <h2 class="z t" style="top:248px;font-size:110px">O Muse trabalha<br>pro consumidor.<br><i>Quem trabalha pela<br>sua operação?</i></h2>
-  <p class="z corpo" style="left:72px;right:150px;top:770px">A NEXA constrói agentes, automações e sistemas sob medida que <b>executam o trabalho do seu time</b>, ligados ao que a empresa já usa. Você não compra mais uma ferramenta: <b>paga pela dor resolvida.</b></p>
-  <div class="z" style="left:72px;top:1010px"><span class="botao">Conte a sua dor em nexatech.ia.br <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-  <div class="z pe"><span>NEXA · Fábrica de soluções com IA e tecnologia</span><span class="pg"><b>08</b> / 08</span></div>
+  <div class="anel l" style="left:540px;top:1350px;width:1300px;height:1300px"></div>
+  <div class="anel" style="left:540px;top:1350px;width:1000px;height:1000px"></div>
+  <p class="z rot" style="left:70px;top:180px"><b>Service-as-a-Software</b></p>
+  <h2 class="z t" style="top:226px;font-size:106px">O Muse trabalha<br>pro consumidor.<br><em>Quem trabalha<br>pela sua operação?</em></h2>
+  <p class="z corpo" style="left:70px;right:140px;top:760px">A NEXA constrói agentes, automações e sistemas sob medida que <b>executam o trabalho do seu time</b>, ligados ao que a empresa já usa. Você não compra mais uma ferramenta: <b>paga pela dor resolvida.</b></p>
+  <div class="z" style="left:70px;top:1010px"><span class="botao">Conte a sua dor em nexatech.ia.br <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  <div class="z pe"><span>NEXA · Fábrica de soluções com IA e tecnologia</span><span><b>08</b> / 08</span></div>
 </section>
 
 </body></html>
