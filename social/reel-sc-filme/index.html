@@ -1,350 +1,458 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Reel Sales Coach · filme de produto</title>
+<title>Reel Sales Coach · a call de R$ 184 mil</title>
 <link rel="stylesheet" href="inter.css">
 <style>
-/* Filme de produto 9:16, 60 s, em 7 cenas. Visual claro e minimalista: fundo off-white com linhas curvas
-   bem leves, texto quase preto, azul-marinho do Sales Coach como único acento sobre azul bem claro, só
-   Inter Tight (sem serifa; a ênfase dos títulos é a cor). Interface em cartões brancos com sombra suave,
-   barras de esqueleto e avatares redondos. Tudo é função do tempo: renderAt(t) desenha qualquer instante,
-   e ?play toca no navegador. Área segura do Instagram: nada importante acima de 220 px nem abaixo de 1540. */
-:root{--fundo:#F7F7F5;--tinta:#111111;--navy:#0F2C5C;--claro:#EAF0FA;--cinza:#74777D;--cinza2:#A6A9AE;--sk:#ECECE9;--fio:rgba(17,17,17,.07)}
+/* Reel 9:16, 60 s, a 100 bpm (25 compassos de 2,4 s; todo corte cai na batida).
+   Uma call só, contada duas vezes: sem o Sales Coach (objeção de preço, silêncio, desconto, cliente some) e,
+   depois de rebobinar, com o Sales Coach (dica na hora, dor quantificada, "Fechado"). Depois do clímax, quatro
+   provas rápidas (análise, CRM, gestão, todas as calls) e o fecho.
+   Visual claro, só Inter Tight (sem serifa), azul-marinho como único acento; o clímax inverte para marinho cheio.
+   Tudo é função do tempo: renderAt(t) desenha qualquer instante (a rebobinada é a própria cena tocada ao
+   contrário) e ?play toca no navegador. Área segura do Instagram: 220 px no alto, 380 px embaixo. */
+:root{--fundo:#F7F7F5;--tinta:#111111;--navy:#0F2C5C;--claro:#EAF0FA;--azul2:#9DB8E8;--cinza:#74777D;--cinza2:#A6A9AE;--fio:rgba(17,17,17,.08)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#ddd}
-body{font-family:'Inter Tight',sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
+body{font-family:'Inter Tight',sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum"}
 #palco{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--fundo)}
 #palco::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 46%,#fff 0,rgba(255,255,255,0) 70%)}
 #linhas{position:absolute;left:-200px;top:-100px;width:1480px;height:2120px}
-#linhas path{fill:none;stroke:rgba(17,17,17,.05);stroke-width:1.5}
-.cena{position:absolute;inset:0;display:none;will-change:opacity,transform}
-.cam{position:absolute;inset:0;transform-origin:540px 1050px}
-.h{position:absolute;left:80px;right:80px;top:250px;font-weight:600;font-size:84px;line-height:1.03;letter-spacing:-.045em;color:var(--tinta)}
-.h .w{display:inline-block;white-space:pre}
-.h em{font-style:normal;color:var(--navy)}
-.abs{position:absolute}
-.card{background:#fff;border-radius:30px;border:1px solid rgba(17,17,17,.05);
-  box-shadow:0 24px 60px -28px rgba(15,44,92,.22),0 6px 18px -10px rgba(17,17,17,.08)}
-.av{border-radius:50%;object-fit:cover;display:block;background:#e9e9e6;flex:none}
-.sk{display:block;height:12px;border-radius:6px;background:var(--sk)}
-.rot{font-size:24px;font-weight:500;letter-spacing:.02em;color:var(--cinza)}
-.tag{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:21px;background:var(--claro);color:var(--navy);font-size:24px;font-weight:600;white-space:nowrap}
-.tag.cz{background:#F0F0EE;color:var(--cinza)}
+#linhas path{fill:none;stroke:rgba(17,17,17,.045);stroke-width:1.5}
+.cn{position:absolute;inset:0}
+.navy{background:var(--navy);color:#fff}
+.av{border-radius:50%;object-fit:cover;display:block;flex:none;background:#e6e6e3}
+.card{background:#fff;border-radius:36px;border:1px solid rgba(17,17,17,.05);box-shadow:0 30px 70px -30px rgba(15,44,92,.25),0 6px 18px -10px rgba(17,17,17,.08)}
+em{font-style:normal;color:var(--navy)}
 
-/* cena 1: lista de reuniões */
-.lin{position:absolute;left:0;width:920px;height:112px;display:flex;align-items:center;gap:20px;padding:0 26px;border-radius:26px}
-.lin .av{width:60px;height:60px}
-.lin .tx{flex:1;min-width:0}
-.lin b{display:block;font-weight:600;font-size:31px;letter-spacing:-.02em;white-space:nowrap}
-.lin .nt{display:flex;align-items:center;gap:10px;margin-top:12px}
-.lin .dur{font-weight:500;font-size:27px;color:var(--cinza);white-space:nowrap}
-.fum{position:absolute;border-radius:50%;filter:blur(70px)}
+/* gancho */
+#hook div{position:absolute;left:76px;font-weight:600;letter-spacing:-.055em;line-height:.95}
+.hk1{top:560px;font-size:176px}.hk2{top:736px;font-size:176px}
+.hk3{top:950px;font-size:172px;color:var(--navy);white-space:nowrap}
+#hook .hk4{top:1170px;font-size:38px;font-weight:500;letter-spacing:-.01em;color:var(--cinza)}
 
-/* cena 2 */
-.mc{position:absolute;width:372px;padding:22px 24px;border-radius:26px}
-.mc .tp{display:flex;align-items:center;gap:16px}
-.mc .av{width:58px;height:58px}
-.mc b{display:block;font-weight:600;font-size:29px;letter-spacing:-.02em;white-space:nowrap}
-.mc small{display:block;font-size:22px;color:var(--cinza);margin-top:3px;white-space:nowrap}
-.mc .sk{margin-top:14px}
+/* a call */
+#ccam{position:absolute;inset:0}
+.hdr{position:absolute;left:60px;top:236px;width:960px;height:64px;display:flex;align-items:center;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 22px;border-radius:30px;background:#fff;border:1px solid var(--fio);font-size:28px;font-weight:500;white-space:nowrap}
+.pill b{font-weight:600}
+#dval.x{text-decoration:line-through;color:var(--cinza2);font-weight:500}
+.temp i{width:12px;height:12px;border-radius:50%;background:currentColor}
+.temp.q,.temp.mq{background:var(--navy);color:#fff;border-color:var(--navy)}
+.temp.m{background:var(--claro);color:var(--navy);border-color:transparent}
+.temp.f{background:#ECECE9;color:var(--cinza);border-color:transparent}
+.pill.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600;font-size:25px;padding:0 18px;gap:8px}
+.pill.on img{height:26px;filter:brightness(0) invert(1)}
+.rec{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:28px;font-weight:500;color:var(--cinza)}
+.rec i{width:13px;height:13px;border-radius:50%;background:#E0334C}
+.tiles{position:absolute;left:60px;top:330px;width:960px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tile{position:relative;height:310px;border-radius:32px;overflow:hidden;background:#e6e6e3}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile span{position:absolute;left:16px;bottom:16px;height:46px;padding:0 16px;border-radius:23px;background:rgba(255,255,255,.94);display:flex;align-items:center;font-size:24px;font-weight:600}
+.tile u{position:absolute;inset:0;border-radius:32px;box-shadow:inset 0 0 0 7px var(--navy);opacity:0}
+.ts{position:absolute;left:60px;top:664px;width:960px;height:470px;overflow:hidden;-webkit-mask-image:linear-gradient(rgba(0,0,0,0) 0,#000 80px)}
+.bb{position:absolute;bottom:0;max-width:770px;padding:20px 30px 24px;border-radius:32px;font-size:39px;line-height:1.18;font-weight:500;letter-spacing:-.018em}
+.bb.m{left:0;background:#fff;border:1px solid rgba(17,17,17,.05);box-shadow:0 18px 40px -22px rgba(15,44,92,.28);border-bottom-left-radius:8px}
+.bb.v{right:0;background:var(--navy);color:#fff;border-bottom-right-radius:8px}
+.bb small{display:block;font-size:22px;font-weight:600;opacity:.5;margin-bottom:4px;letter-spacing:0}
+.bb i{font-style:normal;opacity:0}
+.bb mark{color:inherit;background:linear-gradient(#CADAF5,#CADAF5) no-repeat 0 92%/0% 44%}
+.bb.v mark{background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28))}
+#tsem{height:866px;-webkit-mask-image:none}
+#tsem .bb{bottom:auto;top:0}
+#sil{position:absolute;left:60px;top:1160px;width:960px;height:370px;text-align:center}
+#sil small{display:block;font-size:34px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--cinza2);margin-top:26px}
+#sil b{display:block;font-size:230px;font-weight:600;letter-spacing:-.06em;line-height:1}
+#sil hr{width:560px;height:3px;border:0;background:var(--cinza2);margin:18px auto 0;border-radius:2px;opacity:.5}
+#coach{position:absolute;left:60px;top:1160px;width:960px;height:372px;border-radius:40px;background:var(--navy);color:#fff;padding:30px 38px;box-shadow:0 40px 80px -30px rgba(15,44,92,.6)}
+.chd{display:flex;align-items:center;gap:12px;height:44px;font-size:29px;font-weight:600;letter-spacing:-.01em}
+.chd img{height:32px;filter:brightness(0) invert(1)}
+.chd span{margin-left:auto;display:flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:22px;background:#fff;color:var(--navy);font-size:24px;font-weight:600}
+.chd span i{width:11px;height:11px;border-radius:50%;background:var(--navy)}
+.tips{position:relative;height:180px;margin-top:8px}
+.tip{position:absolute;left:0;top:14px;right:0;font-size:41px;line-height:1.2;font-weight:400;letter-spacing:-.02em;color:rgba(255,255,255,.86)}
+.tip b{display:block;font-size:60px;line-height:1.08;font-weight:600;letter-spacing:-.04em;color:#fff;margin-bottom:6px}
+.cft{display:flex;align-items:center;gap:10px;height:56px}
+.cr{height:48px;padding:0 16px;border-radius:24px;border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;gap:8px;font-size:24px;font-weight:500;color:rgba(255,255,255,.6);white-space:nowrap}
+.cr.ok{background:#fff;border-color:#fff;color:var(--navy);font-weight:600}
+.cr svg{width:20px;height:20px;stroke:currentColor;display:none}.cr.ok svg{display:block}
+.cnt{margin-left:auto;display:flex;align-items:baseline;gap:10px;font-size:24px;color:rgba(255,255,255,.6)}
+.cnt b{font-size:66px;font-weight:600;letter-spacing:-.05em;color:#fff;line-height:1}
+#giant{position:absolute;inset:0;background:rgba(247,247,245,.975)}
+#giant small{position:absolute;left:80px;top:500px;display:flex;align-items:center;gap:16px;font-size:36px;font-weight:500;color:var(--cinza)}
+#giant small img{width:64px;height:64px}
+#giant p{position:absolute;left:66px;top:600px;font-size:262px;line-height:.9;font-weight:600;letter-spacing:-.065em;transform-origin:0 50%}
 
-/* cena 3 */
-.chip{position:absolute;left:0;top:0;height:54px;padding:0 20px;border-radius:27px;background:#fff;border:1px solid rgba(17,17,17,.06);
-  box-shadow:0 10px 24px -14px rgba(15,44,92,.25);display:flex;align-items:center;gap:5px;font-size:23px;font-weight:500;color:#3a3d42;white-space:nowrap}
-.chip i{display:block;width:4px;border-radius:2px;background:var(--cinza2)}
-.logo{position:absolute;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 30px 70px -24px rgba(15,44,92,.45),0 0 0 1px rgba(17,17,17,.05)}
-.res{position:absolute;left:90px;width:900px;height:150px;display:flex;align-items:center;gap:22px;padding:0 28px}
-.res .av{width:70px;height:70px}
-.res .tx{flex:1;min-width:0}
-.res b{display:block;font-weight:600;font-size:32px;letter-spacing:-.02em;white-space:nowrap}
-.res .ps{display:flex;align-items:center;gap:8px;font-size:25px;color:var(--cinza);margin-top:6px;white-space:nowrap}
-.res .ps svg{width:24px;height:24px;stroke:var(--navy)}
-.nota{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:36px;letter-spacing:-.03em;color:var(--navy);background:var(--claro);flex:none}
+/* os dias depois */
+.dk{position:absolute;left:76px;top:226px;display:flex;align-items:baseline;gap:24px}
+.dk small{font-size:70px;font-weight:500;letter-spacing:-.03em;color:var(--cinza)}
+.dk b{font-size:270px;font-weight:600;letter-spacing:-.06em;line-height:1}
+.dcard{position:absolute;left:60px;top:560px;width:960px;height:140px;display:flex;align-items:center;gap:22px;padding:0 30px}
+.dcard img{width:76px;height:76px}
+.dcard b{display:block;font-size:38px;font-weight:600;letter-spacing:-.02em}
+.dcard span{font-size:28px;color:var(--cinza)}
+#stamp{position:absolute;right:34px;top:30px;height:80px;padding:0 26px;border:6px solid var(--tinta);border-radius:16px;display:flex;align-items:center;font-size:44px;font-weight:700;letter-spacing:.06em;font-style:normal;background:#fff}
+.mg{position:absolute;right:60px;text-align:right}
+.mg p{display:inline-block;padding:22px 30px;border-radius:32px;border-bottom-right-radius:8px;background:var(--navy);color:#fff;font-size:38px;font-weight:500;letter-spacing:-.018em}
+.mg small{display:block;font-size:25px;color:var(--cinza);margin-top:10px}
+#filme{position:absolute;left:76px;top:1330px;font-size:100px;line-height:1;font-weight:600;letter-spacing:-.05em}
+#filme span{display:block}
 
-/* cena 4 */
-.call{left:80px;top:590px;width:920px;height:420px;padding:22px}
-.call .hd{display:flex;align-items:center;gap:12px;height:44px;font-weight:600;font-size:26px;letter-spacing:-.01em}
-.call .hd img{height:30px}
-.call .rec{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:500;font-size:24px;color:var(--cinza)}
-.call .rec i{width:12px;height:12px;border-radius:50%;background:#E0334C}
-.call .ts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-.call .t{position:relative;height:312px;border-radius:22px;overflow:hidden;background:#e9e9e6}
-.call .t img{width:100%;height:100%;object-fit:cover;display:block}
-.call .t span{position:absolute;left:14px;bottom:14px;height:40px;padding:0 14px;border-radius:20px;background:rgba(255,255,255,.92);display:flex;align-items:center;gap:8px;font-size:22px;font-weight:600}
-.call .t span u{display:flex;align-items:center;gap:3px;height:20px;text-decoration:none}
-.call .t span u i{display:block;width:3px;border-radius:2px;background:var(--navy)}
-.coach{left:80px;top:1040px;width:920px;padding:30px 30px 14px}
-.coach .hd{display:flex;align-items:center;gap:14px;font-weight:600;font-size:32px;letter-spacing:-.02em;margin-bottom:16px}
-.coach .hd i{width:14px;height:14px;border-radius:50%;background:var(--navy)}
-.coach .hd span{margin-left:auto}
-.dica{display:flex;align-items:center;gap:20px;height:104px;padding:0 22px;margin-bottom:14px;border-radius:22px;background:#FAFAF9;border:1px solid var(--fio);font-size:32px;font-weight:500;letter-spacing:-.015em}
-.dica .ic{width:54px;height:54px;border-radius:50%;background:var(--claro);display:flex;align-items:center;justify-content:center;flex:none}
-.dica .ic svg{width:28px;height:28px;stroke:var(--navy)}
+/* rebobinando */
+#rw{position:absolute;inset:0;pointer-events:none}
+#rw i{position:absolute;left:0;right:0;height:6px;background:rgba(15,44,92,.18)}
+#rw b{position:absolute;left:0;right:0;top:820px;text-align:center;font-size:200px;font-weight:600;letter-spacing:-.12em;color:var(--navy);opacity:.9}
 
-/* cena 5 */
-.pn{left:80px;width:920px;padding:28px 30px}
-.pn h4{font-weight:600;font-size:30px;letter-spacing:-.02em;margin-bottom:18px;display:flex;align-items:center}
-.pn h4 small{margin-left:auto;font-weight:500;font-size:23px;color:var(--cinza2)}
-.crit{display:grid;grid-template-columns:220px 1fr 64px;align-items:center;gap:18px;height:54px;font-size:28px;font-weight:500}
-.crit .tr{height:14px;border-radius:7px;background:var(--sk);overflow:hidden}
-.crit .tr i{display:block;height:100%;border-radius:7px;background:var(--navy)}
-.crit em{font-style:normal;text-align:right;color:var(--cinza);font-size:26px}
-.sinais{display:flex;flex-wrap:wrap;gap:12px}
-.sinais .tag{height:52px;border-radius:26px;font-size:26px;padding:0 20px}
-.sinais svg{width:22px;height:22px;stroke:var(--navy)}
-.ev{display:flex;align-items:center;gap:18px;height:84px;border-top:1px solid var(--fio);font-size:28px;font-weight:500;letter-spacing:-.01em}
-.ev:first-of-type{border-top:0}
-.ev .p{width:46px;height:46px;border-radius:50%;background:var(--claro);display:flex;align-items:center;justify-content:center;flex:none}
-.ev .p svg{width:24px;height:24px;stroke:var(--navy)}
-.ev small{margin-left:auto;font-size:23px;color:var(--cinza2);font-weight:500}
+/* virada */
+#titulo h2,#titulo h3{position:absolute;left:76px;font-weight:600;letter-spacing:-.055em;line-height:.98}
+#titulo h2{top:560px;font-size:142px}
+#titulo h3{top:726px;font-size:142px}
+#titulo h3 span{display:block}#titulo h3 span:first-child{color:var(--azul2)}
+.tg{position:absolute;left:76px;top:1100px;width:260px;height:140px;border-radius:70px}
+.tg i{position:absolute;left:13px;top:13px;width:114px;height:114px;border-radius:50%}
 
-/* cena 6 */
-.col{left:80px;top:580px;width:920px;height:960px;padding:26px;background:#FBFBFA;border-radius:34px;border:1px solid var(--fio)}
-.col .hd{display:flex;align-items:center;gap:14px;font-weight:600;font-size:32px;letter-spacing:-.02em;height:50px;margin-bottom:20px}
-.col .hd i{width:14px;height:14px;border-radius:50%;background:var(--navy)}
-.col .hd u{text-decoration:none;min-width:44px;height:44px;border-radius:22px;background:var(--claro);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:25px}
-.col .hd small{margin-left:auto;font-weight:500;font-size:23px;color:var(--cinza2)}
-.lead{position:absolute;left:26px;width:868px;height:262px;padding:22px 24px}
-.lead .tp{display:flex;align-items:center;gap:16px;margin-bottom:18px}
-.lead .av{width:56px;height:56px}
-.lead b{font-weight:600;font-size:30px;letter-spacing:-.02em}
-.lead .tp small{display:block;font-size:22px;color:var(--cinza)}
-.cps{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
-.cp{position:relative;height:66px}
-.cp label{display:block;font-size:22px;font-weight:500;color:var(--cinza2);letter-spacing:.01em}
-.cp .sk{position:absolute;left:0;top:40px;width:70%}
-.cp .v{position:absolute;left:0;top:28px;font-size:28px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
-.cp .v.tag{top:26px;height:38px;font-size:23px}
+/* clímax */
+#burst{position:absolute;inset:0;width:1080px;height:1920px}
+#climax .who{position:absolute;left:0;right:0;top:470px;display:flex;justify-content:center;align-items:center;gap:16px;font-size:34px;font-weight:500;color:rgba(255,255,255,.75)}
+#climax .who img{width:66px;height:66px}
+#fe{position:absolute;left:0;right:0;top:560px;text-align:center;font-size:226px;font-weight:600;letter-spacing:-.065em;line-height:1}
+#mc{position:absolute;left:0;right:0;top:812px;text-align:center;font-size:74px;font-weight:500;letter-spacing:-.04em;color:var(--azul2)}
+#vl{position:absolute;left:0;right:0;top:1030px;text-align:center;font-size:150px;font-weight:600;letter-spacing:-.055em;line-height:1}
+#sd{position:absolute;left:0;right:0;top:1230px;display:flex;justify-content:center;gap:16px}
+#sd span{height:68px;padding:0 30px;border-radius:34px;background:rgba(255,255,255,.14);display:flex;align-items:center;font-size:32px;font-weight:600}
+#sd span:first-child{background:#fff;color:var(--navy)}
 
-/* cena 7 */
-.tg{position:absolute;left:80px;top:1010px;width:280px;height:150px;border-radius:75px}
-.tg i{position:absolute;left:14px;top:14px;width:122px;height:122px;border-radius:50%;background:#fff;box-shadow:0 10px 24px -8px rgba(17,17,17,.3)}
-.tgl{position:absolute;left:400px;top:1036px}
-.tgl b{display:block;font-weight:600;font-size:46px;letter-spacing:-.03em}
-.tgl span{position:relative;display:block;height:44px;margin-top:6px;font-size:32px;font-weight:500;color:var(--cinza)}
-.tgl u{position:absolute;left:0;top:0;text-decoration:none;white-space:nowrap}
-.tgl #lig{color:var(--navy)}
-.fim{position:absolute;left:0;right:0;top:700px;text-align:center}
-.fim .logo{position:static;width:190px;height:190px;margin:0 auto 44px}
-.fim .logo img{width:104px}
-.fim h2{font-weight:600;font-size:104px;letter-spacing:-.05em;line-height:1;color:var(--navy)}
-.fim p{font-size:34px;font-weight:500;color:var(--cinza);margin-top:22px}
-.fim .url{display:inline-flex;align-items:center;height:76px;padding:0 34px;border-radius:38px;background:var(--navy);color:#fff;font-size:32px;font-weight:500;letter-spacing:-.01em;margin-top:60px}
+/* provas */
+.hd2{position:absolute;left:66px;top:232px;font-size:104px;line-height:1;font-weight:600;letter-spacing:-.055em}
+.hd2 span{display:block;white-space:nowrap}
+.pv{position:absolute;left:60px;top:496px;width:960px}
+/* análise */
+.an{padding:40px}
+.an .tp{display:flex;align-items:center;gap:36px}
+.anel{position:relative;width:220px;height:220px;flex:none}
+.anel svg{width:220px;height:220px;transform:rotate(-90deg)}
+.anel b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:104px;font-weight:600;letter-spacing:-.06em;color:var(--navy)}
+.an h4{font-size:46px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.an .sub{font-size:30px;color:var(--cinza);margin:8px 0 16px}
+.tgs{display:flex;gap:10px}
+.tgq{height:50px;padding:0 20px;border-radius:25px;display:flex;align-items:center;font-size:26px;font-weight:600;background:var(--claro);color:var(--navy);white-space:nowrap}
+.tgq.n{background:var(--navy);color:#fff}
+.fala{margin-top:34px}
+.fala div{display:flex;justify-content:space-between;font-size:28px;font-weight:500;color:var(--cinza)}
+.fala div b{color:var(--tinta);font-weight:600}
+.fala u{display:block;height:16px;border-radius:8px;background:var(--claro);margin-top:10px;overflow:hidden}
+.fala u i{display:block;height:100%;background:var(--navy);border-radius:8px}
+.an h5{font-size:26px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza2);margin:34px 0 6px}
+.mo{display:flex;align-items:center;gap:22px;height:106px;border-top:1px solid var(--fio);font-size:36px;font-weight:500;letter-spacing:-.02em;line-height:1.12}
+.mo:first-of-type{border-top:0}
+.mo span{flex:none;height:46px;padding:0 14px;border-radius:12px;background:var(--claro);color:var(--navy);font-size:26px;font-weight:600;display:flex;align-items:center}
+.prox{margin-top:14px;padding:26px 30px;border-radius:26px;background:var(--navy);color:#fff;font-size:35px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.prox b{font-weight:600;color:var(--azul2)}
+/* CRM */
+.kb{position:absolute;left:60px;top:496px;width:960px;height:300px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.kc{border-radius:30px;background:#EFEFEC;padding:18px 16px}
+.kc h6{display:flex;align-items:center;justify-content:space-between;font-size:27px;font-weight:600;padding:0 6px 14px}
+.kc h6 span{font-weight:500;color:var(--cinza);font-size:24px}
+.kd{height:88px;border-radius:20px;background:#fff;padding:14px 18px;margin-bottom:12px;box-shadow:0 6px 14px -8px rgba(17,17,17,.15)}
+.kd b{display:block;font-size:27px;font-weight:600;letter-spacing:-.02em}
+.kd span{font-size:24px;color:var(--cinza)}
+#voa{position:absolute;left:76px;top:566px;width:272px;z-index:3}
+#voa.w{background:var(--navy)}#voa.w b{color:#fff}#voa.w span{color:var(--azul2)}
+.rg{position:absolute;left:60px;top:830px;width:960px;height:690px;padding:36px 40px}
+.rg .tp{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.rg h4{font-size:52px;font-weight:600;letter-spacing:-.04em}
+.rg .lg{margin-left:auto;display:flex;align-items:center;gap:12px}
+.rg .lg img{height:38px;width:38px;object-fit:contain}
+.cp{display:flex;align-items:center;height:84px;border-top:1px solid var(--fio);font-size:30px;color:var(--cinza)}
+.cp b{margin-left:auto;font-size:35px;font-weight:600;letter-spacing:-.02em;color:var(--tinta)}
+.cp b i{font-style:normal;opacity:0}
+.tar{position:absolute;left:40px;right:40px;bottom:36px;height:92px;border-radius:26px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:0 26px;font-size:32px;font-weight:500;letter-spacing:-.015em}
+.tar svg{width:36px;height:36px;stroke:#fff;flex:none}
+/* gestão */
+.gs{padding:38px 40px;height:1020px}
+.gs .lab{font-size:30px;font-weight:500;color:var(--cinza)}
+.gs .big{display:flex;align-items:flex-end;gap:22px}
+.gs .big b{font-size:190px;font-weight:600;letter-spacing:-.065em;line-height:.95;color:var(--navy)}
+.gs .big span{margin-bottom:26px}
+#graf{display:block;width:880px;height:230px;margin-top:6px}
+.vd{display:grid;grid-template-columns:64px 250px 1fr 70px 70px;align-items:center;gap:18px;height:90px;border-top:1px solid var(--fio);font-size:33px;font-weight:600;letter-spacing:-.02em}
+.vd img{width:64px;height:64px}
+.vd u{display:block;height:14px;border-radius:7px;background:var(--claro);overflow:hidden}
+.vd u i{display:block;height:100%;border-radius:7px;background:var(--navy)}
+.vd b{text-align:right;font-size:36px}
+.vd small{font-size:25px;font-weight:600;color:var(--navy);background:var(--claro);border-radius:10px;height:38px;display:flex;align-items:center;justify-content:center}
+.gs .tar{bottom:34px}
+/* todas as calls */
+#grade{position:absolute;left:66px;top:500px;width:948px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;transform-origin:50% 40%}
+.ct{position:relative;height:236px;border-radius:28px;overflow:hidden;background:#e6e6e3}
+.ct img{width:100%;height:100%;object-fit:cover;display:block}
+.ct small{position:absolute;right:12px;top:12px;height:34px;padding:0 10px;border-radius:17px;background:rgba(255,255,255,.92);display:flex;align-items:center;gap:6px;font-size:19px;font-weight:600}
+.ct small i{width:9px;height:9px;border-radius:50%;background:#E0334C}
+.ct span{position:absolute;left:10px;right:10px;bottom:10px;height:56px;border-radius:18px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+/* fecho */
+#fim h2{position:absolute;left:66px;top:560px;font-size:118px;line-height:1;font-weight:600;letter-spacing:-.055em}
+#fim h2 span{display:inline-block;white-space:pre}
+#fim h2 em{display:block}
+#fim p{position:absolute;left:70px;top:980px;font-size:52px;font-weight:500;letter-spacing:-.03em;color:var(--cinza)}
+#marca{text-align:center}
+#marca .lo{position:absolute;left:445px;top:660px;width:190px;height:190px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 70px -24px rgba(15,44,92,.45),0 0 0 1px rgba(17,17,17,.05)}
+#marca .lo img{width:104px}
+#marca h2{position:absolute;left:0;right:0;top:894px;font-size:112px;font-weight:600;letter-spacing:-.055em;line-height:1;color:var(--navy)}
+#marca p{position:absolute;left:0;right:0;top:1028px;font-size:36px;font-weight:500;color:var(--cinza)}
+#marca .url{position:absolute;left:50%;top:1130px;margin-left:-270px;width:540px;height:84px;border-radius:42px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:500;letter-spacing:-.01em}
+#marca small{position:absolute;left:0;right:0;top:1480px;font-size:24px;color:var(--cinza2)}
 </style></head><body>
 <div id="palco">
-<svg id="linhas" viewBox="0 0 1480 2120"><path d="M-40 420C380 260 760 620 1520 380"/><path d="M-40 900C420 1100 900 700 1520 980"/><path d="M-40 1480C460 1300 880 1700 1520 1420"/><path d="M-40 1900C380 2040 980 1760 1520 1960"/><path d="M260 -40C120 620 520 1200 300 2160"/><path d="M1180 -40C1340 700 980 1300 1240 2160"/></svg>
+<svg id="linhas" viewBox="0 0 1480 2120"><path d="M-40 420C380 260 760 620 1520 380"/><path d="M-40 900C420 1100 900 700 1520 980"/><path d="M-40 1480C460 1300 880 1700 1520 1420"/><path d="M260 -40C120 620 520 1200 300 2160"/><path d="M1180 -40C1340 700 980 1300 1240 2160"/></svg>
 
-<!-- 1 · a pilha de reuniões que ninguém revê -->
-<section class="cena" id="s1" data-a="0" data-b="8">
-  <h1 class="h" data-w=".25">Toda semana, dezenas de <em>reuniões</em> de venda…</h1>
-  <div class="cam" data-cam="24,-26,1,1.03"><div class="abs" id="lista" style="left:80px;top:590px;width:920px;height:960px"></div></div>
-  <div class="abs" id="fumaca" style="inset:0"></div>
+<section class="cn" id="hook">
+  <div class="hk1" data-s=".03,90,.32">Esta call</div><div class="hk2" data-s=".33,90,.32">vale</div>
+  <div class="hk3" data-s=".63,90,.32">R$ <span data-c="0,184000,.63,.75"></span></div>
+  <div class="hk4" data-s="1.15,30,.4">Quinta, 15h12 · proposta final para a Acme</div>
 </section>
 
-<!-- 2 · a dúvida -->
-<section class="cena" id="s2" data-a="8" data-b="17">
-  <h1 class="h" data-w="8.15">…sem saber o que <em>realmente</em> aconteceu nelas.</h1>
-  <div class="cam" data-cam="14,-18,1,1.035">
-    <svg class="abs" id="duvida" data-in="8.35,0,0,.82" style="left:300px;top:720px;width:480px;height:700px" viewBox="0 0 480 700">
-      <path d="M92 196C92 52 388 52 388 204C388 330 240 322 240 470" fill="none" stroke="#111" stroke-width="84" stroke-linecap="round"/>
-      <circle id="ponto" cx="240" cy="628" r="52" fill="#0F2C5C"/></svg>
-    <div id="cartoes"></div>
+<section class="cn" id="call">
+ <div id="ccam">
+  <div class="hdr">
+    <span class="pill">Acme <b id="dval">R$ 184.000</b><b id="dnew">R$ 156.400</b></span>
+    <span class="pill temp q" id="temp"><i></i><span id="tlab">Quente</span></span>
+    <span class="pill on" id="aovivo"><img src="img/mark.png" alt="">Coach ligado</span>
+    <span class="rec"><i></i><span id="clk">23:38</span></span>
   </div>
-</section>
-
-<!-- 3 · do áudio à nota -->
-<section class="cena" id="s3" data-a="17" data-b="26">
-  <h1 class="h" data-w="17.15" style="font-size:76px">Cada reunião vira <em>nota</em>, temperatura e próximo passo.</h1>
-  <div class="cam" data-cam="10,-14,1,1.02">
-    <svg class="abs" style="left:0;top:0;width:1080px;height:1920px" viewBox="0 0 1080 1920"><path d="M70 600C120 800 400 840 470 930M1010 600C960 800 680 840 610 930" fill="none" stroke="rgba(17,17,17,.07)" stroke-width="1.5"/></svg>
-    <div id="fluxo"></div>
-    <div class="logo" id="funil" data-in="17.4,0,0,.7" style="left:465px;top:865px;width:150px;height:150px"><img src="img/mark.png" style="width:82px" alt=""></div>
-    <div id="resultados"></div>
+  <div class="tiles">
+    <div class="tile"><img src="img/avatar/call1.jpg" alt=""><span>Marina Costa · Acme</span><u id="rM"></u></div>
+    <div class="tile"><img src="img/avatar/call2.jpg" alt=""><span>Você</span><u id="rV"></u></div>
   </div>
-</section>
-
-<!-- 4 · durante a call -->
-<section class="cena" id="s4" data-a="26" data-b="35">
-  <h1 class="h" data-w="26.15">E o coach te ajuda <em>durante</em> a call.</h1>
-  <div class="cam" data-cam="16,-22,1,1.03">
-    <div class="abs card call" data-in="26.35">
-      <div class="hd"><img src="img/mark.png" alt="">Sales Coach<span class="rec"><i></i>Gravando <span id="relogio">12:48</span></span></div>
-      <div class="ts">
-        <div class="t"><img src="img/avatar/call2.jpg" alt=""><span>Você</span></div>
-        <div class="t"><img src="img/avatar/call1.jpg" alt=""><span>Marina · Acme <u id="voz"></u></span></div>
-      </div>
+  <div class="ts" id="tsem"></div><div class="ts" id="tcom"></div>
+  <div id="sil"><small>silêncio na call</small><b id="silN">1s</b><hr></div>
+  <div id="coach">
+    <div class="chd"><img src="img/mark.png" alt="">Coach ao vivo<span id="fale"><i></i>fale agora</span></div>
+    <div class="tips">
+      <div class="tip" data-a="20.4" data-b="24"><b>Não dê desconto.</b>Pergunte: caro comparado a quê?</div>
+      <div class="tip" data-a="24" data-b="27"><b>Dor quantificada.</b>Mostre quanto custa não agir.</div>
+      <div class="tip" data-a="27" data-b="99"><b>Sinal de compra.</b>Feche o próximo passo agora.</div>
     </div>
-    <div class="abs card coach" data-in="26.7">
-      <div class="hd"><i></i>Coach ao vivo<span class="tag">em tempo real</span></div>
-      <div class="dica" data-in="28.4,26"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.6-3.6 3.2-5.4 6.5-5.4s5.9 1.8 6.5 5.4M17 5.2a3.4 3.4 0 010 5.8M18.8 14.9c1.6.8 2.5 2.4 2.8 5"/></svg></span>Pergunte quem mais decide</div>
-      <div class="dica" data-in="30,26"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>Objeção de preço: mostre o retorno</div>
-      <div class="dica" data-in="31.6,26"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Combine a data do próximo passo</div>
+    <div class="cft">
+      <span class="cr" data-t="19.6"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Decisor</span>
+      <span class="cr" data-t="24"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dor</span>
+      <span class="cr" data-t="26.4"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Orçamento</span>
+      <span class="cr" data-t="28.2"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Próximo passo</span>
+      <span class="cnt">nota<b id="cnt">58</b></span>
     </div>
   </div>
+ </div>
+ <div id="giant"><small><img class="av" src="img/avatar/a1.jpg" alt="">Marina Costa · 23:42</small><p>“Achei<br>caro.”</p></div>
 </section>
 
-<!-- 5 · o seu método -->
-<section class="cena" id="s5" data-a="35" data-b="44">
-  <h1 class="h" data-w="35.15" style="top:240px">Tudo no <em>seu</em> jeito de vender.</h1>
-  <div class="cam" data-cam="26,-10,1,1.03">
-    <div class="abs card pn" style="top:560px" data-in="35.35">
-      <h4>Metodologia<small>seus critérios</small></h4>
-      <div class="crit">Dor<span class="tr"><i data-fill="88,36.5"></i></span><em data-n="88,36.5"></em></div>
-      <div class="crit">Decisor<span class="tr"><i data-fill="72,36.75"></i></span><em data-n="72,36.75"></em></div>
-      <div class="crit">Orçamento<span class="tr"><i data-fill="61,37"></i></span><em data-n="61,37"></em></div>
-      <div class="crit">Próximo passo<span class="tr"><i data-fill="94,37.25"></i></span><em data-n="94,37.25"></em></div>
-    </div>
-    <div class="abs card pn" style="top:908px" data-in="35.7">
-      <h4>Sinais<small>detectados na conversa</small></h4>
-      <div class="sinais">
-        <span class="tag" data-in="38.6,14,0,.9"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Decisor presente</span>
-        <span class="tag" data-in="38.95,14,0,.9"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dor quantificada</span>
-        <span class="tag" data-in="39.3,14,0,.9"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v6M12 17h.01"/></svg>Objeção de preço</span>
-      </div>
-    </div>
-    <div class="abs card pn" style="top:1092px;padding-bottom:12px" data-in="36.05">
-      <h4 style="margin-bottom:6px">Atividade<small>ao vivo</small></h4>
-      <div class="ev" data-in="40,20"><span class="p"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Reunião analisada · Acme<small>agora</small></div>
-      <div class="ev" data-in="41.1,20"><span class="p"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></svg></span>Sinal de compra detectado<small>1 min</small></div>
-      <div class="ev" data-in="42.2,20"><span class="p"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></span>Follow-up sugerido<small>2 min</small></div>
-    </div>
+<section class="cn" id="dias">
+  <div class="dk"><small>Dia</small><b id="dn">1</b></div>
+  <div class="dcard card"><img class="av" src="img/avatar/a1.jpg" alt=""><div><b>Acme · Marina Costa</b><span>R$ 156.400 · proposta enviada</span></div><i id="stamp">PERDIDO</i></div>
+  <div class="mg" style="top:750px" data-t="13.6"><p>Oi, Marina! Conseguiu avaliar a proposta?</p><small>Dia 3 · visualizada, sem resposta</small></div>
+  <div class="mg" style="top:930px" data-t="14.15"><p>Marina, alguma novidade por aí?</p><small>Dia 9 · sem resposta</small></div>
+  <div class="mg" style="top:1110px" data-t="14.6"><p>Posso ajudar em mais alguma coisa?</p><small>Dia 16 · sem resposta</small></div>
+  <h3 id="filme"><span data-s="15.6,60,.35">Você já viu</span><span data-s="15.9,60,.35"><em>esse filme.</em></span></h3>
+</section>
+
+<div id="rw"><i></i><i></i><i></i><i></i><i></i><b>◀◀</b></div>
+
+<section class="cn navy" id="titulo">
+  <h2 data-s="18.02,90,.3">A mesma call.</h2>
+  <h3><span data-s="18.5,90,.3">Agora com</span><span data-s="18.62,90,.3">Sales Coach.</span></h3>
+  <div class="tg" id="chave" data-s="18.1,40,.3"><i></i></div>
+</section>
+
+<section class="cn navy" id="climax">
+  <svg id="burst" viewBox="0 0 1080 1920"></svg>
+  <div class="who" data-s="28.95,30,.3"><img class="av" src="img/avatar/a1.jpg" alt="">Marina Costa · 23:52</div>
+  <h2 id="fe">Fechado.</h2>
+  <p id="mc" data-s="30,50,.35">Manda o contrato.</p>
+  <div id="vl" data-s="31.2,70,.35">R$ <span data-c="0,184000,31.2,.9"></span></div>
+  <div id="sd"><span data-p="32.4">sem desconto</span><span data-p="32.7">nota 91</span></div>
+</section>
+
+<section class="cn" id="analise">
+  <h2 class="hd2"><span data-s="33.62,80,.3">Call encerrada.</span><span data-s="34.2,80,.3"><em>Análise pronta.</em></span></h2>
+  <div class="pv card an" data-s="33.75,90,.4">
+    <div class="tp"><div class="anel"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="#EAF0FA" stroke-width="18"/><circle id="arco" cx="110" cy="110" r="96" fill="none" stroke="#0F2C5C" stroke-width="18" stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="603.2"/></svg><b data-c="0,91,34.2,1"></b></div>
+      <div><h4>Acme · proposta final</h4><div class="sub">24 min · com Marina Costa</div><div class="tgs"><span class="tgq n">Muito quente</span><span class="tgq">R$ 184.000</span></div></div></div>
+    <div class="fala"><div><span><b>Você</b> falou 43%</span><span><b>Marina</b> 57%</span></div><u><i id="fal"></i></u></div>
+    <h5>O que decidiu a venda</h5>
+    <div class="mo" data-s="34.8,40,.3"><span>23:44</span>Devolveu a objeção de preço com uma pergunta</div>
+    <div class="mo" data-s="35.4,40,.3"><span>23:48</span>Quantificou a dor: R$ 270 mil por ano</div>
+    <div class="mo" data-s="36,40,.3"><span>23:51</span>Fechou a data do próximo passo</div>
+    <div class="prox" data-s="36.6,40,.3"><b>Na próxima:</b> confirme quem assina o contrato além da Marina.</div>
   </div>
 </section>
 
-<!-- 6 · no CRM -->
-<section class="cena" id="s6" data-a="44" data-b="52">
-  <h1 class="h" data-w="44.15" style="font-size:80px">…direto no seu <em>CRM</em>, sem ninguém digitar.</h1>
-  <div class="cam" data-cam="20,-24,1,1.03">
-    <div class="abs col" data-in="44.35"><div class="hd"><i></i>Quente<u id="conta">0</u><small>Pipeline · CRM</small></div><div id="leads"></div></div>
+<section class="cn" id="crm">
+  <h2 class="hd2"><span data-s="38.42,80,.3">CRM atualizado.</span><span data-s="39,80,.3"><em>Ninguém digitou.</em></span></h2>
+  <div class="kb" data-s="38.5,80,.4">
+    <div class="kc"><h6>Proposta<span>R$ 62 mil</span></h6><div class="kd" style="visibility:hidden"></div><div class="kd"><b>Grupo Sol</b><span>R$ 62.000</span></div></div>
+    <div class="kc"><h6>Negociação<span>R$ 38 mil</span></h6><div class="kd"><b>Vértice</b><span>R$ 38.500</span></div></div>
+    <div class="kc"><h6>Ganho<span id="ganho">R$ 97 mil</span></h6><div class="kd"><b>Nortec</b><span>R$ 97.000</span></div></div>
+  </div>
+  <div class="kd" id="voa"><b>Acme</b><span>R$ 184.000</span></div>
+  <div class="rg card" data-s="38.7,90,.4">
+    <div class="tp"><img class="av" src="img/avatar/a1.jpg" alt="" style="width:66px;height:66px"><h4>Acme</h4><div class="lg"><img src="img/hubspot.svg" alt=""><img src="img/rdstation.png" alt=""><img src="img/pipedrive.png" alt=""><img src="img/kommo.png" alt=""></div></div>
+    <div class="cp">Valor<b data-ty="39.9,.3">R$ 184.000</b></div>
+    <div class="cp">Decisora<b data-ty="40.2,.3">Marina Costa, diretora comercial</b></div>
+    <div class="cp">Objeção<b data-ty="40.5,.3">preço, contornada sem desconto</b></div>
+    <div class="cp">Próximo passo<b data-ty="40.8,.3">contrato na sexta</b></div>
+    <div class="cp">Nota da call<b data-ty="41.1,.2">91</b></div>
+    <div class="tar" data-s="41.7,50,.3"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tarefa criada: enviar contrato · sex, 11/12</div>
   </div>
 </section>
 
-<!-- 7 · o time evoluindo -->
-<section class="cena" id="s7" data-a="52" data-b="57.2">
-  <h1 class="h" data-w="52.15" style="top:520px;font-size:104px">E o time inteiro… <em>evoluindo</em> a cada call</h1>
-  <div class="tg" id="chave" data-in="53.2,30"><i></i></div>
-  <div class="tgl" data-in="53.4,30"><b>Sales Coach</b><span><u id="desl">desligado</u><u id="lig">ligado em todas as calls</u></span></div>
-</section>
-<section class="cena" id="s8" data-a="57.2" data-b="60" data-fim="1">
-  <div class="fim">
-    <div class="logo" data-in="57.3,0,0,.8"><img src="img/mark.png" alt=""></div>
-    <h2 data-in="57.5,26">Sales Coach</h2>
-    <p data-in="57.75,22">um produto NEXA</p>
-    <span class="url" data-in="58.05,22">nexatech.ia.br/sales-coach</span>
+<section class="cn" id="gestao">
+  <h2 class="hd2"><span data-s="43.22,80,.3">O gestor vê</span><span data-s="43.8,80,.3"><em>o time evoluir.</em></span></h2>
+  <div class="pv card gs" data-s="43.35,90,.4">
+    <div class="lab">Nota média do time</div>
+    <div class="big"><b data-c="68,86,43.8,1.7"></b><span class="tgq n" data-p="45.5">+18 em 8 semanas</span></div>
+    <svg id="graf" viewBox="0 0 880 230"><path d="M0 92H880" stroke="#A6A9AE" stroke-width="2" stroke-dasharray="6 8" fill="none"/><text x="876" y="80" text-anchor="end" font-size="24" fill="#A6A9AE" font-family="Inter Tight" font-weight="500">meta 80</text>
+      <path id="linha" d="M10 200L133 191L256 164L379 173L502 137L625 101L748 74L870 38" fill="none" stroke="#0F2C5C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle id="pto" cx="870" cy="38" r="13" fill="#0F2C5C" stroke="#fff" stroke-width="5"/></svg>
+    <div class="vd" data-s="44.4,40,.3"><img class="av" src="img/avatar/a8.jpg" alt="">Camila Duarte<u><i data-w="91,44.4"></i></u><b>91</b><small>+14</small></div>
+    <div class="vd" data-s="44.7,40,.3"><img class="av" src="img/avatar/a11.jpg" alt="">Rafael Lima<u><i data-w="84,44.7"></i></u><b>84</b><small>+11</small></div>
+    <div class="vd" data-s="45,40,.3"><img class="av" src="img/avatar/a12.jpg" alt="">Bruno Alves<u><i data-w="79,45"></i></u><b>79</b><small>+9</small></div>
+    <div class="vd" data-s="45.3,40,.3"><img class="av" src="img/avatar/a9.jpg" alt="">Paula Reis<u><i data-w="74,45.3"></i></u><b>74</b><small>+16</small></div>
+    <div class="tar" data-s="46.2,50,.3"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></svg>Objeção nº 1 do time: preço. Treino criado.</div>
   </div>
+</section>
+
+<section class="cn" id="todas">
+  <h2 class="hd2"><span data-s="48.02,80,.3">Em toda call.</span><span data-s="48.6,80,.3"><em>De todo vendedor.</em></span></h2>
+  <div id="grade"></div>
+</section>
+
+<section class="cn" id="fim">
+  <h2><span data-s="52.85,60,.3">Toda </span><span data-s="53.1,60,.3">venda </span><span data-s="53.4,60,.3">tem</span><br><span data-s="53.7,60,.3">um </span><span data-s="54,60,.3">momento</span><em data-s="54.6,70,.35">que decide tudo.</em></h2>
+  <p data-s="55.5,40,.4">O Sales Coach está em todos eles.</p>
+</section>
+<section class="cn" id="marca">
+  <div class="lo" data-p="57.02"><img src="img/mark.png" alt=""></div>
+  <h2 data-s="57.1,50,.35">Sales Coach</h2><p data-s="57.3,40,.35">um produto NEXA</p>
+  <span class="url" data-s="57.6,40,.35">nexatech.ia.br/sales-coach</span>
+  <small data-s="58,0,.5">História ilustrativa, com dados de demonstração.</small>
 </section>
 </div>
 
 <script>
-const DUR = 60, FPS = 30;
+const DUR = 60;
 const C = x => Math.max(0, Math.min(1, x)), P = (t, a, d) => C((t - a) / d);
-const E = x => 1 - Math.pow(1 - x, 3), EIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const EX = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x), EO = x => 1 - Math.pow(1 - x, 3), EIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const BK = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-let seed = 7; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
-const av = n => `img/avatar/a${n}.jpg`;
+const br = n => Math.round(n).toLocaleString('pt-BR');
+const chars = s => { let h = '', m = false; for (const c of s) { if (c === '[') { h += '<mark>'; m = true; } else if (c === ']') { h += '</mark>'; m = false; } else h += `<i>${c === '<' ? '&lt;' : c}</i>`; } return h; };
 
-/* ── conteúdo gerado ───────────────────────────────────────────── */
-// cena 1: linhas da lista, levemente desalinhadas
-const REUNIOES = [['Call · Acme 14h', '58 min'], ['Reunião · Grupo Sol', '1h12'], ['Demo · Vértice', '47 min'], ['Call · Nortec 10h', '39 min'], ['Reunião · Alfa Log', '1h05'],
-  ['Follow-up · Prisma', '26 min'], ['Demo · Orbe', '52 min'], ['Call · Lume 16h', '44 min'], ['Reunião · Delta', '1h18']];
-$('#lista').innerHTML = REUNIOES.map(([n, d], i) => {
-  const x = [0, 14, -10, 8, -6, 16, -12, 6, -4][i], r = [-.6, .9, -.4, .7, -1, .5, -.8, 1, -.3][i];
-  return `<div class="lin card" style="top:${i * 104}px" data-in="${(.25 + i * .09).toFixed(2)},30" data-x="${x}" data-rot="${r}" data-j="${i}">
-    <img class="av" src="${av(i + 1)}" alt=""><div class="tx"><b>${n}</b><div class="nt"><span class="sk" style="width:${[200, 150, 240, 170, 210, 130, 190, 220, 160][i]}px"></span><span class="sk" style="width:${[90, 130, 70, 110, 60, 120, 100, 80, 140][i]}px"></span></div></div>
-    <span class="dur">${d}</span><span class="tag cz">não assistida</span></div>`; }).join('');
-$('#fumaca').innerHTML = [[200, 760, 520, .30], [640, 900, 600, .26], [320, 1180, 640, .28], [760, 1300, 520, .24], [460, 1020, 700, .22]]
-  .map(([x, y, d, a], i) => `<i class="fum" data-k="${i}" style="left:${x - d / 2}px;top:${y - d / 2}px;width:${d}px;height:${d}px;background:rgba(118,122,130,${a})"></i>`).join('');
+/* ── a conversa ── */
+const SEM = [['m', 2, 1, 'Gostei bastante da solução.'], ['v', 3.4, 1, 'Que bom! Podemos fechar hoje?'], ['m', 4.8, .8, 'Então… sinceramente?'], ['m', 6, .2, 'Achei caro.'],
+  ['v', 10.2, 1.1, 'Consigo… 15% de desconto.'], ['m', 12, .9, 'Vou pensar e te retorno.']];
+const COM = [['m', -9, 1, 'Gostei bastante da solução.'], ['v', -9, 1, 'Que bom! Podemos fechar hoje?'], ['m', -9, 1, 'Então… sinceramente?'], ['m', 19.2, .25, 'Achei [caro].', 19.5],
+  ['v', 21.6, .9, 'Caro comparado a quê, Marina?'], ['m', 22.8, 1.1, 'Comparado a… bom. Hoje perdemos [3 vendedores por ano].', 23.9],
+  ['v', 25.2, 1.1, 'Cada saída custa uns R$ 90 mil. São [R$ 270 mil por ano].', 26.2], ['m', 26.4, .9, 'É… colocando assim, caro é não resolver.'], ['v', 27.6, .5, 'Fechamos na sexta?']];
+const monta = (alvo, L) => { alvo.innerHTML = L.map(([w, , , x]) => `<div class="bb ${w}"><small>${w === 'm' ? 'Marina' : 'Você'}</small>${chars(x)}</div>`).join('');
+  return L.map(([w, t, d, x, mk], i) => { const el = alvo.children[i]; return { w, t, d, mk, el, cs: $$('i', el), mks: $$('mark', el), n: -1, h: 0 }; }); };
+const bSem = monta($('#tsem'), SEM), bCom = monta($('#tcom'), COM);
+$$('[data-ty]').forEach(e => e.innerHTML = chars(e.textContent));
 
-// cena 2: cartões em volta da interrogação
-const SOLTOS = [['Acme', '58 min', 60, 610, -4, 1], ['Grupo Sol', '1h12', 650, 650, 3, 5], ['Vértice', '47 min', 26, 960, 2.5, 3], ['Nortec', '39 min', 690, 1030, -2.5, 7], ['Alfa Log', '1h05', 86, 1300, 3, 9], ['Prisma', '26 min', 610, 1360, -3, 11]];
-$('#cartoes').innerHTML = SOLTOS.map(([n, d, x, y, r, a], i) => `<div class="mc card" style="left:${x}px;top:${y}px;z-index:${i % 2 ? 1 : 3}" data-in="${(8.6 + i * .22).toFixed(2)},34,0,.94" data-rot="${r}" data-drift="${12 + i * 2},${16 - i},${7 + i * .8},${i * .17}">
-  <div class="tp"><img class="av" src="${av(a)}" alt=""><div><b>${n}</b><small>${d} · sem análise</small></div></div><span class="sk" style="width:${[78, 62, 84, 70, 58, 80][i]}%"></span><span class="sk" style="width:${[46, 70, 38, 54, 66, 42][i]}%"></span></div>`).join('');
+/* ── a grade de calls ── */
+const DICAS = ['Quem mais decide?', 'Deixe ele falar', 'Quantifique a dor', 'Peça a data', 'Não dê desconto', 'Volte ao problema', 'Confirme o prazo', 'Qual o orçamento?', 'Resuma e avance', 'Qual o critério?', 'Fale menos', 'Feche o próximo passo'];
+const ORDEM = [4, 9, 1, 6, 11, 2, 7, 0, 10, 5, 3, 8];
+$('#grade').innerHTML = DICAS.map((d, i) => `<div class="ct"><img src="img/avatar/a${i + 1}.jpg" alt=""><small><i></i>${14 + (i * 7) % 31}:${String((i * 23) % 60).padStart(2, '0')}</small><span data-g="${(48.6 + ORDEM[i] * .3).toFixed(2)}">${d}</span></div>`).join('');
+/* ── explosão do clímax ── */
+$('#burst').innerHTML = Array.from({ length: 36 }, () => '<line stroke="#fff" stroke-width="5" stroke-linecap="round"/>').join('') + '<circle fill="none" stroke="#fff" stroke-width="3"/>'.repeat(3);
 
-// cena 3: ondas de áudio e trechos que entram no funil
-const FALAS = ['“qual é o orçamento?”', '“preciso falar com o diretor”', '“achei caro”', '“manda a proposta”', '“hoje usamos planilha”', '“quando começa?”', '“quem mais decide?”', '“o prazo é apertado”'];
-const onda = n => Array.from({ length: n }, () => `<i style="height:${(8 + rnd() * 26).toFixed(0)}px"></i>`).join('');
-const FLUXO = Array.from({ length: 22 }, (_, i) => { const fala = i % 3 === 1; return { h: fala ? FALAS[(i / 3 | 0) % FALAS.length] : onda(14 + (rnd() * 10 | 0)), x: 60 + rnd() * 720, y: 566 + (i % 5) * 58 + rnd() * 14, t: 18.9 + i * .115, r: (rnd() - .5) * 5, ph: rnd() }; });
-$('#fluxo').innerHTML = FLUXO.map((f, i) => `<div class="chip" data-i="${i}">${f.h}</div>`).join('');
-const RES = [['Acme · Marina Costa', 87, 'Quente', 'Proposta até sexta', 1], ['Grupo Sol · Rafael Lima', 74, 'Morno', 'Retomar com o decisor', 3], ['Vértice · Bruno Alves', 91, 'Muito quente', 'Contrato na segunda', 8]];
-$('#resultados').innerHTML = RES.map(([n, s, tp, ps, a], i) => `<div class="res card" style="top:${1060 + i * 166}px;z-index:${3 - i}" data-in="${(21.6 + i * .6).toFixed(2)},${i ? -150 : -110},0,${i ? .92 : .55}">
-  <img class="av" src="${av(a)}" alt=""><div class="tx"><b>${n}</b><div class="ps"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>${ps}</div></div>
-  <span class="tag">${tp}</span><span class="nota" data-n="${s},${(21.8 + i * .6).toFixed(2)}"></span></div>`).join('');
+/* ── cenas ── */
+const S = {}; $$('.cn').forEach(el => { S[el.id] = { el, on: null,
+  sl: $$('[data-s]', el).map(e => { const [t, dy, d] = e.dataset.s.split(',').map(Number); return { e, t, dy, d }; }),
+  po: $$('[data-p]', el).map(e => ({ e, t: +e.dataset.p })),
+  co: $$('[data-c]', el).map(e => { const [a, b, t, d] = e.dataset.c.split(',').map(Number); return { e, a, b, t, d }; }),
+  ty: $$('[data-ty]', el).map(e => { const [t, d] = e.dataset.ty.split(',').map(Number); return { cs: $$('i', e), t, d }; }),
+  wi: $$('[data-w]', el).map(e => { const [v, t] = e.dataset.w.split(',').map(Number); return { e, v, t }; }) }; });
+function cena(id, on, t) { const s = S[id]; if (on !== s.on) { s.el.style.display = on ? 'block' : 'none'; s.on = on; } if (!on) return false;
+  for (const a of s.sl) { const k = EX(P(t, a.t, a.d)); a.e.style.opacity = P(t, a.t, a.d * .5); a.e.style.transform = `translateY(${a.dy * (1 - k)}px)`; }
+  for (const a of s.po) { const k = BK(P(t, a.t, .4)); a.e.style.opacity = P(t, a.t, .12); a.e.style.transform = `scale(${.6 + .4 * k})`; }
+  for (const a of s.co) a.e.textContent = br(a.a + (a.b - a.a) * EO(P(t, a.t, a.d)));
+  for (const a of s.ty) { const n = Math.floor(a.cs.length * P(t, a.t, a.d)); a.cs.forEach((c, i) => c.style.opacity = i < n ? 1 : 0); }
+  for (const a of s.wi) a.e.style.width = a.v * EO(P(t, a.t, .8)) + '%';
+  return true; }
 
-// cena 4: voz de quem fala
-$('#voz').innerHTML = '<i></i>'.repeat(5);
+const el = id => document.getElementById(id);
+const temp = el('temp'), tlab = el('tlab'), clk = el('clk'), dval = el('dval'), dnew = el('dnew'), aovivo = el('aovivo'), rM = el('rM'), rV = el('rV'), sil = el('sil'), silN = el('silN'),
+  coach = el('coach'), giant = el('giant'), gp = $('#giant p'), ccam = el('ccam'), tsem = el('tsem'), tcom = el('tcom'), fale = el('fale'), cnt = el('cnt'), tips = $$('.tip'), crs = $$('.cr'),
+  dn = el('dn'), stamp = el('stamp'), mgs = $$('.mg'), rw = el('rw'), rwi = $$('#rw i'), palcoStory = [el('hook'), el('call'), el('dias')], chave = el('chave'), botao = $('#chave i'),
+  climax = el('climax'), fe = el('fe'), raios = $$('#burst line'), aneis = $$('#burst circle'), arco = el('arco'), fal = el('fal'), voa = el('voa'), ganho = el('ganho'),
+  linha = el('linha'), pto = el('pto'), grade = el('grade'), gds = $$('[data-g]'), linhas = el('linhas');
+const NOTA = [[19.5, 58], [21.6, 66], [24, 78], [26.4, 86], [27.6, 91]];
+let LEN = 0;
 
-// cena 6: negócios que se preenchem sozinhos
-const LEADS = [['Acme', 'Marina Costa · Diretora comercial', 1, '87', 'Quente', 'Proposta até sexta', '11/12'], ['Vértice', 'Bruno Alves · Gerente de vendas', 8, '91', 'Muito quente', 'Contrato na segunda', '14/12'], ['Nortec', 'Paula Reis · Head de operações', 10, '82', 'Quente', 'Demo com o time', '16/12']];
-$('#leads').innerHTML = LEADS.map(([n, c, a, s, tp, ps, dt], i) => { const t0 = 45.1 + i * 1.75, f = k => (t0 + .55 + k * .26).toFixed(2);
-  return `<div class="lead card" style="top:${96 + i * 282}px" data-in="${t0.toFixed(2)},40" data-lead="${t0}">
-  <div class="tp"><img class="av" src="${av(a)}" alt=""><div><b>${n}</b><small>${c}</small></div></div>
-  <div class="cps"><div class="cp" data-rev="${f(0)}"><label>Nota</label><span class="sk" style="width:30%"></span><span class="v">${s}</span></div>
-  <div class="cp" data-rev="${f(1)}"><label>Temperatura</label><span class="sk" style="width:52%"></span><span class="v tag">${tp}</span></div>
-  <div class="cp" data-rev="${f(2)}"><label>Próximo passo</label><span class="sk"></span><span class="v">${ps}</span></div>
-  <div class="cp" data-rev="${f(3)}"><label>Data</label><span class="sk" style="width:38%"></span><span class="v">${dt}</span></div></div></div>`; }).join('');
+function conversa(L, t, topo) { let acc = 0, falaM = 0, falaV = 0;
+  if (topo) { let y = 0; L.forEach(b => { b.y = y; y += b.h + 14; }); }
+  for (let i = L.length - 1; i >= 0; i--) { const b = L[i], p = EX(P(t, b.t, .3));
+    b.el.style.opacity = p; b.el.style.transform = `translateY(${(topo ? b.y : -acc) + 26 * (1 - p)}px)`; acc += p * (b.h + 14);
+    const n = Math.floor(b.cs.length * P(t, b.t, b.d)); if (n !== b.n) { b.cs.forEach((c, k) => c.style.opacity = k < n ? 1 : 0); b.n = n; }
+    if (b.mk) b.mks.forEach(m => m.style.backgroundSize = `${100 * EO(P(t, b.mk, .35))}% 44%`);
+    const ativa = t >= b.t && t < b.t + b.d + .5 ? 1 : 0; if (b.w === 'm') falaM = Math.max(falaM, ativa); else falaV = Math.max(falaV, ativa); }
+  rM.style.opacity = falaM; rV.style.opacity = falaV; }
 
-/* ── motor ─────────────────────────────────────────────────────── */
-const cenas = $$('.cena').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b, fim: !!el.dataset.fim, cam: $('.cam', el), on: false }));
-cenas.forEach(c => { if (c.cam) c.cd = c.cam.dataset.cam.split(',').map(Number); });
-const cenaDe = el => cenas.find(c => c.el.contains(el));
-// títulos: uma palavra por vez
-const palavras = [];
-$$('.h').forEach(h => { const t0 = +h.dataset.w, c = cenaDe(h); let i = 0;
-  const quebra = (txt, em) => txt.split(/(\s+)/).map(p => p.trim() ? `<span class="w${em ? ' e' : ''}" data-k="${i++}">${em ? '<em>' + p + '</em>' : p}</span>` : p).join('');
-  h.innerHTML = [...h.childNodes].map(n => n.nodeType === 3 ? quebra(n.textContent) : quebra(n.textContent, true)).join('');
-  $$('.w', h).forEach(w => palavras.push({ el: w, t: t0 + +w.dataset.k * .13, c })); });
-const anims = $$('[data-in]').map(el => { const [t, dy = 34, dx = 0, s = 1] = el.dataset.in.split(',').map(Number), d = el.dataset.drift ? el.dataset.drift.split(',').map(Number) : null;
-  return { el, t, dy, dx, s, d, rot: +(el.dataset.rot || 0), x: +(el.dataset.x || 0), j: el.dataset.j === undefined ? -1 : +el.dataset.j, c: cenaDe(el) }; });
-const fills = $$('[data-fill]').map(el => { const [v, t] = el.dataset.fill.split(',').map(Number); return { el, v, t }; });
-const nums = $$('[data-n]').map(el => { const [v, t] = el.dataset.n.split(',').map(Number); return { el, v, t }; });
-const revs = $$('[data-rev]').map(el => ({ t: +el.dataset.rev, sk: $('.sk', el), v: $('.v', el) }));
-const chips = $$('#fluxo .chip'), fums = $$('.fum'), vozes = $$('#voz i'), leadT = $$('[data-lead]').map(e => +e.dataset.lead);
-const linhas = $('#linhas'), funil = $('#funil'), ponto = $('#ponto'), chave = $('#chave'), botao = $('#chave i'), relogio = $('#relogio'), conta = $('#conta'), fumaca = $('#fumaca');
+function chamada(t, com) {
+  tsem.style.display = com ? 'none' : 'block'; tcom.style.display = com ? 'block' : 'none'; aovivo.style.display = com ? 'inline-flex' : 'none';
+  const s = com ? 1422 + Math.floor(t - 19.2) : 1418 + Math.floor(t - 1.8); clk.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const tp = com ? (t < 19.5 ? 'q' : t < 24 ? 'm' : t < 26.4 ? 'q' : 'mq') : (t < 8.4 ? 'q' : t < 9.6 ? 'm' : 'f');
+  temp.className = 'pill temp ' + tp; tlab.textContent = { q: 'Quente', m: 'Morno', f: 'Frio', mq: 'Muito quente' }[tp];
+  const desc = !com && t >= 11.4; dval.className = desc ? 'x' : ''; dnew.style.display = desc ? 'inline' : 'none';
+  conversa(com ? bCom : bSem, t, !com);
+  // sem coach: o silêncio contado
+  const emSil = !com && t >= 7.2 && t < 10.2; sil.style.display = emSil ? 'block' : 'none';
+  if (emSil) { const n = Math.min(5, 1 + Math.floor((t - 7.2) / .6)), f = (t - 7.2) % .6; silN.textContent = n + 's'; silN.style.transform = `scale(${1 + .16 * (1 - EX(P(f, 0, .3)))})`; sil.style.opacity = P(t, 7.2, .15); }
+  // a frase que para a call
+  const g = !com && t >= 6 && t < 7.2; giant.style.display = g ? 'block' : 'none';
+  if (g) { giant.style.opacity = 1 - P(t, 7.02, .18); gp.style.transform = `scale(${1 + .3 * (1 - EX(P(t, 6, .32)))})`; }
+  // com coach
+  coach.style.display = com ? 'block' : 'none';
+  if (com) { const k = EX(P(t, 19.5, .4)); coach.style.opacity = P(t, 19.5, .15); coach.style.transform = `translateY(${120 * (1 - k)}px)`;
+    let pulso = 0;
+    tips.forEach(tp => { const a = +tp.dataset.a, b = +tp.dataset.b, i = EX(P(t, a, .32)), o = P(t, b - .02, .2); tp.style.opacity = P(t, a, .1) * (1 - o); tp.style.transform = `translateY(${70 * (1 - i) - 50 * o}px)`; pulso = Math.max(pulso, 1 - P(t, a, .5)); });
+    fale.style.opacity = t < 20.4 ? 0 : .55 + .45 * Math.abs(Math.cos(Math.PI * t / .6)); fale.style.transform = `scale(${1 + .1 * pulso})`;
+    crs.forEach(c => { const a = +c.dataset.t; c.classList.toggle('ok', t >= a); c.style.transform = `scale(${1 + .22 * (t >= a ? 1 - EX(P(t, a, .35)) : 0)})`; });
+    let v = 58; for (let i = 1; i < NOTA.length; i++) v = NOTA[i - 1][1] + (NOTA[i][1] - NOTA[i - 1][1]) * EO(P(t, NOTA[i][0], .5)) + (v - NOTA[i - 1][1]) * 0; 
+    v = NOTA.reduce((acc, [tt, val], i) => i ? acc + (val - NOTA[i - 1][1]) * EO(P(t, tt, .5)) : val, 0); cnt.textContent = Math.round(v);
+    ccam.style.transformOrigin = '540px 1000px'; ccam.style.transform = `scale(${1 + .045 * P(t, 19.2, 9.6) + .014 * pulso})`;
+  } else { const z = EIO(P(t, 7.2, 3)) * (1 - P(t, 10.2, .25)); ccam.style.transformOrigin = '786px 485px'; ccam.style.transform = `scale(${1 + .09 * z})`; }
+}
 
 function renderAt(t) {
   linhas.style.transform = `translate(${Math.sin(t * .09) * 26}px,${-t * 1.4}px)`;
-  for (const c of cenas) {
-    const on = t >= c.a && (t < c.b || c.fim);
-    if (on !== c.on) { c.el.style.display = on ? 'block' : 'none'; c.on = on; }
-    if (!on) continue;
-    const i = E(P(t, c.a, .5)), o = c.fim ? 0 : EIO(P(t, c.b - .55, .55));
-    c.el.style.opacity = i * (1 - o);
-    c.el.style.transform = `translateY(${-36 * o}px) scale(${1 + .02 * o})`;
-    c.el.style.filter = o > 0 ? `blur(${12 * o}px)` : 'none';
-    if (c.cam) { const k = P(t, c.a, c.b - c.a), [y0, y1, s0, s1] = c.cd; c.cam.style.transform = `translateY(${y0 + (y1 - y0) * k}px) scale(${s0 + (s1 - s0) * k})`; }
-  }
-  for (const w of palavras) { if (!w.c.on) continue; const k = E(P(t, w.t, .65));
-    w.el.style.opacity = k; w.el.style.transform = `translateY(${20 * (1 - k)}px)`; w.el.style.filter = k < 1 ? `blur(${7 * (1 - k)}px)` : 'none'; }
-  for (const a of anims) { if (!a.c.on) continue;
-    const k = E(P(t, a.t, .85)); let x = a.x + a.dx * (1 - k), y = a.dy * (1 - k), op = k, s = a.s + (1 - a.s) * k, bl = 0;
-    if (a.d) { const w = 2 * Math.PI * (t / a.d[2] + a.d[3]); x += a.d[0] * Math.sin(w); y += a.d[1] * Math.cos(w * .8); }
-    if (a.j >= 0) { const d = EIO(P(t, 4.3 + a.j * .09, 2.3)); bl = 30 * d; op *= 1 - .96 * d; x += (a.j % 2 ? 1 : -1) * 46 * d; y -= 34 * d; s *= 1 + .05 * d; }
-    a.el.style.opacity = op; a.el.style.transform = `translate(${x}px,${y}px) rotate(${a.rot}deg) scale(${s})`; a.el.style.filter = bl ? `blur(${bl}px)` : '';
-  }
-  // cena 1: a lista vira névoa
-  if (cenas[0].on) { fumaca.style.opacity = EIO(P(t, 4.5, 2.2)); fums.forEach((f, i) => { const w = t * .5 + i * 1.3; f.style.transform = `translate(${Math.sin(w) * 60}px,${Math.cos(w * .8) * 46 - (t - 4.5) * 9}px) scale(${1 + .12 * Math.sin(w * .6)})`; }); }
-  // cena 2: o ponto respira
-  if (cenas[1].on) ponto.setAttribute('r', 52 + 4 * Math.sin(t * 2.2));
-  // cena 3: tudo entra no funil
-  if (cenas[2].on) { let pulso = 0;
-    chips.forEach((el, i) => { const f = FLUXO[i], ap = E(P(t, 17.35 + i * .03, .6)), k = EIO(P(t, f.t, 1.05)), w = 2 * Math.PI * (t / 6 + f.ph);
-      const x = f.x + Math.sin(w) * 9, y = f.y + Math.cos(w) * 7, ex = 540 - el.offsetWidth / 2, ey = 913;
-      el.style.opacity = ap * (1 - P(k, .72, .28)); el.style.transform = `translate(${x + (ex - x) * k}px,${y + (ey - y) * k}px) rotate(${f.r * (1 - k)}deg) scale(${1 - .78 * k})`;
-      pulso = Math.max(pulso, Math.sin(Math.PI * P(t, f.t + .85, .35))); });
-    funil.style.boxShadow = `0 30px 70px -24px rgba(15,44,92,.45),0 0 0 1px rgba(17,17,17,.05),0 0 0 ${10 * pulso}px rgba(15,44,92,${.07 * pulso})`; }
-  // cena 4: relógio e voz
-  if (cenas[3].on) { const s = 768 + Math.floor(t - 26); relogio.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    vozes.forEach((v, i) => v.style.height = (6 + 12 * Math.abs(Math.sin(t * 7 + i * 1.7)) * (.5 + .5 * Math.sin(t * 1.3 + i))).toFixed(1) + 'px'); }
-  for (const f of fills) f.el.style.width = f.v * E(P(t, f.t, 1.2)) + '%';
-  for (const n of nums) n.el.textContent = Math.round(n.v * E(P(t, n.t, 1.1)));
-  for (const r of revs) { const k = E(P(t, r.t, .45)); r.sk.style.opacity = 1 - k; r.v.style.opacity = k; r.v.style.transform = `translateY(${8 * (1 - k)}px)`; }
-  if (cenas[5].on) conta.textContent = leadT.filter(x => t >= x + .3).length;
-  // cena 7: a chave liga
-  if (cenas[6].on) { const k = EIO(P(t, 55, .55)); chave.style.background = `color-mix(in srgb,#0F2C5C ${k * 100}%,#DCDCD9)`;
-    chave.style.boxShadow = `0 26px 60px -22px rgba(15,44,92,${.55 * k})`; botao.style.transform = `translateX(${130 * k}px)`; $('#desl').style.opacity = 1 - k; $('#lig').style.opacity = k; }
+  const rb = t >= 16.8 && t < 18, tv = t < 16.8 ? t : rb ? 16.5 - 11 * EIO(P(t, 16.8, 1.2)) : 99, com = t >= 19.2 && t < 29.3;
+  cena('hook', tv < 1.8, tv);
+  if (cena('call', (tv >= 1.8 && tv < 13.2) || com, com ? t : tv)) chamada(com ? t : tv, com);
+  if (cena('dias', tv >= 13.2 && tv < 17, tv)) { dn.textContent = 1 + Math.round(20 * Math.pow(P(tv, 13.2, 1.7), 1.6));
+    mgs.forEach(m => { const a = +m.dataset.t, k = EX(P(tv, a, .3)); m.style.opacity = P(tv, a, .12); m.style.transform = `translateY(${50 * (1 - k)}px)`; });
+    const k = EX(P(tv, 15, .28)); stamp.style.opacity = P(tv, 15, .06); stamp.style.transform = `rotate(-7deg) scale(${1 + 1.6 * (1 - k)})`; }
+  // rebobinando: a própria história tocada ao contrário
+  rw.style.display = rb ? 'block' : 'none';
+  palcoStory.forEach(s => { s.style.filter = rb ? 'grayscale(1) contrast(1.06)' : ''; s.style.marginLeft = rb ? (Math.sin(t * 190) * 9).toFixed(1) + 'px' : ''; });
+  if (rb) rwi.forEach((l, i) => l.style.top = ((i * 397 + (18 - t) * 2600) % 1920) + 'px');
+  if (cena('titulo', t >= 18 && t < 19.2, t)) { const k = EIO(P(t, 18.6, .3)); chave.style.background = `color-mix(in srgb,#fff ${k * 100}%,rgba(255,255,255,.22))`; botao.style.transform = `translateX(${120 * k}px)`; botao.style.background = `color-mix(in srgb,#0F2C5C ${k * 100}%,#fff)`; }
+  // clímax: o marinho toma a tela a partir do centro
+  if (cena('climax', t >= 28.8 && t < 33.6, t)) { climax.style.clipPath = `circle(${2300 * EX(P(t, 28.8, .45))}px at 540px 1000px)`;
+    const k = EX(P(t, 28.86, .4)); fe.style.opacity = P(t, 28.86, .08); fe.style.transform = `scale(${1 + .9 * (1 - k)})`;
+    const q = P(t, 28.86, 1.1), e = EX(q); raios.forEach((l, i) => { const a = i * Math.PI / 18 + (i % 2) * .05, r1 = 330 + 760 * e + (i % 3) * 40, r2 = r1 + 90 * (1 - q) + 8;
+      l.setAttribute('x1', 540 + Math.cos(a) * r1); l.setAttribute('y1', 690 + Math.sin(a) * r1); l.setAttribute('x2', 540 + Math.cos(a) * r2); l.setAttribute('y2', 690 + Math.sin(a) * r2); l.style.opacity = .8 * (1 - q); });
+    aneis.forEach((c, i) => { const p = P(t, 28.86 + i * .16, 1.5); c.setAttribute('cx', 540); c.setAttribute('cy', 690); c.setAttribute('r', 200 + 1100 * EX(p)); c.style.opacity = .3 * (1 - p); });
+    climax.style.transform = `scale(${1 + .03 * P(t, 29.3, 4.3)})`; }
+  if (cena('analise', t >= 33.6 && t < 38.4, t)) { arco.setAttribute('stroke-dashoffset', LEN ? 603.2 * (1 - .91 * EO(P(t, 34.2, 1))) : 603.2); fal.style.width = 43 * EO(P(t, 34.4, .8)) + '%'; }
+  if (cena('crm', t >= 38.4 && t < 43.2, t)) { const k = EIO(P(t, 39.3, .6)), i = EX(P(t, 38.5, .4));
+    voa.style.opacity = P(t, 38.5, .2); voa.style.transform = `translate(${660 * k}px,${100 * k - 110 * Math.sin(Math.PI * k) + 80 * (1 - i)}px) rotate(${7 * Math.sin(Math.PI * k)}deg) scale(${1 + .1 * Math.sin(Math.PI * k)})`;
+    voa.className = 'kd' + (t >= 39.9 ? ' w' : ''); ganho.textContent = t >= 39.9 ? 'R$ 281 mil' : 'R$ 97 mil'; }
+  if (cena('gestao', t >= 43.2 && t < 48, t)) { const k = EO(P(t, 43.8, 1.7)); linha.style.strokeDasharray = LEN; linha.style.strokeDashoffset = LEN * (1 - k); pto.style.opacity = P(t, 45.4, .15); pto.setAttribute('r', 13 + 6 * (1 - EX(P(t, 45.5, .4)))); }
+  if (cena('todas', t >= 48 && t < 52.8, t)) { const k = EX(P(t, 48, 1.1)); grade.style.transform = `scale(${1.22 - .22 * k})`; grade.style.opacity = P(t, 48, .2);
+    gds.forEach(g => { const a = +g.dataset.g, b = BK(P(t, a, .35)); g.style.opacity = P(t, a, .1); g.style.transform = `translateY(${60 * (1 - b)}px) scale(${.8 + .2 * b})`; }); }
+  cena('fim', t >= 52.8 && t < 57, t);
+  cena('marca', t >= 57, t);
 }
 window.renderAt = renderAt;
-window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => { })))).then(() => { renderAt(0); return true; });
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => { })))).then(() => {
+  [...bSem, ...bCom].forEach(b => b.h = b.el.offsetHeight); LEN = linha.getTotalLength(); renderAt(0); return true; });
 if (location.search.includes('play')) { const t0 = performance.now(); (function q() { renderAt(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(q); })(); }
 </script>
 </body></html>

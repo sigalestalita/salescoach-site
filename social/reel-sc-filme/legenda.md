@@ -1,15 +1,21 @@
-# Reel Sales Coach · filme de produto
+# Reel Sales Coach · a call de R$ 184 mil
 
 ## Instagram
 
-Toda semana, dezenas de reuniões de venda. E quase ninguém sabe o que realmente aconteceu nelas.
+"Achei caro."
 
-O Sales Coach entra na call e transforma cada reunião em nota, temperatura e próximo passo.
-Durante a conversa, o coach ao vivo sugere a próxima pergunta e ajuda a contornar a objeção.
-Tudo com a metodologia do seu time, e direto no CRM, sem ninguém digitar.
+Duas palavras, e uma venda de R$ 184 mil começa a escorrer. O vendedor trava, oferece desconto, a cliente diz que vai pensar. Vinte e um dias depois, negócio perdido. Você já viu esse filme.
 
-O resultado: o time inteiro evoluindo a cada call.
+Agora a mesma call, com o Sales Coach ligado.
+Ele reconhece a objeção na hora e sopra o caminho: não dê desconto, pergunte "caro comparado a quê?".
+A conversa muda. A dor ganha número. A cliente fecha, sem desconto.
+
+Quando a call termina, a análise já está pronta, o CRM está atualizado e o gestor vê o time evoluir.
+
+Toda venda tem um momento que decide tudo. O Sales Coach está em todos eles.
 
 Conheça em nexatech.ia.br/sales-coach
 
-#vendas #vendasb2b #inteligenciaartificial #salescoach #gestaocomercial #crm #nexa
+História ilustrativa, com dados de demonstração.
+
+#vendas #vendasb2b #objecoes #inteligenciaartificial #salescoach #gestaocomercial #nexa

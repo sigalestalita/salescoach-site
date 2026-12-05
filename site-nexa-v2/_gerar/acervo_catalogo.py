@@ -121,10 +121,10 @@ add(dict(id='reel-sc-walkthrough', titulo='Reel: o Sales Coach por dentro', prod
 add(dict(id='reel-sc-cards', titulo='Reel: do Google Agenda ao CRM (cards)', produto='sales-coach', editoria='Produto', formato='Reel',
          pasta=S + 'reel-salescoach-cards', video=S + 'reel-salescoach-cards/out/reel-sales-coach.mp4', poster=27, medida='9:16 · 53s',
          legenda=_arq('reel-salescoach-cards/legenda.md')))
-add(dict(id='reel-sc-filme', titulo='Reel: filme de produto do Sales Coach', produto='sales-coach', editoria='Produto', formato='Reel',
-         pasta=S + 'reel-sc-filme', video=S + 'reel-sc-filme/out/reel-sales-coach-filme.mp4', poster=24, medida='9:16 · 60s',
+add(dict(id='reel-sc-filme', titulo='Reel: a call de R$ 184 mil', produto='sales-coach', editoria='Produto', formato='Reel',
+         pasta=S + 'reel-sc-filme', video=S + 'reel-sc-filme/out/reel-sales-coach-filme.mp4', poster=32, medida='9:16 · 60s',
          legenda=_sec('reel-sc-filme/legenda.md', '## Instagram'),
-         nota='Filme de produto em 7 cenas, visual claro com azul-marinho e sem serifa. Dados e pessoas de demonstração; fotos dos avatares do Unsplash.'))
+         nota='A mesma call contada duas vezes, sem e com o Sales Coach, com rebobinada e clímax no "Fechado". História ilustrativa; fotos do Unsplash.'))
 add(dict(id='video-sc-light', titulo='Sales Coach em 22 segundos (light)', produto='sales-coach', editoria='Produto', formato='Vídeo',
          pasta=S + 'reel-salescoach-light', video=S + 'reel-salescoach-light/out/video-sales-coach-light.mp4', poster=8, medida='16:9 · 22s',
          legenda=_arq('reel-salescoach-light/legenda.md')))
