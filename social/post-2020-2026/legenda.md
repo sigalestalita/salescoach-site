@@ -2,18 +2,16 @@
 
 ## Instagram
 
-Em 2020, a empresa rodava em planilha, e-mail e WhatsApp no celular de alguém.
-Cada sistema numa ponta, e o time fazendo a ponte na mão.
+A maior mudança dos últimos anos não foi a quantidade de ferramentas.
+Foi o quanto dá pra construir sozinho com elas.
 
-Em 2026, cada área tem IA trabalhando junto:
-o atendimento responde 24h, as vendas têm coach e CRM que se preenche sozinho,
-a operação roda com automação, o financeiro concilia e emite nota sem ninguém digitar,
-e a gestão vê tudo num painel.
+Em 2020: computador, tutorial no YouTube, pesquisa no Google, fórum e muito teste e erro.
+Em 2026: IA pra pensar, automação pra executar, sites no ar em horas, imagem e vídeo com IA, marketing e vendas rodando no piloto.
 
-A diferença não é ter mais ferramentas. É ter uma solução que conversa com o jeito da sua empresa trabalhar.
+Só que ferramenta solta não vira empresa organizada. O salto acontece quando tudo isso trabalha junto, no jeito do seu negócio.
 
 É isso que a NEXA constrói: soluções com IA sob medida, entregues e mantidas por nós.
 
-Onde a sua empresa ainda está em 2020? Conta aqui nos comentários 👇
+Qual dessas você mais usa hoje? 👇
 
-#inteligenciaartificial #automacao #agentesdeia #transformacaodigital #gestao #nexa
+#inteligenciaartificial #ferramentasdeia #automacao #produtividade #empreendedorismo #nexa
