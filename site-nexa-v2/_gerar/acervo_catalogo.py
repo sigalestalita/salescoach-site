@@ -56,6 +56,10 @@ add(dict(id='muse-marcas', titulo='As maiores marcas do país dentro de um agent
          pasta=S + 'post-muse-marcas', telas=[S + 'post-muse-marcas/out/marcas-*.jpg'], medida='4:5 · 8 telas',
          legenda=_sec('post-muse-marcas/legenda.md', '## Instagram'), serie='IA agêntica',
          nota='Hype do Muse (Meta) no Brasil e adoção de agentes de IA nas empresas. Telas 1 e 4 usam a campanha do @muse como reprodução, com crédito. Números com fonte. PDF para o LinkedIn em out/.'))
+add(dict(id='2020-2026', titulo='2020 e 2026: a empresa que roda com IA', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'post-2020-2026', telas=[S + 'post-2020-2026/out/post.jpg'], medida='4:5 · 1 tela',
+         legenda=_sec('post-2020-2026/legenda.md', '## Instagram'), serie='Fábrica de soluções',
+         nota='Referência: post "2020 x 2026" das ferramentas. Silhuetas geradas e vetorizadas; ícones Lucide.'))
 add(dict(id='case-cotacao', titulo='Case ilustrativo: 3 dias pra sair uma cotação', produto='nexa', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-case-cotacao', telas=[S + 'carrossel-case-cotacao/out/case-*.jpg'], medida='4:5 · 8 telas',
          legenda=_sec('carrossel-case-cotacao/legenda.md', '## Instagram'), serie='Fábrica de soluções',
