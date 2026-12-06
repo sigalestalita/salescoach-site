@@ -21,11 +21,15 @@ body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 50px -24px rgba(3,20,60,.6)}
 </style></head><body>
 <div class="slide">
-  <img class="abs foto" src="retratos/azul-1.jpg" alt="">
+  <img class="abs foto" data-base="azul" alt="">
   <div class="abs base"></div>
   <div class="abs salve">Salve para não perder<br>prompt completo na legenda</div>
   <div class="abs t">/prompt</div>
   <div class="abs caixa">Create a high-fashion, cinematic half-length portrait of the person from the input photo, rendered in a dreamlike, editorial aesthetic with intentional multi-exposure motion blur effects that replicate slight ghosting and layered vertical streaks across the figure. The subject stands against a clean, solid blue gradient background transitioning from deep azure (#0033A0) at the top to lighter cyan (#66CCFF) at the base, with no visual noise or distractions. The person wears a plain white oversized t-shirt with soft natural folds, designed to catch colored light transitions. Lighting is directional and high-contrast, combining a cool monochromatic blue ambient wash with soft orange/yellow edge highlights from camera-left or backlight, creating a futuristic glow on the contours of the face, hair, and shirt. The expression is neutral or introspective, with eyes partially shadowed or softly lit. Simulate a 50–85mm full-frame lens at f/1.8 with very shallow depth of field, using cinematic motion blur and chromatic separation, while preserving crisp fabric and skin detail in the central frame. The overall mood is surreal, editorial, digital-youth inspired.</div>
 </div>
-<script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>
+<script>
+// ?v=sem troca o retrato pela variação sem óculos
+const v=new URLSearchParams(location.search).get('v')==='sem'?'sem-oculos':'oculos';
+const f=document.querySelector('.foto');f.src='retratos/'+f.dataset.base+'-'+v+'.jpg';
+document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>
 </body></html>
