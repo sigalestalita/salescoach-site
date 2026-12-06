@@ -49,6 +49,8 @@ A partir de uma referência de retrato em filme, com parede laranja-vermelha e l
 - **`gerado-oculos-frontal.jpg`**: ajuste pedido sobre o `gerado-oculos` (rosto de frente, na altura dos olhos,
   cabelo assentado no topo, olhos verde-acinzentados). `gerado-oculos-frontal-alt.jpg` é a outra variação, que
   perdeu a luz verde e ficou menos parecida.
+- **`gerado-oculos-olhos-verdes.jpg`**: o `gerado-oculos` original (mesmo ângulo e cabelo) só com as íris
+  corrigidas de castanho para verde por `olhos.py`, direto nos pixels, sem gerar de novo.
 - `python3 gel.py foto.jpg matte.png "x,y,w,h" "polígono da roupa" saida.jpg` (as fotos originais e os
   recortes não ficam no repositório).
 
