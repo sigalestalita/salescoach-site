@@ -2,28 +2,38 @@
 <title>NEXA · O que fazemos? (post fixado)</title>
 <link rel="stylesheet" href="inter.css">
 <style>
-/* Post 4:5 (1080×1350) para fixar na grade, par do "Quem nós somos". Referência enviada pela Talita
-   ("WHAT WE DO" em contorno, com um ponto de interrogação 3D por cima). Fundo osso, contorno em tinta e
-   a interrogação em lima (foto gerada, recortada com a própria sombra). O contorno usa traço + preenchimento
-   na cor do fundo (paint-order), para não aparecerem as emendas internas das letras. */
+/* Post 4:5 (1080×1350) para fixar na grade, par do "Quem nós somos" e na mesma linguagem: pincel (Rock Salt),
+   seta à mão e tecla em lima sobre fundo osso. Aqui a tecla é o ponto de interrogação: "O QUE FAZEMOS [?]".
+   A tecla fica maior, inclinada e encostada no fim da palavra, com a sombra caindo sobre o papel. */
+@font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#f3f4ee;color:#10120e}
 .abs{position:absolute}
-.logo{left:64px;top:60px;height:28px}
-.ano{right:64px;top:58px;font-size:27px;font-weight:500;letter-spacing:-.01em;line-height:1.1}
-.t{left:0;right:0;text-align:center;font-weight:800;font-size:204px;line-height:1;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;
-  color:#f3f4ee;-webkit-text-stroke:5px #10120e;paint-order:stroke fill}
-.q{left:295px;top:610px;width:491px;transform:rotate(5deg)}
-.pe{left:0;right:0;bottom:66px;text-align:center;font-size:23px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#6b6f63}
+.desc{right:64px;top:58px;font-size:31px;font-weight:400;letter-spacing:-.03em;line-height:1}
+.desc b{font-weight:700}
+.logo{left:64px;bottom:62px;height:30px}
+.pincel{font-family:'Pincel';line-height:1;white-space:nowrap;color:#10120e;-webkit-text-stroke:1.6px #10120e;paint-order:stroke fill}
+.oque{left:112px;top:384px;font-size:138px;letter-spacing:-.06em;transform:rotate(-5deg);transform-origin:0 100%}
+.faz{left:70px;top:716px;font-size:112px;letter-spacing:-.06em;transform:rotate(-3deg);transform-origin:0 100%}
+.k{left:733px;top:626px;width:270px;height:270px;transform:rotate(8deg)}
+.k img{left:-57.7px;top:-51.4px;width:385.5px}
+.k span{left:7px;top:-20px;width:270px;height:270px;display:grid;place-items:center;font-weight:700;font-size:96px;color:#465c05}
+svg.setas{left:0;top:0;width:1080px;height:1350px}
 </style></head><body>
 <div class="slide">
+  <div class="abs desc"><b>software</b>, automação e agentes de IA</div>
+  <div class="abs pincel oque">O QUE</div>
+  <div class="abs pincel faz">FAZEMOS</div>
+  <svg class="abs setas" viewBox="0 0 1080 1350" fill="none" stroke="#10120e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <defs><filter id="lapis" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>
+    <g filter="url(#lapis)">
+      <path d="M732 458C808 450 870 496 884 590"/>
+      <path d="M852 566L885 598L908 558"/>
+    </g>
+  </svg>
+  <div class="abs k"><img class="abs" src="img/tecla.webp" alt=""><span class="abs">?</span></div>
   <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA">
-  <div class="abs ano">©2026</div>
-  <div class="abs t" style="top:336px">O que</div>
-  <div class="abs t" style="top:540px">fazemos</div>
-  <img class="abs q" src="img/interrogacao.webp" alt="">
-  <div class="abs pe">software sob medida · automação · agentes de IA</div>
 </div>
 <script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>
 </body></html>
