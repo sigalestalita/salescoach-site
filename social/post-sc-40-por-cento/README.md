@@ -19,17 +19,16 @@ venda; os outros 60% vão para tarefas operacionais que não batem a meta no fim
   gargalos administrativos são o principal freio de produtividade. Os "60%" são o complemento dos 40% (a
   página não escreve esse número) e a página não informa o número da edição do relatório.
 
-- **Tela 3** (`post-3.html`): chamada para o Sales Coach, clara como a tela 1. "Saia da era da pedra. Volte a
-  VENDER" (a palavra em pincel fecha com o "VENDE" da tela 1), notebook sobre uma pedra, duas pílulas nas
-  cores do Sales Coach e o endereço na base. A foto do notebook foi gerada na ElevenLabs (Seedream 5 Pro) com
-  a tela em verde de recorte e convertida para P&B (`img/notebook.jpg`).
-- **Tela do produto** (`tela/tela.html` → `img/tela.png`): o visual novo do Sales Coach ("vidro" marinho com
-  palco branco, fonte Manrope), redesenhado com os valores reais de `src/index.css` do produto
-  (`.vg-fundo`, `.vg-top`, `.vg-stage`, `.vg-dock`, `.stat-card`). Dados de demonstração.
+- **Tela 3** (`post-3.html`): chamada para o Sales Coach, clara como a tela 1. "Saia da era da pedra e volte
+  a VENDER!" (a palavra em pincel fecha com o "VENDE" da tela 1), subtítulo dizendo que gravação, análise,
+  próximos passos e CRM são automáticos, notebook sobre uma pedra e duas pílulas nas cores do Sales Coach.
+  Sem link na arte. A foto do notebook foi gerada na ElevenLabs (Seedream 5 Pro) com a tela em verde de
+  recorte e convertida para P&B (`img/notebook.jpg`).
+- **Tela do notebook** (`img/tela-real.webp`): captura real do produto no visual novo (Agendas, com dados de
+  demonstração), a mesma usada no site da NEXA (`nexa-site/sales-coach/img/real-agendas.webp`).
 
 ```bash
-node tela/render.cjs   # img/tela.png, a tela do produto
-node render.cjs        # out/post-01.jpg, post-02.jpg e post-03.jpg (2160×2700)
+node render.cjs   # out/post-01.jpg, post-02.jpg e post-03.jpg (2160×2700)
 ```
 
 Legenda em `legenda.md`.
