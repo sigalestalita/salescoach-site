@@ -50,9 +50,11 @@ A partir de uma referência de retrato em filme, com parede laranja-vermelha e l
   cabelo assentado no topo, olhos verde-acinzentados). `gerado-oculos-frontal-alt.jpg` é a outra variação, que
   perdeu a luz verde e ficou menos parecida.
 - **`gerado-oculos-olhos-verdes.jpg`**: o `gerado-oculos` original (mesmo ângulo e cabelo) só com as íris
-  corrigidas de castanho para verde-acinzentado por `olhos.py`, direto nos pixels, sem gerar de novo. O tom
-  segue o dos olhos em `retratos/feixes-cor-gerado.jpg`, um pouco mais escuro, e a cor fica presa ao círculo
-  da íris abaixo da linha da pálpebra (a primeira versão vazava para os cílios).
+  corrigidas de castanho para verde por `olhos.py`, direto nos pixels, sem gerar de novo. A cor não é um verde
+  fixo (as primeiras tentativas ficavam com cara de lente colorida): é o tom real do olho, um cinza-oliva
+  pouco saturado, iluminado pela luz de cada olho na cena, lida no branco do olho. Fica presa ao círculo da
+  íris abaixo da linha da pálpebra. `gerado-oculos-olhos-verdes-escuro.jpg` é a mesma correção, mais escura
+  e com mais da luz quente da cena (`NEUTRO = .52`, `GANHO = 1.08`).
 - `python3 gel.py foto.jpg matte.png "x,y,w,h" "polígono da roupa" saida.jpg` (as fotos originais e os
   recortes não ficam no repositório).
 
