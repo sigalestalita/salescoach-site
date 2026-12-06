@@ -20,3 +20,17 @@ node render.cjs                                   # out/card-azul.jpg e out/card
 
 - **Legendas**: `legenda.md`, uma sugestão por card.
 - Não entra no acervo da NEXA: é conteúdo do perfil pessoal.
+
+## Ensaio em P&B (`ensaio-pb/`)
+
+Doze quadros 4:5 em preto e branco, em dois grupos.
+
+- **`reais/` (9 quadros, 2160×2700)**: feitos direto das fotos reais da Talita por `reais.py`. Só mudam
+  recorte, conversão para P&B, contraste, fundo e grão; nos quadros 08 e 09 entram faixas e feixes de luz
+  aplicados por cima. Os traços são os pixels das fotos, então são os quadros fiéis.
+- **`gerados/` (3 quadros, 1856×2304)**: gerados no Nano Banana 2.1 (Higgsfield) como edição de uma foto
+  real, mantendo a pose e trocando luz e fundo, com as outras fotos como referência. Ficam próximos, mas o
+  gerador redesenha a pele e altera detalhes; servem de variação, não de retrato fiel.
+- `folha-reais.jpg` e `folha-gerados.jpg` são as folhas de contato.
+- `python3 reais.py blazer.jpg matte.png amarelo-oculos.jpg amarelo-sem.jpg` refaz os quadros 01 a 08 (as
+  fotos originais não ficam no repositório).
