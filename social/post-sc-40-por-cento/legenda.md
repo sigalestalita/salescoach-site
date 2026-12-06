@@ -4,9 +4,11 @@
 
 Seu time só vende 40% do tempo.
 
-Os outros 60% vão para tarefas operacionais: atualizar CRM, escrever resumo de memória, procurar o que ficou combinado na reunião de terça. Nada disso bate a meta no fim do mês.
+Os outros 60% vão para tarefas operacionais: atualizar CRM, escrever resumo de cabeça, procurar o que ficou combinado na reunião de terça. Nada disso bate a meta no fim do mês.
 
 O Sales Coach devolve esse pedaço do dia. Ele grava a reunião com o cliente, analisa a call, sugere os próximos passos e preenche o CRM. Tudo de forma autônoma e automática, sem ninguém digitar.
+
+E durante a call, o coach ao vivo mostra o que responder na hora da objeção.
 
 Saia da era da pedra e volte a vender!
 
