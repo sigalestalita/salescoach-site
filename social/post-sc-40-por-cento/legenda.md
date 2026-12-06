@@ -4,7 +4,7 @@
 
 Seu time só vende 40% do tempo.
 
-Os outros 60% vão para atualizar CRM, escrever resumo de memória e procurar o que ficou combinado na reunião de terça. No fim do mês, esse tempo aparece em outro lugar: na meta que não bateu.
+Os outros 60% vão para tarefas operacionais: atualizar CRM, escrever resumo de memória, procurar o que ficou combinado na reunião de terça. Nada disso bate a meta no fim do mês.
 
 O Sales Coach devolve esse pedaço do dia. A reunião vira registro sozinha: resumo, próximos passos, temperatura e critérios direto na oportunidade do CRM, sem ninguém digitar.
 
