@@ -34,3 +34,17 @@ Doze quadros 4:5 em preto e branco, em dois grupos.
 - `folha-reais.jpg` e `folha-gerados.jpg` são as folhas de contato.
 - `python3 reais.py blazer.jpg matte.png amarelo-oculos.jpg amarelo-sem.jpg` refaz os quadros 01 a 08 (as
   fotos originais não ficam no repositório).
+
+## Retrato "gel vermelho e verde" (`gel-vermelho/`)
+
+A partir de uma referência de retrato em filme, com parede laranja-vermelha e luz verde de preenchimento.
+
+- **`real-sem-oculos.jpg` e `real-oculos.jpg` (2160×2700)**: feitos por `gel.py` em cima das fotos reais de
+  parede amarela. A parede é trocada usando o recorte de fundo, a luz principal é esquentada, o verde que já
+  existe nas fotos fica como luz de preenchimento, a roupa escurece para bordô e entram grão, halo e borda
+  branca de filme. O rosto não é redesenhado.
+- **`gerado-sem-oculos.jpg` e `gerado-oculos.jpg` (1856×2304)**: variações do Nano Banana 2.1 a partir das
+  mesmas fotos. Chegam mais perto da referência (gola alta, cabelo solto, sombra na parede), mas o gerador
+  afina o rosto e muda o olhar; não são retrato fiel.
+- `python3 gel.py foto.jpg matte.png "x,y,w,h" "polígono da roupa" saida.jpg` (as fotos originais e os
+  recortes não ficam no repositório).
