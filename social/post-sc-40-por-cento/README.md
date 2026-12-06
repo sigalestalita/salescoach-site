@@ -30,9 +30,9 @@ venda; os outros 60% vão para tarefas operacionais que não batem a meta no fim
   da tela, ampliado 1,5× e saindo pela direita do notebook, para dar leitura ao coach ao vivo. O rótulo
   "Extensão, durante a reunião" da captura saiu: a pílula "Coach ao vivo durante a call" faz esse papel.
 
-- **Marca**: as três telas levam no topo, ao centro, a assinatura "Sales Coach · um produto NEXA" (quadrado
-  branco com o símbolo, nome em Poppins e o logo da NEXA), no lugar dos dois logos separados. Fica pequena (quadrado de 58 px) e
-  alta (34 px do topo), para não disputar com o título.
+- **Marca**: as telas 1 e 2 levam só o logo da NEXA no topo, ao centro (escuro no branco, claro no verde).
+  A tela 3, que é a chamada do produto, leva a assinatura "Sales Coach · um produto NEXA" (quadrado branco de
+  58 px com o símbolo, nome em Poppins e o logo da NEXA), pequena e alta para não disputar com o título.
 - **Pílulas da tela 3**: "Coach ao vivo durante a call", "Análise de cada reunião" e "CRM atualizado sozinho",
   em vidro marinho translúcido (desfoque do fundo, borda de luz e ponto lima), como os menus do produto.
 - **Palavra em pincel** ("VENDE" na tela 1 e "VENDER!" na tela 3): no lima da NEXA (`#d4f969`), o mesmo da
