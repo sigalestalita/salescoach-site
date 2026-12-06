@@ -12,7 +12,7 @@ venda; os outros 60% vão para tarefas operacionais que não batem a meta no fim
 
 - **Tela 2** (`post-2.html`): explica o dado, no visual da segunda referência enviada: fundo escuro com
   degradê verde e grão, curva luminosa em lima com uma esfera, tipografia fina (Inter Tight 200 e 300),
-  rótulo com seta, número gigante, título, parágrafo, pílula com a fonte e as marcas na base. Os primeiros
+  rótulo com seta, número gigante, título, parágrafo e a fonte em texto pequeno; marcas no topo, como na tela 1. Os primeiros
   40% da curva brilham; o resto segue apagado. O contraste com a tela 1 (branca) é intencional.
 - Fatos conferidos na página da Salesforce (State of Sales 2026, publicada em 03/02/2026): o vendedor médio
   passa 40% do tempo vendendo; pesquisa com 4.050 profissionais de vendas em 22 países, Brasil incluído; os
