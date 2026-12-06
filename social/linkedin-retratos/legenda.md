@@ -1,29 +1,26 @@
-# LinkedIn pessoal · dois cards de prompt com retrato
+# LinkedIn pessoal · dois cards com retrato
 
-Os prompts abaixo são os que geraram os retratos, a partir de uma foto, no Nano Banana 2.1.
+Sugestões de texto para acompanhar cada card. O do "/processo" parte da frase do próprio card; o do preto e
+branco usa o texto da home da NEXA.
 
-## Card "/prompt" (retrato azul)
+## Card "/processo" (retrato azul)
 
-Uma foto de reunião virou isto com um prompt só.
+IA boa é a que some no processo.
 
-Usei uma foto minha como referência no Nano Banana e pedi um retrato editorial, com fundo azul e rastro de movimento. O prompt completo está abaixo, é só trocar a foto de entrada pela sua.
+Ninguém abre mais uma ferramenta, ninguém aprende mais uma tela. O trabalho que era manual simplesmente passa a acontecer: a cotação sai, o cliente é respondido, o CRM é preenchido.
 
-Prompt:
-Create a high-fashion, cinematic half-length portrait of the person from the input photo, rendered in a dreamlike, editorial aesthetic with intentional multi-exposure motion blur effects that replicate slight ghosting and layered vertical streaks across the figure. The subject stands against a clean, solid blue gradient background transitioning from deep azure (#0033A0) at the top to lighter cyan (#66CCFF) at the base, with no visual noise or distractions. The person wears a plain white oversized t-shirt with soft natural folds, designed to catch colored light transitions. Lighting is directional and high-contrast, combining a cool monochromatic blue ambient wash with soft orange/yellow edge highlights from camera-left or backlight, creating a futuristic glow on the contours of the face, hair, and shirt. The expression is neutral or introspective, with eyes partially shadowed or softly lit. Simulate a 50–85mm full-frame lens at f/1.8 with very shallow depth of field, using cinematic motion blur and chromatic separation to exaggerate optical distortion, while preserving crisp fabric and skin detail in the central frame. The overall mood is surreal, editorial, digital-youth inspired — blending minimalism, lightplay, and glitch-like motion into a sharp fashion-forward composition.
+Quando a IA vira mais um sistema para o time operar, ela vira mais uma tarefa. Quando entra no processo, ela vira resultado.
 
-Salve para testar depois.
+Salva pra não perder.
 
-#inteligenciaartificial #prompt #nanobanana #ia
+#inteligenciaartificial #processos #automacao #ia
 
-## Card "Nano Banana Prompt" (retrato em preto e branco)
+## Card "Software que faz o trabalho" (retrato em preto e branco)
 
-Retrato em preto e branco, com luz de sol recortada no rosto, feito a partir de uma foto comum.
+Você não precisa de mais um software. Precisa do problema resolvido.
 
-Mesma lógica do anterior: uma foto minha de referência e um prompt no Nano Banana. Deixo o prompt completo abaixo.
+É o que o mercado chama de Service-as-a-Software: em vez de o time operar a ferramenta, a tecnologia assume o trabalho e entrega o resultado.
 
-Prompt:
-A hyperrealistic 8K black and white cinematic portrait of the person from the input photo, captured in mid-motion, hair slightly lifted as if touched by a soft breeze. The face is illuminated by fractured beams of sunlight, breaking into shimmering streaks that resemble liquid rays under water, flowing diagonally across the skin. The photograph has zero saturation, bold monochrome tones, and extremely high black contrast, creating a powerful editorial mood. The grain is intentional, resembling fine film texture, adding depth and authenticity to the shot. Freckles and skin texture stay natural, the lips catch a subtle highlight, and the eyes shine even in monochrome, standing out as the emotional anchor of the portrait. The background is softly blurred into velvety black, with faint hints of abstract light rays fading into the darkness. Dramatic chiaroscuro shapes the face and body, producing sharp edges of light and deep shadows, as though sculpted by the sun. The overall mood is mysterious, raw, and emotionally evocative — a fashion photograph that feels timeless, blending analog imperfection with surreal cinematic beauty.
+É isso que a gente constrói na NEXA.
 
-Salve para testar depois.
-
-#inteligenciaartificial #prompt #nanobanana #ia
+#inteligenciaartificial #software #automacao #ia

@@ -1,24 +1,22 @@
-# LinkedIn pessoal · dois cards de prompt com retrato
+# LinkedIn pessoal · dois cards com retrato
 
-Dois cards 4:5 (1080×1350) para o LinkedIn da Talita, recriando duas referências de "card de prompt" com
-a foto dela no lugar do modelo.
+Dois cards 4:5 (1080×1350) para o LinkedIn da Talita, no estilo de duas referências de "card de prompt",
+com a foto dela.
 
-- **`card-prompt-azul.html`**: retrato com fundo azul e rastro de movimento, título "/prompt" e o prompt numa
-  caixa de vidro em monoespaçada.
-- **`card-prompt-pb.html`**: retrato em preto e branco com feixes de luz, título "Nano Banana Prompt" em três
-  linhas e o prompt em corpo pequeno embaixo.
-- **`retratos/`**: os retratos sem texto (1856×2304), com e sem óculos em cada estilo
-  (`azul-oculos`, `azul-sem-oculos`, `pb-oculos`, `pb-sem-oculos`).
-- **Variação sem óculos dos cards**: abrir o HTML com `?v=sem`. O `render.cjs` exporta as quatro saídas.
-- **Geração**: Nano Banana 2.1 pela Higgsfield. A referência de rosto é a foto de frente enviada depois
-  (recortada em cabeça e pescoço); a foto da reunião entra só para cabelo solto, óculos e blazer. Os prompts
-  são os das referências, com um bloco de identidade na frente pedindo o rosto como ele é (sem afinar,
-  esculpir a mandíbula ou idealizar) e pose mais frontal. As duas primeiras rodadas afinavam o rosto e foram
-  descartadas. As fotos originais não ficam no repositório.
-- **Legendas**: `legenda.md`, uma por card, com o prompt completo. O texto do prompt nos cards é pequeno,
-  como nas referências, por isso os cards avisam "prompt completo na legenda".
-- Não entra no acervo da NEXA: é conteúdo do perfil pessoal.
+- **`card-azul.html`**: fundo azul em degradê, luz laranja de contorno, dupla exposição e riscos verticais,
+  título "/processo" e a frase numa caixa de vidro (texto do card que ela mesma enviou).
+- **`card-pb.html`**: retrato em preto e branco com feixes de luz, título fino em três linhas e texto
+  embaixo. O texto vem da home da NEXA e é uma sugestão.
+- **`retratos/azul.jpg` e `retratos/pb.jpg`**: os retratos sem texto (2160×2700).
+- **Os retratos usam a foto real, não um rosto gerado.** As primeiras versões foram geradas por IA a partir
+  da foto e não ficavam parecidas, por mais que o pedido insistisse; foram descartadas. Agora o fundo é
+  recortado (remoção de fundo da Higgsfield) e `compor.py` aplica cor, luz, fantasmas, riscos e grão por
+  cima dos pixels da foto. Nada no rosto é redesenhado.
 
 ```bash
-node render.cjs   # out/card-prompt-{azul,pb}.jpg e as versões -sem-oculos (2160×2700)
+python3 compor.py foto.jpg matte.png retratos/   # foto original e recorte (branco = pessoa); não ficam no repositório
+node render.cjs                                   # out/card-azul.jpg e out/card-pb.jpg (2160×2700)
 ```
+
+- **Legendas**: `legenda.md`, uma sugestão por card.
+- Não entra no acervo da NEXA: é conteúdo do perfil pessoal.
