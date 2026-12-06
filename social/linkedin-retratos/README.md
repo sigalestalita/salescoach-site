@@ -51,3 +51,7 @@ A partir de uma referência de retrato em filme, com parede laranja-vermelha e l
   perdeu a luz verde e ficou menos parecida.
 - `python3 gel.py foto.jpg matte.png "x,y,w,h" "polígono da roupa" saida.jpg` (as fotos originais e os
   recortes não ficam no repositório).
+
+- **`retratos/feixes-cor-gerado.jpg` (1856×2304)**: o P&B com feixes de luz gerado numa rodada anterior, colorido
+  no Nano Banana 2.1 com as cores tiradas da foto real (pele, cabelo, olhos verdes, óculos tartaruga, blazer
+  marinho). A colorização não mexeu em forma nem em luz, só acrescentou cor.
