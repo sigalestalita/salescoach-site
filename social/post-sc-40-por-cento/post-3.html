@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>NEXA · Sales Coach · saia da era da pedra (card 3)</title>
+<link rel="stylesheet" href="inter.css">
+<style>
+/* Card 3 do carrossel: chamada para o Sales Coach. Claro, como o card 1: fundo branco, foto em P&B, marcas
+   no topo, grotesca pesada e uma palavra em pincel. A pedra do card 1 volta como base do notebook
+   ("saia da era da pedra"), e as cores de destaque são as do Sales Coach (marinho e azul).
+   Foto do notebook gerada (ElevenLabs) com a tela em verde de recorte; a tela do produto no visual novo
+   (tela/tela.html → img/tela.png) entra no lugar exato do verde. */
+@font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#fff;color:#0c0c0c}
+.abs{position:absolute}
+.nexa{left:72px;top:68px;height:19px;z-index:5}
+.sc{right:72px;top:58px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:26px;letter-spacing:-.03em;color:#0F2C5C;z-index:5}
+.sc img{height:36px}
+.l1{left:0;right:0;top:170px;text-align:center;font-weight:500;font-size:78px;line-height:1;letter-spacing:-.05em;z-index:4}
+.l2{left:0;right:0;top:266px;display:flex;justify-content:center;align-items:flex-end;gap:30px;font-weight:800;font-size:108px;line-height:1;letter-spacing:-.055em;z-index:4}
+.l2 i{font-family:'Pincel';font-style:normal;font-weight:400;font-size:70px;letter-spacing:-.05em;color:#15498d;transform:rotate(-3deg) translateY(6px);display:block;line-height:1.3}
+.sub{left:0;right:0;top:416px;text-align:center;font-weight:400;font-size:32px;line-height:1.28;letter-spacing:-.02em;color:#1a1a1a;z-index:4}
+.foto{left:-260px;top:480px;width:1600px;height:900px;mix-blend-mode:multiply}
+.tela{left:193px;top:634.5px;width:698.5px;height:448px;object-fit:cover;border-radius:9px 9px 0 0}
+.brilho{left:193px;top:634.5px;width:698.5px;height:448px;border-radius:9px 9px 0 0;background:linear-gradient(118deg,rgba(255,255,255,.10) 0,rgba(255,255,255,0) 34%)}
+svg.fios{left:0;top:0;width:1080px;height:1350px;z-index:3}
+.pil{height:62px;padding:0 26px;border-radius:31px;background:linear-gradient(135deg,#071a34,#15498d);color:#fff;display:flex;align-items:center;font-weight:500;font-size:27px;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(7,26,52,.55);z-index:4}
+.url{left:0;right:0;top:1264px;display:flex;justify-content:center;align-items:center;gap:14px;font-weight:500;font-size:33px;letter-spacing:-.02em;color:#fff;z-index:4}
+.url span{width:46px;height:46px;border-radius:50%;background:#15498d;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+.url svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<div class="slide">
+  <img class="abs nexa" src="img/nexa-escuro.svg" alt="NEXA">
+  <div class="abs sc"><img src="img/mark.png" alt="">Sales Coach</div>
+  <div class="abs l1">Saia da era da pedra.</div>
+  <div class="abs l2">Volte a<i>VENDER</i></div>
+  <div class="abs sub">O Sales Coach registra a reunião, atualiza o CRM<br>e devolve ao seu time o tempo de vender.</div>
+  <img class="abs foto" src="img/notebook.jpg" alt="">
+  <img class="abs tela" src="img/tela.png" alt="">
+  <div class="abs brilho"></div>
+  <svg class="abs fios" viewBox="0 0 1080 1350" fill="none" stroke="#15498d" stroke-width="2.6" stroke-linecap="round"><path d="M-10 598C62 600 138 612 190 640"/><path d="M1090 770C1010 786 940 840 902 918"/></svg>
+  <div class="abs pil" style="left:34px;top:1004px">CRM atualizado sozinho</div>
+  <div class="abs pil" style="right:34px;top:934px">Análise de cada reunião</div>
+  <div class="abs url"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.200 3 14.800 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg></span>nexatech.ia.br/sales-coach</div>
+</div>
+<script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>
+</body></html>

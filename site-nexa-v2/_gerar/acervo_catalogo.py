@@ -129,9 +129,9 @@ add(dict(id='video-sc-light', titulo='Sales Coach em 22 segundos (light)', produ
          pasta=S + 'reel-salescoach-light', video=S + 'reel-salescoach-light/out/video-sales-coach-light.mp4', poster=8, medida='16:9 · 22s',
          legenda=_arq('reel-salescoach-light/legenda.md')))
 add(dict(id='sc-40-por-cento', titulo='Seu time só vende 40% do tempo', produto='sales-coach', editoria='Conteúdo', formato='Carrossel',
-         pasta=S + 'post-sc-40-por-cento', telas=[S + 'post-sc-40-por-cento/out/post-*.jpg'], medida='4:5 · 2 telas',
+         pasta=S + 'post-sc-40-por-cento', telas=[S + 'post-sc-40-por-cento/out/post-*.jpg'], medida='4:5 · 3 telas',
          legenda=_sec('post-sc-40-por-cento/legenda.md', '## Instagram'),
-         nota='Foto enviada pela Talita, com a tela do monitor trocada para "ATUALIZAR CRM". A tela 2 explica o dado (Salesforce, State of Sales 2026: 4.050 profissionais, 22 países).'))
+         nota='Foto enviada pela Talita, com a tela do monitor trocada para "ATUALIZAR CRM". A tela 2 explica o dado (Salesforce, State of Sales 2026: 4.050 profissionais, 22 países). A tela 3 chama para o Sales Coach, com a tela do produto no visual novo (dados de demonstração).'))
 add(dict(id='post-coach', titulo='Um coach de vendas em cada reunião', produto='sales-coach', editoria='Comercial', formato='Post',
          pasta=S + 'feed-salescoach', telas=[S + 'feed-salescoach/saida/post-coach.jpg'], medida='4:5',
          legenda=_sec('feed-salescoach/legendas.md', '## Post "Um coach')))

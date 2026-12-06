@@ -1,4 +1,4 @@
-# NEXA · Sales Coach · seu time só vende 40% do tempo (carrossel, 2 telas)
+# NEXA · Sales Coach · seu time só vende 40% do tempo (carrossel, 3 telas)
 
 ## Instagram
 
@@ -8,7 +8,7 @@ Os outros 60% vão para tarefas operacionais: atualizar CRM, escrever resumo de 
 
 O Sales Coach devolve esse pedaço do dia. A reunião vira registro sozinha: resumo, próximos passos, temperatura e critérios direto na oportunidade do CRM, sem ninguém digitar.
 
-Mais tempo vendendo. Menos peso nas costas.
+Saia da era da pedra. Volte a vender.
 
 Fonte: Salesforce, State of Sales 2026, com 4.050 profissionais de vendas em 22 países, Brasil incluído. O relatório diz que o vendedor médio passa 40% do tempo vendendo; os 60% são o que sobra dessa conta.
 
