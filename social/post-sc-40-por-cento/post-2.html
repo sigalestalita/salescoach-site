@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="inter.css">
 <style>
 /* Card 2 do carrossel: explica o dado do card 1, no visual da referência enviada: fundo escuro com degradê
-   verde e grão, curva luminosa com uma esfera, tipografia fina. O contraste com o card 1 (branco) é
+   verde granulado (o grão aparece no degradê de baixo e some no preto do alto), curva luminosa com uma esfera, tipografia fina. O contraste com o card 1 (branco) é
    intencional. A curva é o tempo do vendedor: os primeiros 40% (até a esfera) brilham em lima, o resto
    segue apagado e cai. Fatos conferidos na página da Salesforce (State of Sales 2026): 40% do tempo
    vendendo, 4.050 profissionais, 22 países, gargalos administrativos como principal freio. */
@@ -14,11 +14,13 @@ body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;color:#fff;
   background:
     radial-gradient(760px 620px at 108% 104%,rgba(196,204,200,.62) 0,rgba(150,160,152,.2) 45%,transparent 72%),
-    radial-gradient(980px 760px at -6% 80%,#2c7a2e 0,rgba(34,96,36,.55) 38%,transparent 72%),
+    radial-gradient(980px 760px at -6% 80%,#256b28 0,rgba(30,88,34,.55) 38%,transparent 72%),
     radial-gradient(900px 520px at 62% 62%,rgba(52,110,40,.42) 0,transparent 70%),
     linear-gradient(#030604 0,#050a06 42%,#0c1a0d 100%)}
 .abs{position:absolute}
-.grao{inset:0;width:1080px;height:1350px;opacity:.75;mix-blend-mode:overlay;pointer-events:none}
+.grao{inset:0;width:1080px;height:1350px;pointer-events:none;mix-blend-mode:overlay;opacity:.9;
+  -webkit-mask-image:linear-gradient(transparent 30%,rgba(0,0,0,.55) 52%,#000 78%);mask-image:linear-gradient(transparent 30%,rgba(0,0,0,.55) 52%,#000 78%)}
+.grao.claro{mix-blend-mode:soft-light;opacity:.6}
 .rot{left:0;right:0;top:158px;display:flex;justify-content:center;align-items:center;gap:16px;font-weight:300;font-size:40px;letter-spacing:-.01em;color:rgba(255,255,255,.72)}
 .rot svg{width:42px;height:42px}
 .num{left:0;right:0;top:198px;text-align:center;font-weight:200;font-size:330px;line-height:1;letter-spacing:-.045em}
@@ -34,6 +36,8 @@ svg.curva{left:0;top:0;width:1080px;height:1350px}
 .sc img{height:36px;filter:brightness(0) invert(1)}
 </style></head><body>
 <div class="slide">
+  <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" seed="7"/><feColorMatrix values="3.6 0 0 0 -1.3  3.6 0 0 0 -1.3  3.6 0 0 0 -1.3  0 0 0 0 1"/></filter><rect width="1080" height="1350" filter="url(#n)"/></svg>
+  <svg class="abs grao claro" viewBox="0 0 1080 1350"><filter id="n2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="19"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.4 0 0 0 -1.95"/></filter><rect width="1080" height="1350" filter="url(#n2)"/></svg>
   <div class="abs rot">tempo vendendo<svg viewBox="0 0 24 24" fill="none" stroke="#d4f969" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M8 6h10v10"/></svg></div>
   <div class="abs num">40%</div>
   <svg class="abs curva" viewBox="0 0 1080 1350">
@@ -59,7 +63,6 @@ svg.curva{left:0;top:0;width:1080px;height:1350px}
   <div class="abs fonte">Fonte: Salesforce · State of Sales 2026</div>
   <img class="abs nexa" src="img/nexa-claro.svg" alt="NEXA">
   <div class="abs sc"><img src="img/mark.png" alt="">Sales Coach</div>
-  <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.35"/></filter><rect width="1080" height="1350" filter="url(#n)"/></svg>
 </div>
 <script>document.fonts.ready.then(()=>{document.body.dataset.ok=1})</script>
 </body></html>
