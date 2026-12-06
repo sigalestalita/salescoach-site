@@ -10,9 +10,10 @@ venda; os outros 60% vão para tarefas operacionais que não batem a meta no fim
   (Rock Salt) e subtítulo fino. Sem serifa, sem numeração e sem etiquetas: só as marcas NEXA e Sales Coach.
 - A tela do monitor usa Barlow Condensed 700 itálico, como o letreiro original da foto.
 
-- **Tela 2** (`post-2.html`): explica o dado, na estrutura da segunda referência enviada (rótulo com seta,
-  número gigante, curva com um ponto, título, parágrafo e pílula com a fonte), mas nas cores e na tipografia
-  da tela 1. O lima da NEXA entra só como marca-texto nos 40% da curva.
+- **Tela 2** (`post-2.html`): explica o dado, no visual da segunda referência enviada: fundo escuro com
+  degradê verde e grão, curva luminosa em lima com uma esfera, tipografia fina (Inter Tight 200 e 300),
+  rótulo com seta, número gigante, título, parágrafo, pílula com a fonte e as marcas na base. Os primeiros
+  40% da curva brilham; o resto segue apagado. O contraste com a tela 1 (branca) é intencional.
 - Fatos conferidos na página da Salesforce (State of Sales 2026, publicada em 03/02/2026): o vendedor médio
   passa 40% do tempo vendendo; pesquisa com 4.050 profissionais de vendas em 22 países, Brasil incluído; os
   gargalos administrativos são o principal freio de produtividade. Os "60%" são o complemento dos 40% (a
