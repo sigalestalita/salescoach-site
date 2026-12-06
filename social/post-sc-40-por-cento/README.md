@@ -27,6 +27,10 @@ venda; os outros 60% vão para tarefas operacionais que não batem a meta no fim
 - **Tela do notebook** (`img/tela-real.webp`): captura real do produto no visual novo (Agendas, com dados de
   demonstração), a mesma usada no site da NEXA (`nexa-site/sales-coach/img/real-agendas.webp`).
 
+- **Marca**: as três telas levam no topo, ao centro, a assinatura "Sales Coach · um produto NEXA" (quadrado
+  branco com o símbolo, nome em Poppins e o logo da NEXA), no lugar dos dois logos separados.
+- **Pílulas da tela 3**: "Coach ao vivo durante a call", "Análise de cada reunião" e "CRM atualizado sozinho".
+
 ```bash
 node render.cjs   # out/post-01.jpg, post-02.jpg e post-03.jpg (2160×2700)
 ```

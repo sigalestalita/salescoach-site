@@ -1,6 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <title>NEXA · Sales Coach · de onde vem o dado dos 40% (card 2)</title>
 <link rel="stylesheet" href="inter.css">
+<link rel="stylesheet" href="poppins.css">
 <style>
 /* Card 2 do carrossel: explica o dado do card 1, no visual da referência enviada: fundo escuro com degradê
    verde granulado (o grão aparece no degradê de baixo e some no preto do alto), curva luminosa com uma esfera, tipografia fina. O contraste com o card 1 (branco) é
@@ -21,7 +22,7 @@ body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing
 .grao{inset:0;width:1080px;height:1350px;pointer-events:none;mix-blend-mode:overlay;opacity:.9;
   -webkit-mask-image:linear-gradient(transparent 30%,rgba(0,0,0,.55) 52%,#000 78%);mask-image:linear-gradient(transparent 30%,rgba(0,0,0,.55) 52%,#000 78%)}
 .grao.claro{mix-blend-mode:soft-light;opacity:.6}
-.rot{left:0;right:0;top:158px;display:flex;justify-content:center;align-items:center;gap:16px;font-weight:300;font-size:40px;letter-spacing:-.01em;color:rgba(255,255,255,.72)}
+.rot{left:0;right:0;top:166px;display:flex;justify-content:center;align-items:center;gap:16px;font-weight:300;font-size:40px;letter-spacing:-.01em;color:rgba(255,255,255,.72)}
 .rot svg{width:42px;height:42px}
 .num{left:0;right:0;top:198px;text-align:center;font-weight:200;font-size:330px;line-height:1;letter-spacing:-.045em}
 svg.curva{left:0;top:0;width:1080px;height:1350px}
@@ -31,14 +32,19 @@ svg.curva{left:0;top:0;width:1080px;height:1350px}
 .p{left:100px;right:100px;top:1006px;text-align:center;text-wrap:balance;font-weight:300;font-size:31px;line-height:1.34;letter-spacing:0;color:rgba(255,255,255,.86)}
 .p b{font-weight:500;color:#fff}
 .fonte{left:0;right:0;top:1178px;text-align:center;font-weight:300;font-size:23px;letter-spacing:.01em;color:rgba(255,255,255,.6);white-space:nowrap}
-.nexa{left:72px;top:68px;height:19px}
-.sc{right:72px;top:58px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:26px;letter-spacing:-.03em;color:#fff}
-.sc img{height:36px;filter:brightness(0) invert(1)}
+.marca{left:0;right:0;top:42px;display:flex;justify-content:center;align-items:center;gap:16px;z-index:6;font-family:'Poppins',sans-serif}
+.marca .q{width:74px;height:74px;border-radius:21px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.marca .q img{width:44px;height:44px;object-fit:contain}
+.marca strong{display:block;font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.01em;color:#fff}
+.marca strong b{font-weight:700}
+.marca small{display:flex;align-items:center;gap:8px;margin-top:4px;font-weight:400;font-size:23px;line-height:1.1;color:rgba(255,255,255,.78)}
+.marca small img{height:15px;opacity:1}
 </style></head><body>
 <div class="slide">
+  <div class="abs marca"><span class="q"><img src="img/mark.png" alt=""></span><div><strong><b>Sales</b> Coach</strong><small>um produto <img src="img/nexa-claro.svg" alt="NEXA"></small></div></div>
   <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" seed="7"/><feColorMatrix values="3.6 0 0 0 -1.3  3.6 0 0 0 -1.3  3.6 0 0 0 -1.3  0 0 0 0 1"/></filter><rect width="1080" height="1350" filter="url(#n)"/></svg>
   <svg class="abs grao claro" viewBox="0 0 1080 1350"><filter id="n2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="19"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.4 0 0 0 -1.95"/></filter><rect width="1080" height="1350" filter="url(#n2)"/></svg>
-  <div class="abs rot">tempo vendendo<svg viewBox="0 0 24 24" fill="none" stroke="#d4f969" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M8 6h10v10"/></svg></div>
+  <div class="abs rot">tempo vendendo</div>
   <div class="abs num">40%</div>
   <svg class="abs curva" viewBox="0 0 1080 1350">
     <defs>
@@ -61,8 +67,6 @@ svg.curva{left:0;top:0;width:1080px;height:1350px}
   <div class="abs t">O resto é trabalho administrativo.</div>
   <div class="abs p">A Salesforce ouviu <b>4.050 profissionais de vendas em 22 países</b>, Brasil incluído. A conclusão: o que trava a produtividade não é esforço nem habilidade. São os gargalos administrativos.</div>
   <div class="abs fonte">Fonte: Salesforce · State of Sales 2026</div>
-  <img class="abs nexa" src="img/nexa-claro.svg" alt="NEXA">
-  <div class="abs sc"><img src="img/mark.png" alt="">Sales Coach</div>
 </div>
 <script>document.fonts.ready.then(()=>{document.body.dataset.ok=1})</script>
 </body></html>

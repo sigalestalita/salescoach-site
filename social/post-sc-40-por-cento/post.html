@@ -1,6 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <title>NEXA · Sales Coach · só 40% do tempo é venda (post)</title>
 <link rel="stylesheet" href="inter.css">
+<link rel="stylesheet" href="poppins.css">
 <style>
 /* Post 4:5 (1080×1350). Foto P&B em fundo branco (o fundo cinza original foi clareado), título em grotesca
    pesada com uma palavra em pincel seco (referência enviada), subtítulo fino. Sem serifa e sem etiquetas:
@@ -12,13 +13,17 @@
 body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#fff;color:#0c0c0c}
 .abs{position:absolute}
-.nexa{left:72px;top:68px;height:19px}
-.sc{right:72px;top:58px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:26px;letter-spacing:-.03em;color:#0F2C5C}
-.sc img{height:36px}
+.marca{left:0;right:0;top:42px;display:flex;justify-content:center;align-items:center;gap:16px;z-index:6;font-family:'Poppins',sans-serif}
+.marca .q{width:74px;height:74px;border-radius:21px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(7,26,52,.35),0 0 0 1px rgba(7,26,52,.07)}
+.marca .q img{width:44px;height:44px;object-fit:contain}
+.marca strong{display:block;font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.01em;color:#0b1730}
+.marca strong b{font-weight:700}
+.marca small{display:flex;align-items:center;gap:8px;margin-top:4px;font-weight:400;font-size:23px;line-height:1.1;color:#5d636e}
+.marca small img{height:15px;opacity:1}
 .h{left:0;right:0;text-align:center;font-weight:800;letter-spacing:-.055em;line-height:1;font-size:84px;z-index:3}
 .p{left:0;right:0;text-align:center;font-family:'Pincel';line-height:1;transform:rotate(-3deg);z-index:3}
 .sub{left:0;right:0;text-align:center;font-weight:400;font-size:30px;line-height:1.26;letter-spacing:-.02em;color:#1a1a1a;z-index:3}
-.cena{left:140px;top:578px;width:800px;height:800px;transform:scale(.95);transform-origin:50% 0}
+.cena{left:140px;top:582px;width:800px;height:800px;transform:scale(.95);transform-origin:50% 0}
 .foto{left:0;top:0;width:800px;height:800px;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%),linear-gradient(transparent 0,#000 3%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .tela{left:0;top:0;width:386px;height:400px;transform-origin:0 0;transform:matrix3d(0.190053,-0.063930,0,-0.00021600,0.025069,0.350167,0,0.00008557,0,0,1,0,534.6667,244.6667,0,1);display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -27,12 +32,11 @@ body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing
 .tela span{position:relative;display:block;white-space:nowrap}
 </style></head><body>
 <div class="slide">
-  <img class="abs nexa" src="img/nexa-escuro.svg" alt="NEXA">
-  <div class="abs sc"><img src="img/mark.png" alt="">Sales Coach</div>
-  <div class="abs h" style="top:120px">Seu time só</div>
-  <div class="abs p" style="top:214px;font-size:98px;letter-spacing:-.05em">VENDE</div>
-  <div class="abs h" style="top:354px">40% do tempo</div>
-  <div class="abs sub" style="top:458px">os outros 60% vão para tarefas operacionais<br>que não batem a meta no fim do mês.</div>
+  <div class="abs marca"><span class="q"><img src="img/mark.png" alt=""></span><div><strong><b>Sales</b> Coach</strong><small>um produto <img src="img/nexa-escuro.svg" alt="NEXA"></small></div></div>
+  <div class="abs h" style="top:138px">Seu time só</div>
+  <div class="abs p" style="top:232px;font-size:98px;letter-spacing:-.05em">VENDE</div>
+  <div class="abs h" style="top:370px">40% do tempo</div>
+  <div class="abs sub" style="top:472px">os outros 60% vão para tarefas operacionais<br>que não batem a meta no fim do mês.</div>
   <div class="abs cena">
     <img class="abs foto" src="img/escritorio.jpg" alt="">
     <div class="abs tela"><span data-fit="300">Atualizar</span><span data-fit="300">CRM</span></div>

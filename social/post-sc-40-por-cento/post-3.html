@@ -1,6 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <title>NEXA · Sales Coach · saia da era da pedra (card 3)</title>
 <link rel="stylesheet" href="inter.css">
+<link rel="stylesheet" href="poppins.css">
 <style>
 /* Card 3 do carrossel: chamada para o Sales Coach. Claro, como o card 1: fundo branco, foto em P&B, marcas
    no topo, grotesca pesada e uma palavra em pincel. A pedra do card 1 volta como base do notebook
@@ -12,10 +13,14 @@
 body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#fff;color:#0c0c0c}
 .abs{position:absolute}
-.nexa{left:72px;top:68px;height:19px;z-index:5}
-.sc{right:72px;top:58px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:26px;letter-spacing:-.03em;color:#0F2C5C;z-index:5}
-.sc img{height:36px}
-.l1{left:0;right:0;top:170px;text-align:center;font-weight:500;font-size:78px;line-height:1;letter-spacing:-.05em;z-index:4}
+.marca{left:0;right:0;top:42px;display:flex;justify-content:center;align-items:center;gap:16px;z-index:6;font-family:'Poppins',sans-serif}
+.marca .q{width:74px;height:74px;border-radius:21px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(7,26,52,.35),0 0 0 1px rgba(7,26,52,.07)}
+.marca .q img{width:44px;height:44px;object-fit:contain}
+.marca strong{display:block;font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.01em;color:#0b1730}
+.marca strong b{font-weight:700}
+.marca small{display:flex;align-items:center;gap:8px;margin-top:4px;font-weight:400;font-size:23px;line-height:1.1;color:#5d636e}
+.marca small img{height:15px;opacity:1}
+.l1{left:0;right:0;top:176px;text-align:center;font-weight:500;font-size:78px;line-height:1;letter-spacing:-.05em;z-index:4}
 .l2{left:0;right:0;top:266px;display:flex;justify-content:center;align-items:flex-end;gap:30px;font-weight:800;font-size:108px;line-height:1;letter-spacing:-.055em;z-index:4}
 .l2 i{font-family:'Pincel';font-style:normal;font-weight:400;font-size:64px;letter-spacing:-.05em;color:#15498d;transform:rotate(-3deg) translateY(4px);display:block;line-height:1.3}
 .sub{left:0;right:0;top:412px;text-align:center;font-weight:400;font-size:31px;line-height:1.3;letter-spacing:-.02em;color:#1a1a1a;z-index:4}
@@ -27,15 +32,15 @@ svg.fios{left:0;top:0;width:1080px;height:1350px;z-index:3}
 .pil{height:62px;padding:0 26px;border-radius:31px;background:linear-gradient(135deg,#071a34,#15498d);color:#fff;display:flex;align-items:center;font-weight:500;font-size:27px;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(7,26,52,.55);z-index:4}
 </style></head><body>
 <div class="slide">
-  <img class="abs nexa" src="img/nexa-escuro.svg" alt="NEXA">
-  <div class="abs sc"><img src="img/mark.png" alt="">Sales Coach</div>
+  <div class="abs marca"><span class="q"><img src="img/mark.png" alt=""></span><div><strong><b>Sales</b> Coach</strong><small>um produto <img src="img/nexa-escuro.svg" alt="NEXA"></small></div></div>
   <div class="abs l1">Saia da era da pedra</div>
   <div class="abs l2">e volte a<i>VENDER!</i></div>
   <div class="abs sub">O Sales Coach grava a reunião com o cliente, analisa a call,<br>sugere os próximos passos e preenche o CRM.<br><b>Tudo de forma autônoma e automática.</b></div>
   <img class="abs foto" src="img/notebook.jpg" alt="">
   <img class="abs tela" src="img/tela-real.webp" alt="">
   <div class="abs brilho"></div>
-  <svg class="abs fios" viewBox="0 0 1080 1350" fill="none" stroke="#15498d" stroke-width="2.6" stroke-linecap="round"><path d="M-10 598C62 600 138 612 190 640"/><path d="M1090 770C1010 786 940 840 902 918"/></svg>
+  <svg class="abs fios" viewBox="0 0 1080 1350" fill="none" stroke="#15498d" stroke-width="2.6" stroke-linecap="round"><path d="M-10 742C52 752 118 830 150 1002"/><path d="M1090 770C1010 786 940 840 902 918"/></svg>
+  <div class="abs pil" style="left:34px;top:600px">Coach ao vivo durante a call</div>
   <div class="abs pil" style="left:34px;top:1004px">CRM atualizado sozinho</div>
   <div class="abs pil" style="right:34px;top:934px">Análise de cada reunião</div>
 </div>
