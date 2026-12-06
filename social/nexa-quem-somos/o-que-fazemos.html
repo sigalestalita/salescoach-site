@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>NEXA · O que fazemos? (post fixado)</title>
+<link rel="stylesheet" href="inter.css">
+<style>
+/* Post 4:5 (1080×1350) para fixar na grade, par do "Quem nós somos". Referência enviada pela Talita
+   ("WHAT WE DO" em contorno, com um ponto de interrogação 3D por cima). Fundo osso, contorno em tinta e
+   a interrogação em lima (foto gerada, recortada com a própria sombra). O contorno usa traço + preenchimento
+   na cor do fundo (paint-order), para não aparecerem as emendas internas das letras. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#f3f4ee;color:#10120e}
+.abs{position:absolute}
+.logo{left:64px;top:60px;height:28px}
+.ano{right:64px;top:58px;font-size:27px;font-weight:500;letter-spacing:-.01em;line-height:1.1}
+.t{left:0;right:0;text-align:center;font-weight:800;font-size:204px;line-height:1;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;
+  color:#f3f4ee;-webkit-text-stroke:5px #10120e;paint-order:stroke fill}
+.q{left:295px;top:610px;width:491px;transform:rotate(5deg)}
+.pe{left:0;right:0;bottom:66px;text-align:center;font-size:23px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#6b6f63}
+</style></head><body>
+<div class="slide">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA">
+  <div class="abs ano">©2026</div>
+  <div class="abs t" style="top:336px">O que</div>
+  <div class="abs t" style="top:540px">fazemos</div>
+  <img class="abs q" src="img/interrogacao.webp" alt="">
+  <div class="abs pe">software sob medida · automação · agentes de IA</div>
+</div>
+<script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>
+</body></html>

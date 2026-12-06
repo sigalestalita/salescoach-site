@@ -56,6 +56,14 @@ add(dict(id='muse-marcas', titulo='As maiores marcas do país dentro de um agent
          pasta=S + 'post-muse-marcas', telas=[S + 'post-muse-marcas/out/marcas-*.jpg'], medida='4:5 · 8 telas',
          legenda=_sec('post-muse-marcas/legenda.md', '## Instagram'), serie='IA agêntica',
          nota='Hype do Muse (Meta) no Brasil e adoção de agentes de IA nas empresas. Telas 1 e 4 usam a campanha do @muse como reprodução, com crédito. Números com fonte. PDF para o LinkedIn em out/.'))
+add(dict(id='nexa-quem-somos', titulo='Quem nós somos (post fixado)', produto='nexa', editoria='Institucional', formato='Post',
+         pasta=S + 'nexa-quem-somos', telas=[S + 'nexa-quem-somos/out/quem-somos.jpg'], medida='4:5 · 1 tela',
+         legenda=_sec('nexa-quem-somos/legenda.md', '## Quem nós somos'),
+         nota='Para fixar na grade, par do "O que fazemos?". Teclas em lima geradas e repetidas, com as letras aplicadas por cima.'))
+add(dict(id='nexa-o-que-fazemos', titulo='O que fazemos? (post fixado)', produto='nexa', editoria='Institucional', formato='Post',
+         pasta=S + 'nexa-quem-somos', telas=[S + 'nexa-quem-somos/out/o-que-fazemos.jpg'], medida='4:5 · 1 tela',
+         legenda=_sec('nexa-quem-somos/legenda.md', '## O que fazemos'),
+         nota='Para fixar na grade, par do "Quem nós somos". Título em contorno com uma interrogação 3D em lima (gerada).'))
 add(dict(id='2020-2026', titulo='2020 e 2026: as ferramentas que mudaram tudo', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'post-2020-2026', telas=[S + 'post-2020-2026/out/post.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-2020-2026/legenda.md', '## Instagram'), serie='Fábrica de soluções',

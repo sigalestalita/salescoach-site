@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>NEXA · Quem nós somos (post fixado)</title>
+<link rel="stylesheet" href="inter.css">
+<style>
+/* Post 4:5 (1080×1350) para fixar na grade. Versão light da NEXA: fundo osso, tinta e lima.
+   Referência enviada pela Talita ("WHO [W][E] ARE"): palavra em pincel, setas à mão e teclas no centro.
+   Aqui vira "QUEM [N][Ó][S] SOMOS". A tecla é uma foto gerada (uma só, repetida três vezes), com a letra
+   aplicada por cima; o pincel é o mesmo do "VENDE" do carrossel dos 40% (Rock Salt). */
+@font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#f3f4ee;color:#10120e}
+.abs{position:absolute}
+.desc{right:64px;top:58px;font-size:31px;font-weight:400;letter-spacing:-.03em;line-height:1}
+.desc b{font-weight:700}
+.logo{left:64px;bottom:62px;height:30px}
+.pincel{font-family:'Pincel';line-height:1;white-space:nowrap;color:#10120e;-webkit-text-stroke:1.6px #10120e;paint-order:stroke fill}
+.quem{left:118px;top:262px;font-size:124px;letter-spacing:-.06em;transform:rotate(-5deg);transform-origin:0 100%}
+.somos{left:652px;top:944px;font-size:66px;letter-spacing:-.05em;transform:rotate(-9deg);transform-origin:0 100%}
+.tecla{width:351px;top:513px}
+.letra{width:246px;height:246px;top:551px;display:grid;place-items:center;font-weight:700;font-size:66px;letter-spacing:-.02em;color:#465c05}
+svg.setas{left:0;top:0;width:1080px;height:1350px}
+</style></head><body>
+<div class="slide">
+  <div class="abs desc"><b>fábrica</b> de soluções com IA</div>
+  <div class="abs pincel quem">QUEM</div>
+  <img class="abs tecla" style="left:94.5px" src="img/tecla.webp" alt="">
+  <img class="abs tecla" style="left:364.5px" src="img/tecla.webp" alt="">
+  <img class="abs tecla" style="left:634.5px" src="img/tecla.webp" alt="">
+  <div class="abs letra" style="left:147px">N</div>
+  <div class="abs letra" style="left:417px">Ó</div>
+  <div class="abs letra" style="left:687px">S</div>
+  <svg class="abs setas" viewBox="0 0 1080 1350" fill="none" stroke="#10120e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <defs><filter id="lapis" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>
+    <g filter="url(#lapis)">
+      <path d="M150 478C92 520 78 588 96 640C104 664 118 678 134 688"/>
+      <path d="M104 672L136 689L118 656"/>
+      <path d="M958 742C1002 772 1010 838 978 892C970 904 962 912 952 918"/>
+      <path d="M950 884L950 920L984 912"/>
+    </g>
+  </svg>
+  <div class="abs pincel somos">SOMOS</div>
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA">
+</div>
+<script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>
+</body></html>
