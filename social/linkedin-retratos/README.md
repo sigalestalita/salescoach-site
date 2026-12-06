@@ -46,5 +46,8 @@ A partir de uma referência de retrato em filme, com parede laranja-vermelha e l
 - **`gerado-sem-oculos.jpg` e `gerado-oculos.jpg` (1856×2304)**: variações do Nano Banana 2.1 a partir das
   mesmas fotos. Chegam mais perto da referência (gola alta, cabelo solto, sombra na parede), mas o gerador
   afina o rosto e muda o olhar; não são retrato fiel.
+- **`gerado-oculos-frontal.jpg`**: ajuste pedido sobre o `gerado-oculos` (rosto de frente, na altura dos olhos,
+  cabelo assentado no topo, olhos verde-acinzentados). `gerado-oculos-frontal-alt.jpg` é a outra variação, que
+  perdeu a luz verde e ficou menos parecida.
 - `python3 gel.py foto.jpg matte.png "x,y,w,h" "polígono da roupa" saida.jpg` (as fotos originais e os
   recortes não ficam no repositório).
