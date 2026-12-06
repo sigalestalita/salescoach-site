@@ -2,38 +2,59 @@
 <title>NEXA · O que fazemos? (post fixado)</title>
 <link rel="stylesheet" href="inter.css">
 <style>
-/* Post 4:5 (1080×1350) para fixar na grade, par do "Quem nós somos" e na mesma linguagem: pincel (Rock Salt),
-   seta à mão e tecla em lima sobre fundo osso. Aqui a tecla é o ponto de interrogação: "O QUE FAZEMOS [?]".
-   A tecla fica maior, inclinada e encostada no fim da palavra, com a sombra caindo sobre o papel. */
+/* Post 4:5 (1080×1350) para fixar na grade, par do "Quem nós somos" e na mesma linguagem: letra à mão
+   pequena, seta a lápis e tecla em lima sobre papel osso granulado. Aqui a tecla é o ponto de interrogação:
+   "O QUE FAZEMOS [?]". Ela é a protagonista: grande, inclinada e encostada no fim da palavra. */
 @font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
-.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#f3f4ee;color:#10120e}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;color:#16180f;
+  background:radial-gradient(120% 90% at 42% 38%,#f9faf5 0,#f3f4ee 46%,#e9ebe1 100%)}
 .abs{position:absolute}
-.desc{right:64px;top:58px;font-size:31px;font-weight:400;letter-spacing:-.03em;line-height:1}
-.desc b{font-weight:700}
-.logo{left:64px;bottom:62px;height:30px}
-.pincel{font-family:'Pincel';line-height:1;white-space:nowrap;color:#10120e;-webkit-text-stroke:1.6px #10120e;paint-order:stroke fill}
-.oque{left:112px;top:384px;font-size:138px;letter-spacing:-.06em;transform:rotate(-5deg);transform-origin:0 100%}
-.faz{left:70px;top:716px;font-size:112px;letter-spacing:-.06em;transform:rotate(-3deg);transform-origin:0 100%}
-.k{left:733px;top:626px;width:270px;height:270px;transform:rotate(8deg)}
-.k img{left:-57.7px;top:-51.4px;width:385.5px}
-.k span{left:7px;top:-20px;width:270px;height:270px;display:grid;place-items:center;font-weight:700;font-size:96px;color:#465c05}
+.desc{right:66px;top:62px;font-size:27px;font-weight:400;letter-spacing:-.025em;line-height:1;color:#2a2d22}
+.desc b{font-weight:600;color:#16180f}
+.logo{left:66px;bottom:64px;height:25px;opacity:.92}
+/* letra à mão: o pincel do "VENDE" (Rock Salt), estreitado e com textura de giz (filtro #giz) */
+.giz{font-family:'Pincel';line-height:1;white-space:nowrap;color:#1b1d15;filter:url(#giz);transform-origin:0 100%}
+.tecla{filter:saturate(.84) brightness(1.015)}
+.letra{display:grid;place-items:center;font-weight:600;letter-spacing:-.02em;color:#3f520a;opacity:.9}
 svg.setas{left:0;top:0;width:1080px;height:1350px}
+svg.grao{left:0;top:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity:.5;pointer-events:none;z-index:9}
+.oque{left:172px;top:392px;font-size:104px;letter-spacing:-.07em;transform:rotate(-6deg) scaleX(.84)}
+.faz{left:138px;top:694px;font-size:104px;letter-spacing:-.07em;transform:rotate(-4deg) scaleX(.84)}
+.k{left:648px;top:590px;width:306px;height:306px;transform:rotate(9deg)}
+.k img{left:-65.4px;top:-58.2px;width:436.9px}
+.k .letra{left:8px;top:-22px;width:306px;height:306px;font-size:104px}
 </style></head><body>
 <div class="slide">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <filter id="giz" x="-8%" y="-20%" width="116%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="onda"/>
+      <feDisplacementMap in="SourceGraphic" in2="onda" scale="4" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="3" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5.2 3.85" result="furos"/>
+      <feComposite in="d" in2="furos" operator="in"/>
+    </filter>
+    <filter id="lapis" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="2" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4.4 3.3" result="f"/>
+      <feComposite in="d" in2="f" operator="in"/>
+    </filter>
+  </defs></svg>
   <div class="abs desc"><b>software</b>, automação e agentes de IA</div>
-  <div class="abs pincel oque">O QUE</div>
-  <div class="abs pincel faz">FAZEMOS</div>
-  <svg class="abs setas" viewBox="0 0 1080 1350" fill="none" stroke="#10120e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <defs><filter id="lapis" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>
+  <div class="abs giz oque">O QUE</div>
+  <div class="abs giz faz">FAZEMOS</div>
+  <svg class="abs setas" viewBox="0 0 1080 1350" fill="none" stroke="#1b1d15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
     <g filter="url(#lapis)">
-      <path d="M732 458C808 450 870 496 884 590"/>
-      <path d="M852 566L885 598L908 558"/>
+      <path d="M634 462C714 446 790 480 820 560"/>
+      <path d="M784 544L821 566L840 528"/>
     </g>
   </svg>
-  <div class="abs k"><img class="abs" src="img/tecla.webp" alt=""><span class="abs">?</span></div>
+  <div class="abs k"><img class="abs tecla" src="img/tecla.webp" alt=""><span class="abs letra">?</span></div>
   <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA">
+  <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="papel"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .45  0 0 0 .42 -.1"/></filter><rect width="1080" height="1350" filter="url(#papel)"/></svg>
 </div>
 <script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>
 </body></html>

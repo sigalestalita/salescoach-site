@@ -14,6 +14,9 @@ Tipografia: Inter Tight e o pincel (Rock Salt) do "VENDE" do carrossel dos 40%.
 - **Tecla** (`img/tecla.webp`): gerada na ElevenLabs (gpt-image-2.5) sobre fundo branco, recortada pela
   saturação do verde, com a sombra convertida em preto translúcido (para assentar em qualquer fundo) e a
   cor levada ao lima da marca. As letras e o "?" são HTML por cima.
+- **Acabamento** (os dois posts): fundo osso com luz suave e grão de papel (ruído em `multiply`), letra à
+  mão menor, estreitada e com textura de giz (filtro SVG `#giz`: ondula o traço e abre furinhos), setas a
+  lápis mais finas e as teclas um pouco menos saturadas, como protagonistas, com mais ar em volta.
 - **Legendas**: `legenda.md`, uma por post, com o texto tirado da home do site da NEXA.
 
 ```bash
