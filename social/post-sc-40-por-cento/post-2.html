@@ -1,0 +1,51 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>NEXA · Sales Coach · de onde vem o dado dos 40% (card 2)</title>
+<link rel="stylesheet" href="inter.css">
+<style>
+/* Card 2 do carrossel: explica o dado do card 1. Estrutura da referência enviada (rótulo com seta, número
+   gigante, curva com um ponto, título, parágrafo, pílula e marcas), nas cores e na tipografia do card 1:
+   fundo branco, preto, Inter Tight pesada e pincel seco, com o lima da NEXA só como marca-texto.
+   A curva é o tempo do vendedor: os primeiros 40% (até o ponto) estão destacados em lima, o resto cai.
+   Fatos conferidos na página da Salesforce (State of Sales 2026): 40% do tempo vendendo, 4.050
+   profissionais, 22 países, gargalos administrativos como principal freio. */
+@font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:#fff;color:#0c0c0c}
+.abs{position:absolute}
+.nexa{left:72px;top:68px;height:19px}
+.sc{right:72px;top:58px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:26px;letter-spacing:-.03em;color:#0F2C5C}
+.sc img{height:36px}
+.rot{left:0;right:0;top:158px;display:flex;justify-content:center;align-items:center;gap:14px;font-weight:500;font-size:38px;letter-spacing:-.03em;color:#3a3a3a}
+.rot svg{width:40px;height:40px}
+.num{left:0;right:0;top:196px;text-align:center;font-weight:800;font-size:300px;line-height:1;letter-spacing:-.07em}
+svg.curva{left:0;top:0;width:1080px;height:1350px}
+.pin{font-family:'Pincel';line-height:1;white-space:nowrap}
+.seis{left:716px;top:548px;font-weight:800;font-size:76px;letter-spacing:-.06em;line-height:1}
+.t{left:90px;right:90px;top:902px;text-align:center;font-weight:800;font-size:54px;line-height:1.04;letter-spacing:-.04em}
+.p{left:104px;right:104px;top:986px;text-align:center;font-weight:400;font-size:32px;line-height:1.3;letter-spacing:-.02em;color:#1a1a1a}
+.p b{font-weight:600}
+.fonte{left:50%;top:1196px;transform:translateX(-50%);height:66px;padding:0 30px;border-radius:33px;border:1.5px solid #0c0c0c;display:flex;align-items:center;gap:14px;font-weight:500;font-size:28px;letter-spacing:-.02em;white-space:nowrap}
+.fonte svg{width:30px;height:30px}
+</style></head><body>
+<div class="slide">
+  <img class="abs nexa" src="img/nexa-escuro.svg" alt="NEXA">
+  <div class="abs sc"><img src="img/mark.png" alt="">Sales Coach</div>
+  <div class="abs rot">tempo vendendo<svg viewBox="0 0 24 24" fill="none" stroke="#587406" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M8 6h10v10"/></svg></div>
+  <div class="abs num">40%</div>
+  <svg class="abs curva" viewBox="0 0 1080 1350">
+    <defs><filter id="b" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+    <path d="M-30 716C150 744 250 566 432 606" fill="none" stroke="#d4f969" stroke-width="54" stroke-linecap="round" filter="url(#b)" opacity=".75"/>
+    <path d="M-30 716C150 744 250 566 432 606" fill="none" stroke="#d4f969" stroke-width="30" stroke-linecap="round"/>
+    <path d="M-30 716C150 744 250 566 432 606C560 634 640 806 860 806C960 806 1040 788 1110 772" fill="none" stroke="#0c0c0c" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="432" cy="606" r="34" fill="#d4f969"/><circle cx="432" cy="606" r="19" fill="#0c0c0c" stroke="#fff" stroke-width="6"/>
+  </svg>
+  <div class="abs pin" style="left:96px;top:728px;font-size:40px;transform:rotate(-5deg)">vendendo</div>
+  <div class="abs seis">60%</div>
+  <div class="abs pin" style="left:712px;top:640px;font-size:36px;transform:rotate(-4deg)">operacional</div>
+  <div class="abs t">O resto é trabalho administrativo.</div>
+  <div class="abs p">A Salesforce ouviu <b>4.050 profissionais de vendas em 22 países</b>, Brasil incluído. A conclusão: o que trava a produtividade não é esforço nem habilidade. São os gargalos administrativos.</div>
+  <div class="abs fonte"><svg viewBox="0 0 24 24" fill="none" stroke="#0c0c0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Salesforce · State of Sales 2026</div>
+</div>
+<script>document.fonts.ready.then(()=>{document.body.dataset.ok=1})</script>
+</body></html>
