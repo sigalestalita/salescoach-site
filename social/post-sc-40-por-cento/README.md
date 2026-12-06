@@ -29,7 +29,10 @@ venda; os outros 60% vão para tarefas operacionais que não batem a meta no fim
 
 - **Marca**: as três telas levam no topo, ao centro, a assinatura "Sales Coach · um produto NEXA" (quadrado
   branco com o símbolo, nome em Poppins e o logo da NEXA), no lugar dos dois logos separados.
-- **Pílulas da tela 3**: "Coach ao vivo durante a call", "Análise de cada reunião" e "CRM atualizado sozinho".
+- **Pílulas da tela 3**: "Coach ao vivo durante a call", "Análise de cada reunião" e "CRM atualizado sozinho",
+  em vidro marinho translúcido (desfoque do fundo, borda de luz e ponto lima), como os menus do produto.
+- **Palavra em pincel** ("VENDE" na tela 1 e "VENDER!" na tela 3): no lima da NEXA (`#d4f969`), o mesmo da
+  curva da tela 2, com o traço engrossado para ganhar leitura sobre o branco.
 
 ```bash
 node render.cjs   # out/post-01.jpg, post-02.jpg e post-03.jpg (2160×2700)
