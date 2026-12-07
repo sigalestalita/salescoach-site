@@ -1,0 +1,65 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>NEXA · Seu cliente chamou às 23h. Quem respondeu? (série cinza, 3 de 3, transição para o preto)</title>
+<link rel="stylesheet" href="inter.css"><link rel="stylesheet" href="base.css">
+<style>
+/* Último da fileira cinza e primeiro passo para a sequência escura: o preto entra pela esquerda e se desfaz
+   até o mesmo cinza dos vizinhos por volta de 44% da largura (a metade direita é cinza puro, para encostar
+   no post ao lado). À esquerda, no escuro, um celular desenhado em CSS com a conversa (a tela é HTML dentro
+   da moldura, como no mockup do Muse); à direita, o título em tinta. Tema: agente de IA no atendimento. */
+.slide{background:linear-gradient(90deg,#0c0e0a 0,#0c0e0a 9%,#141610 14%,#24261f 19%,#3d3f37 24%,#5c5e55 29%,#7d7f76 33%,#9b9d94 37%,#b3b4ac 40%,#c0c1ba 42.500%,#c6c7c0 45%,#c6c7c0 100%)}
+.h{left:504px;top:176px;font-size:76px}
+.sub{left:508px;top:548px;width:508px;font-size:32px}
+.cards{left:508px;top:842px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cards span{height:66px;padding:0 26px 0 22px;border-radius:33px;background:#10120e;color:#f3f4ee;display:flex;align-items:center;gap:13px;font-weight:500;font-size:27px;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 18px 34px -16px rgba(16,18,14,.5)}
+.cards span::before{content:"";width:11px;height:11px;border-radius:50%;background:#d4f969;box-shadow:0 0 0 4px rgba(212,249,105,.2)}
+.cards b{font-weight:600;color:#d4f969}
+/* celular */
+.fone{left:40px;top:486px;width:440px;height:914px;transform:scale(.96);transform-origin:0 0}
+.bt{position:absolute;width:5px;border-radius:2px;background:linear-gradient(90deg,#8d8a84,#d9d6cf 45%,#9a978f)}
+.bt.e{left:-3px}.bt.d{right:-3px;background:linear-gradient(270deg,#8d8a84,#d9d6cf 45%,#9a978f)}
+.aro{position:absolute;inset:0;border-radius:70px;padding:5px;background:linear-gradient(105deg,#77746e 0,#e9e6df 9%,#b9b6ae 22%,#d8d5cd 50%,#aeaba3 78%,#ecebe6 91%,#7b7872 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 3px 1px rgba(0,0,0,.35),0 40px 80px -30px rgba(0,0,0,.7)}
+.borda{width:100%;height:100%;border-radius:65px;padding:10px;background:#050505;box-shadow:inset 0 0 0 1.5px #2a2a2a}
+.tela{position:relative;width:100%;height:100%;border-radius:55px;overflow:hidden;background:#f4f4f1;font-family:'Inter',sans-serif;color:#111;display:flex;flex-direction:column}
+.ilha{position:absolute;left:50%;top:12px;width:118px;height:34px;margin-left:-59px;border-radius:17px;background:#050505;z-index:5}
+.status{height:56px;flex:none;position:relative;font-weight:600;font-size:17px}
+.status span{position:absolute;left:42px;top:19px}
+.status svg{position:absolute;right:32px;top:21px;height:14px}
+.topo{flex:none;height:74px;display:flex;align-items:center;gap:12px;padding:0 20px;background:#fff;border-bottom:1px solid #e3e3df}
+.topo b{width:46px;height:46px;border-radius:50%;background:#10120e;color:#d4f969;display:grid;place-items:center;font-size:18px;font-weight:600}
+.topo div{font-weight:600;font-size:23px;letter-spacing:-.02em;line-height:1.15}
+.topo small{display:block;font-weight:400;font-size:17px;color:#6f7068;letter-spacing:-.01em}
+.msgs{flex:1;padding:16px 16px 0;display:flex;flex-direction:column;gap:9px}
+.m{max-width:322px;padding:11px 15px 12px;border-radius:21px;font-size:24px;line-height:1.24;letter-spacing:-.018em}
+.m.c{align-self:flex-start;background:#fff;border-bottom-left-radius:7px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.m.a{align-self:flex-end;background:#10120e;color:#f3f4ee;border-bottom-right-radius:7px}
+.t{font-size:21px;color:#8a8b83;letter-spacing:-.01em;margin:-2px 6px 3px}
+.t.a{align-self:flex-end;display:flex;align-items:center;gap:7px}
+.t.a::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fa50f}
+.campo{flex:none;margin:0 14px 30px;height:50px;border-radius:25px;background:#fff;border:1px solid #e0e0db;display:flex;align-items:center;padding:0 20px;font-size:21px;color:#a3a49c}
+.home{position:absolute;left:50%;bottom:9px;width:140px;height:5px;margin-left:-70px;border-radius:3px;background:#151515}
+</style></head><body>
+<div class="slide">
+  <img class="abs logo" src="img/nexa-claro.svg" alt="NEXA">
+  <div class="abs h">Seu cliente<br>chamou às 23h.<br>Quem<br><i style="font-size:.6em;margin-left:-.1em">RESPONDEU?</i></div>
+  <div class="abs sub">Um agente de IA atende, qualifica e encaminha no WhatsApp a qualquer hora. <b>E chama uma pessoa quando precisa.</b></div>
+  <div class="abs cards"><span>Respondido em <b>4 segundos</b></span><span>Pedido <b>#2049</b> criado no sistema</span><span>Time avisado pela manhã</span></div>
+  <div class="abs fone">
+    <div class="bt e" style="top:150px;height:30px"></div><div class="bt e" style="top:208px;height:58px"></div><div class="bt e" style="top:280px;height:58px"></div><div class="bt d" style="top:240px;height:92px"></div>
+    <div class="aro"><div class="borda"><div class="tela">
+      <div class="ilha"></div>
+      <div class="status"><span>23:48</span><svg viewBox="0 0 68 14" fill="#111"><rect x="0" y="9" width="3.4" height="5" rx="1"/><rect x="5" y="6.500" width="3.400" height="7.500" rx="1"/><rect x="10" y="3.500" width="3.400" height="10.500" rx="1"/><rect x="15" y=".500" width="3.400" height="13.500" rx="1"/><rect x="45.500" y="1" width="19" height="12" rx="3.600" fill="none" stroke="#111" stroke-opacity=".4"/><rect x="47.200" y="2.700" width="15.600" height="8.600" rx="2.200"/></svg></div>
+      <div class="topo"><b>CA</b><div>Casa Aurora<small>Agente de IA · online</small></div></div>
+      <div class="msgs">
+        <div class="m c">Oi! Vocês entregam amanhã cedo?</div><div class="t">23:47</div>
+        <div class="m a">Entregamos sim, Marina. Chega até as 10h. Já separo o seu pedido?</div><div class="t a">23:47 · agente de IA</div>
+        <div class="m c">Pode separar!</div><div class="t">23:48</div>
+        <div class="m a">Feito ✓ Pedido #2049 criado.</div><div class="t a">23:48 · agente de IA</div>
+      </div>
+      <div class="campo">Mensagem</div>
+      <div class="home"></div>
+    </div></div></div>
+  </div>
+  <svg class="abs grao" viewBox="0 0 1080 1440"><filter id="papel"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .46  0 0 0 .42 -.1"/></filter><rect width="1080" height="1440" filter="url(#papel)"/></svg>
+</div>
+<script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>
+</body></html>

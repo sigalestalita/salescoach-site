@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>NEXA · Seu time ainda vive de Ctrl C, Ctrl V? (série cinza, 2 de 3)</title>
+<link rel="stylesheet" href="inter.css"><link rel="stylesheet" href="base.css">
+<style>
+/* Estética "aesthetic" dos posts fixados (Quem nós somos): papel granulado, letra de giz, setas a lápis e as
+   teclas em lima como protagonistas, com bastante ar. Tema: automação com IA no lugar do copia e cola entre
+   sistemas. A tecla é a mesma foto dos posts fixados (img/tecla.webp), com as letras por cima. */
+.slide{background:radial-gradient(120% 90% at 42% 40%,#cfd0c9 0,#c6c7c0 50%,#bcbdb5 100%)}
+.desc{right:66px;top:64px;font-size:27px;font-weight:400;letter-spacing:-.025em;line-height:1;color:#2a2d22}
+.desc b{font-weight:600;color:#10120e}
+.logo{left:66px;top:auto;bottom:64px;height:25px}
+.giz{font-family:'Pincel';line-height:1;white-space:nowrap;color:#1b1d15;filter:url(#giz);transform-origin:0 100%}
+.g1{left:150px;top:252px;font-size:62px;letter-spacing:-.06em;transform:rotate(-6deg) scaleX(.86)}
+.g2{left:924px;top:752px;font-size:140px;letter-spacing:-.06em;transform:rotate(8deg) scaleX(.86)}
+.tecla{filter:saturate(.84) brightness(1.015)}
+.letra{display:grid;place-items:center;font-weight:600;letter-spacing:-.02em;color:#3f520a;opacity:.9}
+svg.setas{left:0;top:0;width:1080px;height:1440px}
+.pe{left:66px;right:66px;bottom:150px;font-size:32px;line-height:1.3;letter-spacing:-.022em;color:#2b2e25}
+.pe b{font-weight:600;color:#10120e}
+</style></head><body>
+<div class="slide">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <filter id="giz" x="-8%" y="-20%" width="116%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="onda"/><feDisplacementMap in="SourceGraphic" in2="onda" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="3" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5.2 3.85" result="furos"/><feComposite in="d" in2="furos" operator="in"/></filter>
+    <filter id="lapis" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4.4 3.3" result="f"/><feComposite in="d" in2="f" operator="in"/></filter>
+  </defs></svg>
+  <div class="abs desc"><b>automação</b> com IA</div>
+  <div class="abs giz g1">SEU TIME AINDA VIVE DE</div>
+  <img class="abs tecla" style="left:139.6px;top:429.1px;width:337.0px" src="img/tecla.webp" alt="">
+  <div class="abs letra" style="left:190px;top:465px;width:236px;height:236px;font-size:46px">Ctrl</div>
+  <img class="abs tecla" style="left:395.6px;top:429.1px;width:337.0px" src="img/tecla.webp" alt="">
+  <div class="abs letra" style="left:446px;top:465px;width:236px;height:236px;font-size:60px">C</div>
+  <img class="abs tecla" style="left:369.6px;top:691.1px;width:337.0px" src="img/tecla.webp" alt="">
+  <div class="abs letra" style="left:420px;top:727px;width:236px;height:236px;font-size:46px">Ctrl</div>
+  <img class="abs tecla" style="left:625.6px;top:691.1px;width:337.0px" src="img/tecla.webp" alt="">
+  <div class="abs letra" style="left:676px;top:727px;width:236px;height:236px;font-size:60px">V</div>
+  <svg class="abs setas" viewBox="0 0 1080 1440" fill="none" stroke="#1b1d15" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#lapis)">
+    <path d="M176 398C120 436 104 506 124 566C132 590 146 606 162 616"/><path d="M132 602L164 617L147 586"/>
+    <path d="M712 572C800 566 852 616 838 712"/><path d="M810 690L838 722L862 686"/>
+  </g></svg>
+  <div class="abs giz g2">?</div>
+  <div class="abs pe">Copiar dado de um sistema e colar no outro não é trabalho, é remendo. <b>A automação com IA faz essa ponte sozinha.</b></div>
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA">
+  <svg class="abs grao" viewBox="0 0 1080 1440"><filter id="papel"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .46  0 0 0 .42 -.1"/></filter><rect width="1080" height="1440" filter="url(#papel)"/></svg>
+</div>
+<script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>
+</body></html>

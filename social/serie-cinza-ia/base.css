@@ -1,0 +1,18 @@
+/* Série de 3 posts 3:4 (1080×1440) em fundo cinza: a fileira que faz a passagem do grid claro para o escuro.
+   Cinza de fundo: #c6c7c0. Tinta #10120e, lima #d4f969. Inter Tight + pincel (Rock Salt). */
+@font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
+@font-face{font-family:'Mono';src:url(fonts/JetBrainsMono-Regular.ttf)}
+@font-face{font-family:'Inter';font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:'Inter';font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:'Inter';font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1440px;position:relative;overflow:hidden;background:#c6c7c0;color:#10120e}
+.abs{position:absolute}
+.logo{left:72px;top:66px;height:25px}
+.h{font-weight:800;line-height:.98;letter-spacing:-.058em;white-space:nowrap}
+.h i{position:relative;display:inline-block;font-family:'Pincel';font-style:normal;font-weight:400;letter-spacing:-.03em;line-height:1.5;padding:0 .46em 0 .36em;transform:rotate(-2.5deg);-webkit-text-stroke:1.2px #10120e;color:#10120e;z-index:1;vertical-align:middle}
+.h i::before{content:"";position:absolute;left:0;right:0;top:.12em;bottom:.02em;background:#d4f969;border-radius:10px 16px 12px 18px;transform:skewX(-7deg);z-index:-1}
+.sub{font-weight:400;font-size:34px;line-height:1.28;letter-spacing:-.022em;color:#2b2e25}
+.sub b{font-weight:600;color:#10120e}
+svg.grao{left:0;top:0;width:1080px;height:1440px;mix-blend-mode:multiply;opacity:.38;pointer-events:none;z-index:9}

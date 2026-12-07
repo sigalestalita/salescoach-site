@@ -64,6 +64,18 @@ add(dict(id='nexa-o-que-fazemos', titulo='O que fazemos? (post fixado)', produto
          pasta=S + 'nexa-quem-somos', telas=[S + 'nexa-quem-somos/out/o-que-fazemos.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('nexa-quem-somos/legenda.md', '## O que fazemos'),
          nota='Para fixar na grade, par do "Quem nós somos" e na mesma linguagem: pincel, seta à mão e a tecla em lima com o ponto de interrogação.'))
+add(dict(id='cinza-95', titulo='95% das empresas ainda não viram retorno da IA', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'serie-cinza-ia', telas=[S + 'serie-cinza-ia/out/01-95-por-cento.jpg'], medida='3:4 · 1 tela',
+         legenda=_sec('serie-cinza-ia/legendas.md', '## 1 · 95%'), serie='Fileira cinza',
+         nota='Primeiro da fileira cinza (passagem do grid claro para o escuro). Dado do MIT NANDA, The GenAI Divide (2025), o mesmo da home do site. Robô gerado.'))
+add(dict(id='cinza-ctrl-c-ctrl-v', titulo='Seu time ainda vive de Ctrl C, Ctrl V?', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'serie-cinza-ia', telas=[S + 'serie-cinza-ia/out/02-ctrl-c-ctrl-v.jpg'], medida='3:4 · 1 tela',
+         legenda=_sec('serie-cinza-ia/legendas.md', '## 2 · Seu time'), serie='Fileira cinza',
+         nota='Segundo da fileira cinza, na estética dos posts fixados: giz, setas a lápis e teclas em lima.'))
+add(dict(id='cinza-cliente-23h', titulo='Seu cliente chamou às 23h. Quem respondeu?', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'serie-cinza-ia', telas=[S + 'serie-cinza-ia/out/03-cliente-23h.jpg'], medida='3:4 · 1 tela',
+         legenda=_sec('serie-cinza-ia/legendas.md', '## 3 · Seu cliente'), serie='Fileira cinza',
+         nota='Terceiro da fileira cinza e transição para o preto, que entra pela esquerda. Conversa fictícia num celular desenhado em CSS.'))
 add(dict(id='planilha-sistema', titulo='A planilha da sua empresa já virou pilha?', produto='nexa', editoria='Comercial', formato='Post',
          pasta=S + 'post-planilha-sistema', telas=[S + 'post-planilha-sistema/out/post.jpg'], medida='3:4 · 1 tela',
          legenda=_sec('post-planilha-sistema/legenda.md', '## Instagram'), serie='Fábrica de soluções',
