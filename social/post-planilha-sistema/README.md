@@ -30,6 +30,9 @@ Releitura de um post que a Talita trouxe pronto, em 3:4 (1080×1440). O que mudo
   - Uma primeira tentativa com o degradê na horizontal foi descartada pela Talita ("parece uma mancha"): a
     faixa de meio-tom atravessava o notebook.
   - Nas duas, o marca-texto do "PILHA?" é mais alto, para a letra não sumir no escuro.
+  - **Grafismo**: nas duas, uma grade de planilha bem sutil atrás do título (células de 124×58 px), que se
+    desfaz ao chegar na cena. À direita do título, valores apagados em monoespaçada e uma célula ativa em lima
+    com `#REF!`, o erro clássico de planilha. Na versão escura, a luz atrás do notebook é lima.
 
 ```bash
 node tela.cjs                                        # img/tela.png (dashboard, 3840×2400)

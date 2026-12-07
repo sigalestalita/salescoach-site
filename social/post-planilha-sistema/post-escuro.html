@@ -9,7 +9,16 @@
 body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
 .slide{width:1080px;height:1440px;position:relative;overflow:hidden;color:#f3f4ee;
   background:#10120e}
-  .luz{left:120px;top:640px;width:1100px;height:820px;background:radial-gradient(closest-side,rgba(243,244,238,.10),rgba(243,244,238,0));pointer-events:none}
+  .luz{left:150px;top:640px;width:1060px;height:760px;background:radial-gradient(closest-side,rgba(212,249,105,.20),rgba(212,249,105,.06) 55%,rgba(212,249,105,0));pointer-events:none}
+/* grafismo: grade de planilha atrás do título, que se desfaz ao chegar na cena; uma célula ativa com erro */
+@font-face{font-family:'Mono';src:url(fonts/JetBrainsMono-Regular.ttf)}
+.grade{left:0;top:0;width:1080px;height:760px;pointer-events:none;
+  background-image:linear-gradient(rgba(243,244,238,.085) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(243,244,238,.085) 1.5px,transparent 1.5px);
+  background-size:124px 58px;background-position:72px 4px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55) 0,#000 16%,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.55) 0,#000 16%,#000 50%,transparent 100%)}
+.cel{position:absolute;width:124px;height:58px;padding:0 13px;display:flex;align-items:center;justify-content:flex-end;font-family:'Mono';font-size:22px;letter-spacing:-.02em;color:rgba(243,244,238,.2)}
+.cel.erro{justify-content:flex-start;color:#d4f969;box-shadow:inset 0 0 0 2.5px #d4f969;background:rgba(212,249,105,.07)}
+.cel.erro::after{content:"";position:absolute;right:-5px;bottom:-5px;width:10px;height:10px;background:#d4f969;box-shadow:0 0 0 2px #10120e}
 svg.grao{left:0;top:0;width:1080px;height:1440px;mix-blend-mode:overlay;opacity:.5;pointer-events:none;z-index:5}
 .abs{position:absolute}
 .logo{left:72px;top:66px;height:25px}
@@ -23,6 +32,12 @@ svg.seta{left:0;top:0;width:1080px;height:1440px;z-index:3}
 .cena{left:-292px;top:622px;width:1500px}
 </style></head><body>
 <div class="slide">
+  <div class="abs grade">
+    <span class="cel" style="left:816px;top:120px">12.480</span><span class="cel" style="left:940px;top:120px">8.900</span>
+    <span class="cel erro" style="left:816px;top:178px">#REF!</span><span class="cel" style="left:940px;top:178px">21.300</span>
+    <span class="cel" style="left:816px;top:236px">4.750</span><span class="cel" style="left:940px;top:236px">#N/D</span>
+    <span class="cel" style="left:816px;top:294px">6.120</span><span class="cel" style="left:940px;top:294px">3.480</span>
+  </div>
   <img class="abs logo" src="img/nexa-claro.svg" alt="NEXA">
   <div class="abs h1">A planilha da<br>sua empresa</div>
   <div class="abs h2">já virou<i>PILHA?</i></div>
