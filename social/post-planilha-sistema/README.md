@@ -9,16 +9,20 @@ Releitura de um post que a Talita trouxe pronto, em 3:4 (1080×1440). O que mudo
   do pincel verde em tarja preta.
 - **Notebook em ângulo, com teclado, e a tela encaixada.** A foto (`img/cena.jpg`) é uma só, com a pilha de
   planilhas e o notebook, gerada na ElevenLabs (gpt-image-2.5) com a tela em verde de recorte e ampliada 2×
-  (Topaz). `montar.py` acha o verde, ajusta uma reta a cada lado da tela e leva `img/tela.png` (a interface,
-  feita em `tela.html`) para esse quadrilátero por perspectiva; depois passa a foto para P&B e clareia o
-  fundo até o branco. No post original o texto da tela não se lia; aqui a interface tem menos itens e letras
-  maiores, que chegam ao post com cerca de 21 a 30 px.
+  (Topaz). `montar.py` acha o verde, ajusta uma reta a cada lado da tela e leva `img/tela.png` para esse
+  quadrilátero por perspectiva; depois passa a foto para P&B e clareia o fundo até o branco.
+- **A tela é um dashboard com cara de sistema de verdade** (`tela.html`, 960×600): menu lateral com módulos e
+  integrações, barra com busca e "Novo pedido", quatro indicadores, gráfico de faturamento de 6 meses e
+  pedidos recentes com valor e status. A primeira tela, com quatro linhas e letras grandes, lia bem mas
+  parecia mockup genérico; a Talita pediu algo mais realista. Aqui a densidade é a de um produto real: no
+  post leem-se os números grandes e a estrutura, não o texto miúdo. `img/tela.png` (3840×2400) serve também
+  como mockup solto. Empresa, pessoas e números são fictícios.
 - Versões anteriores desta releitura: uma janela solta, sem aparelho, e um notebook de frente desenhado em
   CSS. A Talita pediu o notebook em ângulo, com teclado.
 - Uma seta a lápis liga a pilha à tela.
 
 ```bash
-node tela.cjs                                        # img/tela.png (interface, 3200×2000)
+node tela.cjs                                        # img/tela.png (dashboard, 3840×2400)
 python3 montar.py foto.png img/tela.png img/cena.jpg # encaixa a interface na foto (a foto crua não fica no repositório)
 node render.cjs                                      # out/post.jpg (2160×2880)
 ```
