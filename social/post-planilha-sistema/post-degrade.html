@@ -1,15 +1,16 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<title>NEXA · A planilha da sua empresa já virou pilha? (post, variação com degradê escuro)</title>
+<title>NEXA · A planilha da sua empresa já virou pilha? (post, variação com degradê vertical)</title>
 <link rel="stylesheet" href="inter.css">
 <style>
-/* Variação do post.html para a transição do grid do claro para o escuro: fundo tinta à esquerda abrindo
-   para o osso à direita, título e subtítulo em claro, logo claro e seta clara. A cena é a mesma, recortada
-   do fundo branco (img/cena-recorte.webp, feita por recortar.py), para a pilha branca assentar no escuro. */
+/* Variação do post.html para a transição do grid do claro para o escuro: fundo tinta em cima, onde fica o
+   título (em claro), abrindo na vertical para o osso embaixo, onde a cena assenta como na versão clara.
+   A cena é a mesma, recortada do fundo branco (img/cena-recorte.webp, feita por recortar.py). Uma primeira
+   tentativa com o degradê na horizontal foi descartada: atravessava o notebook e parecia mancha. */
 @font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
 .slide{width:1080px;height:1440px;position:relative;overflow:hidden;color:#f3f4ee;
-  background:linear-gradient(90deg,#0c0e0a 0,#10120e 54%,#2a2c25 65%,#77786c 77%,#c6c6ba 88%,#f3f4ee 100%)}
+  background:linear-gradient(180deg,#10120e 0,#10120e 44%,#141612 46.5%,#21231f 49.0%,#333531 51.5%,#4b4d48 54.0%,#656762 56.5%,#82837e 59.0%,#9e9f9a 61.5%,#b8b9b4 64.0%,#d0d1cb 66.5%,#e2e3dd 69.0%,#eff0ea 71.5%,#f3f4ee 74%)}
 svg.grao{left:0;top:0;width:1080px;height:1440px;mix-blend-mode:overlay;opacity:.5;pointer-events:none;z-index:5}
 .abs{position:absolute}
 .logo{left:72px;top:66px;height:25px}

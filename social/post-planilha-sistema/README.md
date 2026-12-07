@@ -22,10 +22,14 @@ Releitura de um post que a Talita trouxe pronto, em 3:4 (1080×1440). O que mudo
   CSS. A Talita pediu o notebook em ângulo, com teclado.
 - Uma seta a lápis liga a pilha à tela.
 
-- **Variação com degradê escuro** (`post-degrade.html` → `out/post-degrade.jpg`): para a transição do grid do
-  claro para o escuro. Fundo tinta à esquerda abrindo para o osso à direita, título, logo e seta em claro, e a
-  mesma cena recortada do fundo branco (`img/cena-recorte.webp`, por `recortar.py`). O marca-texto do
-  "PILHA?" fica mais alto para a letra não sumir no escuro.
+- **Variações para a transição do grid do claro para o escuro**, com a mesma cena recortada do fundo branco
+  (`img/cena-recorte.webp`, por `recortar.py`) e título, logo e seta em claro:
+  - `post-degrade.html` → `out/post-degrade.jpg`: degradê vertical, tinta em cima (onde fica o título) abrindo
+    para o osso embaixo, onde a cena assenta como num fundo de estúdio.
+  - `post-escuro.html` → `out/post-escuro.jpg`: fundo tinta chapado, com uma luz suave atrás da cena.
+  - Uma primeira tentativa com o degradê na horizontal foi descartada pela Talita ("parece uma mancha"): a
+    faixa de meio-tom atravessava o notebook.
+  - Nas duas, o marca-texto do "PILHA?" é mais alto, para a letra não sumir no escuro.
 
 ```bash
 node tela.cjs                                        # img/tela.png (dashboard, 3840×2400)
@@ -33,4 +37,5 @@ python3 montar.py foto.png img/tela.png img/cena.jpg # encaixa a interface na fo
 node render.cjs                                      # out/post.jpg (2160×2880)
 python3 recortar.py recorte.png                      # img/cena-recorte.webp (cena sem fundo; recorte.png não fica no repositório)
 node render.cjs 2 post-degrade.html out/post-degrade.jpg
+node render.cjs 2 post-escuro.html out/post-escuro.jpg
 ```
