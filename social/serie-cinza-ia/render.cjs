@@ -1,10 +1,10 @@
-// node render.cjs [escala] [arquivo.html saida.jpg]  →  out/01-retorno-3-7x.jpg, 02-ctrl-c-ctrl-v.jpg e 03-cliente-23h.jpg (2160×2880 em 2x)
+// node render.cjs [escala] [arquivo.html saida.jpg]  →  out/01-ponte.jpg, 02-ctrl-c-ctrl-v.jpg e 03-cliente-23h.jpg (2160×2880 em 2x)
 const { chromium } = require('playwright');
 const path = require('path');
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1440 }, deviceScaleFactor: +(process.argv[2] || 2) });
-  const pecas = process.argv[3] ? [[process.argv[3], process.argv[4] || 'out/teste.jpg']] : ['01-retorno-3-7x', '02-ctrl-c-ctrl-v', '03-cliente-23h'].map(n => [n + '.html', 'out/' + n + '.jpg']);
+  const pecas = process.argv[3] ? [[process.argv[3], process.argv[4] || 'out/teste.jpg']] : ['01-ponte', '02-ctrl-c-ctrl-v', '03-cliente-23h'].map(n => [n + '.html', 'out/' + n + '.jpg']);
   for (const [arq, saida] of pecas) {
     await p.goto('file://' + path.join(__dirname, arq));
     await p.waitForFunction(() => document.body.dataset.ok);

@@ -3,15 +3,17 @@
 Três posts 3:4 que fazem a passagem do grid claro para o escuro. Ordem de publicação: 1, 2, 3 (no grid, o 3
 fica à esquerda e o 1 à direita).
 
-## 1 · 3,7× de retorno para cada real investido em IA generativa
+## 1 · IA é a ponte entre a sua empresa e o resultado
 
-3,7× de retorno para cada real investido em IA generativa.
+IA é a ponte entre a sua empresa e o resultado.
 
-Essa é a média das empresas que já usam, segundo a IDC, que ouviu mais de 4 mil líderes de negócio no mundo. Entre as que lideram a adoção, o retorno médio passa de 10 vezes.
+De um lado, a operação como ela é hoje: processo manual, informação espalhada, gente fazendo trabalho repetitivo. Do outro, o que todo gestor quer: mais venda, menos custo, decisão mais rápida.
 
-A diferença entre a média e o topo não está na ferramenta, que é a mesma pra todo mundo. Está em onde a IA entra: no processo certo, ligada aos sistemas e aos dados da empresa, com gente usando no dia a dia.
+A IA bem aplicada liga um lado ao outro. Segundo a IDC, que ouviu mais de 4 mil líderes de negócio, as empresas que já usam IA generativa têm em média 3,7× de retorno para cada real investido. Entre as que lideram, o retorno passa de 10 vezes.
 
-É isso que a gente faz na NEXA: entende o processo, constrói a solução sob medida e coloca em uso.
+A diferença não está na ferramenta, que é a mesma pra todo mundo. Está em onde a IA entra: no processo certo, ligada aos sistemas e aos dados da empresa, com gente usando no dia a dia.
+
+É isso que a gente constrói na NEXA.
 
 Fonte: IDC, The Business Opportunity of AI (2024), estudo encomendado pela Microsoft. O dado original é por dólar investido.
 

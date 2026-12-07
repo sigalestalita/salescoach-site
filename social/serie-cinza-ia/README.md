@@ -4,14 +4,16 @@ Três posts 3:4 (1080×1440) em fundo cinza, que fazem a passagem do grid claro 
 do post da planilha (`../post-planilha-sistema`). Sem Sales Coach. No grid ficam, da esquerda para a direita:
 3, 2, 1 (o 1 é publicado primeiro).
 
-- **`01-retorno-3-7x.html`**: "3,7× de RETORNO para cada real investido em IA generativa." Número e título em
-  grotesca pesada, palavra no pincel sobre marca-texto lima e uma curva de crescimento em SVG que
-  passa por 1 (investido), 3,7× (retorno médio) e 10,3× (empresas líderes), na escala real, com área em lima,
-  malha de pontos, anéis em volta do ponto mais alto e uma seta tracejada de projeção. Dado da IDC, "2024 Business Opportunity of AI" (nov/2024, mais de 4 mil líderes, estudo
-  encomendado pela Microsoft), conferido no blog oficial da Microsoft; o original é por dólar investido.
-  Histórico: as versões anteriores usavam o dado do MIT (95% dos pilotos de IA travam), que a Talita achou
-  ruim para uma fábrica de software, e um robô de lata gerado, que ela achou infantil para falar com
-  empresa séria; o gráfico de colunas seguinte ela achou chapado. Dados da PwC foram cogitados e descartados por não ter sido possível conferir a fonte.
+- **`01-ponte.html`** (post 1 oficial): "IA é a PONTE. Entre a sua empresa e o resultado." Post conceitual a
+  partir de uma referência da Talita: dois penhascos (`img/penhascos.jpg`, gerado na ElevenLabs, gpt-image-2.5,
+  em P&B e em `multiply` sobre o cinza), "Sua empresa" de um lado e "Resultado" do outro, e a ponte é uma
+  barra de prompt de IA desenhada em HTML. Selo com o dado da IDC, "2024 Business Opportunity of AI"
+  (nov/2024, mais de 4 mil líderes, estudo encomendado pela Microsoft): 3,7× de retorno médio por dólar
+  investido em IA generativa, conferido no blog oficial da Microsoft.
+- **`01-retorno-3-7x.html`** (alternativa guardada): o mesmo dado com o 3,7× gigante e uma curva de
+  crescimento em SVG. Histórico do post 1: dado do MIT (95% dos pilotos travam, ruim para uma fábrica de
+  software), robô de lata (infantil), gráfico de colunas (chapado), curva, e por fim a ponte. Dados da PwC
+  foram cogitados e descartados por não ter sido possível conferir a fonte.
 - **`02-ctrl-c-ctrl-v.html`**: "Seu time ainda vive de [Ctrl][C] [Ctrl][V]?" Estética dos posts fixados
   (`../nexa-quem-somos`): papel granulado, letra de giz, setas a lápis e as teclas em lima (a mesma foto,
   `img/tecla.webp`, com as letras por cima).
@@ -27,5 +29,5 @@ do post da planilha (`../post-planilha-sistema`). Sem Sales Coach. No grid ficam
 - Legendas em `legendas.md`.
 
 ```bash
-node render.cjs   # out/01-retorno-3-7x.jpg, 02-ctrl-c-ctrl-v.jpg e 03-cliente-23h.jpg (2160×2880)
+node render.cjs   # out/01-ponte.jpg, 02-ctrl-c-ctrl-v.jpg e 03-cliente-23h.jpg (2160×2880)
 ```
