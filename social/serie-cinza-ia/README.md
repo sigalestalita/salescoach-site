@@ -4,14 +4,14 @@ Três posts 3:4 (1080×1440) em fundo cinza, que fazem a passagem do grid claro 
 do post da planilha (`../post-planilha-sistema`). Sem Sales Coach. No grid ficam, da esquerda para a direita:
 3, 2, 1 (o 1 é publicado primeiro).
 
-- **`01-95-por-cento.html`**: "95% dos pilotos de IA travam. Quem acerta não faz SOZINHO." Estética do post da
-  planilha: número e título em grotesca pesada, palavra no pincel sobre marca-texto lima e foto em P&B (robô
-  de lata caído, gerado na ElevenLabs, gpt-image-2.5; entra em `multiply` sobre o cinza). Dados do MIT NANDA
-  (The GenAI Divide, 2025), conferidos na reportagem da Fortune de 18/08/2025: 95% dos pilotos de IA
-  generativa travam sem impacto mensurável; com fornecedor especializado ou parceria, dá certo em cerca de
-  67% dos casos, e feito em casa, um terço disso. A primeira versão parava nos 95% ("não viram retorno da
-  IA") e a Talita apontou que o dado jogava contra uma fábrica de software; esta usa a outra metade do
-  estudo. A fonte primária (o relatório em si) não foi lida, só a reportagem.
+- **`01-retorno-3-7x.html`**: "3,7× de RETORNO para cada real investido em IA generativa." Número e título em
+  grotesca pesada, palavra no pincel sobre marca-texto lima e um gráfico de colunas desenhado em CSS (1
+  investido, 3,7× de retorno médio, 10,3× nas empresas líderes; as colunas são pilhas de blocos iguais, na
+  proporção real). Dado da IDC, "2024 Business Opportunity of AI" (nov/2024, mais de 4 mil líderes, estudo
+  encomendado pela Microsoft), conferido no blog oficial da Microsoft; o original é por dólar investido.
+  Histórico: as versões anteriores usavam o dado do MIT (95% dos pilotos de IA travam), que a Talita achou
+  ruim para uma fábrica de software, e um robô de lata gerado, que ela achou infantil para falar com
+  empresa séria. Dados da PwC foram cogitados e descartados por não ter sido possível conferir a fonte.
 - **`02-ctrl-c-ctrl-v.html`**: "Seu time ainda vive de [Ctrl][C] [Ctrl][V]?" Estética dos posts fixados
   (`../nexa-quem-somos`): papel granulado, letra de giz, setas a lápis e as teclas em lima (a mesma foto,
   `img/tecla.webp`, com as letras por cima).
@@ -27,5 +27,5 @@ do post da planilha (`../post-planilha-sistema`). Sem Sales Coach. No grid ficam
 - Legendas em `legendas.md`.
 
 ```bash
-node render.cjs   # out/01-95-por-cento.jpg, 02-ctrl-c-ctrl-v.jpg e 03-cliente-23h.jpg (2160×2880)
+node render.cjs   # out/01-retorno-3-7x.jpg, 02-ctrl-c-ctrl-v.jpg e 03-cliente-23h.jpg (2160×2880)
 ```

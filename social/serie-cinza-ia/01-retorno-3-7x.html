@@ -1,0 +1,47 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>NEXA · 3,7× de retorno para cada real investido em IA generativa (série cinza, 1 de 3)</title>
+<link rel="stylesheet" href="inter.css"><link rel="stylesheet" href="base.css">
+<style>
+/* Número e título em grotesca pesada, uma palavra no pincel sobre marca-texto lima, subtítulo fino e, no
+   lugar da foto, um gráfico de colunas desenhado em CSS: 1 (o que entra), 3,7 (retorno médio) e 10,3
+   (empresas líderes). Cada coluna é uma pilha de blocos de mesma altura (--u), então a proporção é a real.
+   Dado da IDC, "2024 Business Opportunity of AI" (nov/2024, mais de 4 mil líderes, estudo encomendado pela
+   Microsoft): retorno médio de 3,7× para cada dólar investido em IA generativa, e de 10,3× entre as
+   empresas líderes. Conferido no blog oficial da Microsoft sobre o estudo.
+   Histórico: as versões anteriores usavam o dado do MIT (95% dos pilotos travam), que a Talita achou ruim
+   para uma fábrica de software, e um robô de lata (caído, depois de pé), que ela achou infantil para falar
+   com empresa séria. Por isso o gráfico.
+   Fundo: degradê lateral que continua o do post da planilha (borda direita #d0d1ca, igual à borda esquerda
+   dele) e escurece um passo até a esquerda (#bfc0b9). */
+.slide{background:linear-gradient(90deg,#bfc0b9 0,#d0d1ca 100%)}
+.num{left:58px;top:118px;font-weight:800;font-size:330px;line-height:.9;letter-spacing:-.07em}
+.num small{font-size:.62em;letter-spacing:-.04em;margin-left:.03em;font-weight:700}
+.h{left:68px;top:446px;font-size:80px}
+.sub{left:72px;top:716px;width:500px}
+.graf{right:72px;bottom:150px;display:flex;align-items:flex-end;gap:30px;--u:54px}
+.col{width:124px;display:flex;flex-direction:column;align-items:center}
+.col .v{font-weight:800;font-size:40px;letter-spacing:-.05em;line-height:1;margin-bottom:14px}
+.col .b{width:100%;height:calc(var(--n)*var(--u));border-radius:5px 5px 0 0;
+  background:repeating-linear-gradient(0deg,var(--c) 0,var(--c) calc(var(--u) - 4px),transparent calc(var(--u) - 4px),transparent var(--u))}
+.col .l{height:64px;margin-top:16px;font-weight:500;font-size:23px;line-height:1.18;letter-spacing:-.02em;text-align:center;color:#3a3d33}
+.col.um{--c:#8f918a}.col.media{--c:#10120e}.col.lider{--c:#d4f969}
+.col.lider .b{box-shadow:0 30px 60px -30px rgba(16,18,14,.35)}
+.chao{right:56px;bottom:230px;width:476px;height:2px;background:#10120e}
+.fonte{left:72px;bottom:44px;line-height:1.4;font-family:'Mono';font-size:21px;letter-spacing:-.01em;color:#55584d}
+</style></head><body>
+<div class="slide">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA">
+  <div class="abs num">3,7<small>×</small></div>
+  <div class="abs h">de <i style="font-size:.58em">RETORNO</i> para<br>cada real investido<br>em IA generativa.</div>
+  <div class="abs sub">É a média das empresas<br>que já usam. <b>As que lideram<br>chegam a 10 vezes.</b></div>
+  <div class="abs graf">
+    <div class="col um" style="--n:1"><div class="v">1</div><div class="b"></div><div class="l">investido<br>em IA</div></div>
+    <div class="col media" style="--n:3.7"><div class="v">3,7×</div><div class="b"></div><div class="l">retorno<br>médio</div></div>
+    <div class="col lider" style="--n:10.3"><div class="v">10,3×</div><div class="b"></div><div class="l">empresas<br>líderes</div></div>
+  </div>
+  <div class="abs chao"></div>
+  <div class="abs fonte">Fonte: IDC · Business Opportunity of AI<br>2024 · estudo encomendado pela Microsoft</div>
+  <svg class="abs grao" viewBox="0 0 1080 1440"><filter id="papel"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .46  0 0 0 .42 -.1"/></filter><rect width="1080" height="1440" filter="url(#papel)"/></svg>
+</div>
+<script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>
+</body></html>

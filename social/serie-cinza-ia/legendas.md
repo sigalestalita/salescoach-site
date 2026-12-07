@@ -3,15 +3,17 @@
 Três posts 3:4 que fazem a passagem do grid claro para o escuro. Ordem de publicação: 1, 2, 3 (no grid, o 3
 fica à esquerda e o 1 à direita).
 
-## 1 · 95% dos pilotos de IA travam
+## 1 · 3,7× de retorno para cada real investido em IA generativa
 
-95% dos pilotos de IA travam. Quem acerta não faz sozinho.
+3,7× de retorno para cada real investido em IA generativa.
 
-O número é do MIT (The GenAI Divide, 2025): a grande maioria dos pilotos de IA generativa nas empresas para sem impacto mensurável no resultado. E o estudo diz por quê: o problema não é a qualidade da IA, é ferramenta genérica que não aprende nem se adapta ao processo da empresa.
+Essa é a média das empresas que já usam, segundo a IDC, que ouviu mais de 4 mil líderes de negócio no mundo. Entre as que lideram a adoção, o retorno médio passa de 10 vezes.
 
-A outra metade do dado é a que interessa. Comprar de fornecedor especializado ou construir em parceria dá certo em cerca de 67% dos casos. Feito em casa, um terço disso.
+A diferença entre a média e o topo não está na ferramenta, que é a mesma pra todo mundo. Está em onde a IA entra: no processo certo, ligada aos sistemas e aos dados da empresa, com gente usando no dia a dia.
 
-É assim que a gente trabalha: entende o processo, constrói a solução e coloca em uso.
+É isso que a gente faz na NEXA: entende o processo, constrói a solução sob medida e coloca em uso.
+
+Fonte: IDC, The Business Opportunity of AI (2024), estudo encomendado pela Microsoft. O dado original é por dólar investido.
 
 🔗 Agende uma conversa pelo link na bio.
 
