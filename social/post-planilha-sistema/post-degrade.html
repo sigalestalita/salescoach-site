@@ -2,21 +2,22 @@
 <title>NEXA · A planilha da sua empresa já virou pilha? (post de transição: branco com grade de planilha)</title>
 <link rel="stylesheet" href="inter.css">
 <style>
-/* Variação do post.html para a transição do grid: o post continua claro, como os dois vizinhos da fileira.
-   O topo ganha um cinza bem suave, que se desfaz até o branco sem borda marcada, e uma grade de planilha
-   atrás do título (linhas de células, valores apagados e uma célula ativa com #REF!), que some ao chegar na
-   cena. É o primeiro passo para a sequência seguinte, de fundo acinzentado. Na fileira ele fica à esquerda do
-   post dos 40% (branco), por isso o cinza é mais forte à esquerda e mais leve na borda direita. Layout igual ao do post.html. */
+/* Variação do post.html para a transição do grid. Na fileira este post fica à esquerda do post dos 40%, que
+   é branco: por isso a metade direita é branca pura, igual à do vizinho, e a transição começa só pela
+   esquerda, com um cinza suave que se desfaz até o branco por volta de 60% da largura. Atrás do título, a
+   grade de planilha (linhas de células, valores apagados e uma célula ativa com #REF!), que some ao chegar
+   na cena e na borda direita. Layout igual ao do post.html; a cena é a recortada. */
 @font-face{font-family:'Mono';src:url(fonts/JetBrainsMono-Regular.ttf)}
 @font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
 .slide{width:1080px;height:1440px;position:relative;overflow:hidden;color:#10120e;
-  background:linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 30%,rgba(255,255,255,.62) 100%),linear-gradient(180deg,#d3d4cd 0px,#d4d5ce 68px,#d6d7d1 137px,#dadbd5 205px,#dedfda 273px,#e4e4e0 342px,#e9eae6 410px,#eeefec 478px,#f4f4f2 547px,#f8f8f7 615px,#fcfcfb 683px,#fefefe 752px,#ffffff 820px)}
+  background:linear-gradient(90deg,#d0d1ca 0.0%,#d1d2cb 5.2%,#d3d4ce 10.3%,#d7d8d2 15.5%,#dcddd8 20.7%,#e2e2de 25.8%,#e8e8e4 31.0%,#edeeeb 36.2%,#f3f3f1 41.3%,#f8f8f7 46.5%,#fcfcfb 51.7%,#fefefe 56.8%,#ffffff 62.0%,#fff 100%)}
 .grade{left:0;top:0;width:1080px;height:800px;pointer-events:none;
   background-image:linear-gradient(rgba(16,18,14,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(16,18,14,.10) 1.5px,transparent 1.5px);
   background-size:124px 58px;background-position:72px 4px;
-  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 44%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 44%,transparent 100%)}
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 44%,transparent 100%),linear-gradient(90deg,#000 0,#000 90%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,#000 0,#000 44%,transparent 100%),linear-gradient(90deg,#000 0,#000 90%,transparent 100%);mask-composite:intersect}
 .cel{position:absolute;width:124px;height:58px;padding:0 13px;display:flex;align-items:center;justify-content:flex-end;font-family:'Mono';font-size:22px;letter-spacing:-.02em;color:rgba(16,18,14,.30)}
 .cel.erro{justify-content:flex-start;color:#10120e;background:#d4f969;box-shadow:inset 0 0 0 2.5px #10120e}
 .cel.erro::after{content:"";position:absolute;right:-5px;bottom:-5px;width:10px;height:10px;background:#10120e;box-shadow:0 0 0 2px #e6e7e0}
