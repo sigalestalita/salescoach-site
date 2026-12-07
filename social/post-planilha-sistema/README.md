@@ -7,13 +7,18 @@ Releitura de um post que a Talita trouxe pronto, em 3:4 (1080×1440). O que mudo
 - **Título inteiro no topo**, em duas linhas, em vez de "Da planilha" em cima e "ao seu sistema." embaixo da
   foto. "SEU SISTEMA." fica no pincel (Rock Salt, o do "VENDE") sobre um traço de marca-texto lima, no lugar
   do pincel verde em tarja preta.
-- **Notebook desenhado em CSS, de frente**, no lugar do notebook fotografado em perspectiva, em que o texto
-  não se lia. A tela é HTML dentro da tampa, recortada pelo raio do vidro, então o encaixe é exato: fluxo
-  CRM → ERP → WhatsApp e quatro pedidos com status, tudo com 21 px ou mais. (A primeira releitura usava só
-  uma janela solta, sem o aparelho; a Talita pediu o notebook de volta.)
-- **Foto**: só a pilha de planilhas, em P&B sobre branco (`img/pilha.jpg`, gerada na ElevenLabs,
-  gpt-image-2.5), atrás do notebook, com uma seta a lápis ligando a pilha ao sistema.
+- **Notebook em ângulo, com teclado, e a tela encaixada.** A foto (`img/cena.jpg`) é uma só, com a pilha de
+  planilhas e o notebook, gerada na ElevenLabs (gpt-image-2.5) com a tela em verde de recorte e ampliada 2×
+  (Topaz). `montar.py` acha o verde, ajusta uma reta a cada lado da tela e leva `img/tela.png` (a interface,
+  feita em `tela.html`) para esse quadrilátero por perspectiva; depois passa a foto para P&B e clareia o
+  fundo até o branco. No post original o texto da tela não se lia; aqui a interface tem menos itens e letras
+  maiores, que chegam ao post com cerca de 21 a 30 px.
+- Versões anteriores desta releitura: uma janela solta, sem aparelho, e um notebook de frente desenhado em
+  CSS. A Talita pediu o notebook em ângulo, com teclado.
+- Uma seta a lápis liga a pilha à tela.
 
 ```bash
-node render.cjs   # out/post.jpg (2160×2880)
+node tela.cjs                                        # img/tela.png (interface, 3200×2000)
+python3 montar.py foto.png img/tela.png img/cena.jpg # encaixa a interface na foto (a foto crua não fica no repositório)
+node render.cjs                                      # out/post.jpg (2160×2880)
 ```

@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>NEXA · tela do sistema (para encaixar no notebook)</title>
+<link rel="stylesheet" href="inter.css">
+<style>
+/* Tela do sistema, 800×500 (16:10). É renderizada em 4x (3200×2000) e depois levada por perspectiva para
+   dentro da tela do notebook da foto (montar.py). Letras grandes de propósito: na foto a tela aparece com
+   cerca de 2/3 deste tamanho. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
+.tela{width:800px;height:500px;background:#10120e;color:#f3f4ee;padding:34px 36px 0;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;gap:16px;font-weight:600;font-size:44px;letter-spacing:-.025em;line-height:1}
+.top s{width:34px;height:34px;border-radius:10px;background:#d4f969}
+.top em{margin-left:auto;font-style:normal;font-weight:400;font-size:31px;color:#a9ad9f;display:flex;align-items:center;gap:12px;letter-spacing:-.015em}
+.top em::before{content:"";width:13px;height:13px;border-radius:50%;background:#d4f969;box-shadow:0 0 0 6px rgba(212,249,105,.18)}
+.fluxo{display:flex;gap:12px;margin-top:24px}
+.fluxo span{height:54px;padding:0 20px 0 14px;border-radius:27px;background:#1d201a;border:1.5px solid #2b2f26;display:flex;align-items:center;gap:11px;font-weight:600;font-size:31px;letter-spacing:-.02em;white-space:nowrap}
+.fluxo span::before{content:"";width:27px;height:27px;border-radius:50%;background:#d4f969 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.500 10.400l3 3 6-6.600' fill='none' stroke='%2310120e' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover}
+.tab{margin-top:22px;border-radius:24px;background:#171a14;border:1.5px solid #262a21;padding:2px 26px}
+.lin{display:flex;align-items:center;height:71px;font-size:37px;letter-spacing:-.022em}
+.lin+.lin{border-top:1.5px solid #262a21}
+.lin u{text-decoration:none;width:128px;color:#8d9184;font-size:31px;font-variant-numeric:tabular-nums}
+.lin q{quotes:none;margin-left:auto;height:48px;padding:0 20px;border-radius:24px;display:flex;align-items:center;font-weight:600;font-size:31px;letter-spacing:-.012em;background:#262a21;color:#d7dacd}
+.lin q.ok{background:#d4f969;color:#10120e}
+</style></head><body>
+<div class="tela" id="tela">
+  <div class="top"><s></s>Operação<em>Atualizado agora</em></div>
+  <div class="fluxo"><span>CRM</span><span>ERP</span><span>WhatsApp</span></div>
+  <div class="tab">
+    <div class="lin"><u>#2048</u>Verde Alimentos<q class="ok">Faturado</q></div>
+    <div class="lin"><u>#2047</u>Casa Aurora<q>Em produção</q></div>
+    <div class="lin"><u>#2046</u>Distribuidora Sul<q class="ok">Entregue</q></div>
+    <div class="lin"><u>#2045</u>Studio Lume<q>Novo</q></div>
+  </div>
+</div>
+<script>document.fonts.ready.then(()=>{document.body.dataset.ok=1})</script>
+</body></html>

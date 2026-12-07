@@ -1,4 +1,4 @@
-// node render.cjs [escala]  →  out/post.jpg (2160×2880 em 2x)
+// node render.cjs [escala]  →  out/post.jpg (2160×2880 em 2x). Antes, se a tela mudar: node tela.cjs && python3 montar.py foto.png img/tela.png img/cena.jpg
 const { chromium } = require('playwright');
 const path = require('path');
 (async () => {
