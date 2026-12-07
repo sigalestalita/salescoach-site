@@ -10,10 +10,12 @@ do post da planilha (`../post-planilha-sistema`). Sem Sales Coach. No grid ficam
   barra de prompt de IA desenhada em HTML. Selo com o dado da IDC, "2024 Business Opportunity of AI"
   (nov/2024, mais de 4 mil líderes, estudo encomendado pela Microsoft): 3,7× de retorno médio por dólar
   investido em IA generativa, conferido no blog oficial da Microsoft.
-- **`01-ponte-clientes.html`** e **`01-ponte-bandeira.html`** (variações): a Talita questionou se fazia sentido
+- **`01-ponte-clientes.html`** e **`01-ponte-dinheiro.html`** (variações): a Talita questionou se fazia sentido
   um grupo de pessoas representar "Resultado". Na de clientes, o título fecha em "e o seu cliente" e o grupo
   vira "Seus clientes". Na de bandeira, o grupo foi apagado da foto (`img/penhascos-sem-grupo.jpg`, retoque
-  local: céu preenchido e topo da rocha copiado do lado) e entra uma bandeira lima de meta em "Resultado".
+  local: céu preenchido e topo da rocha copiado do lado) e entra uma pilha de maços de
+  dinheiro (`img/dinheiro.jpg`, gerada na ElevenLabs, em P&B e em `multiply`) em "Resultado". Antes do dinheiro,
+  essa variação tinha uma bandeira lima desenhada.
 - **`01-retorno-3-7x.html`** (alternativa guardada): o mesmo dado com o 3,7× gigante e uma curva de
   crescimento em SVG. Histórico do post 1: dado do MIT (95% dos pilotos travam, ruim para uma fábrica de
   software), robô de lata (infantil), gráfico de colunas (chapado), curva, e por fim a ponte. Dados da PwC

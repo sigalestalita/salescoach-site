@@ -3,7 +3,8 @@
 <link rel="stylesheet" href="inter.css"><link rel="stylesheet" href="base.css">
 <style>
 /* Variação "bandeira": o grupo da direita foi apagado da foto (img/penhascos-sem-grupo.jpg, retoque
-   local: céu preenchido e topo da rocha copiado do lado) e no lugar entra uma bandeira lima de meta.
+   local: céu preenchido e topo da rocha copiado do lado) e no lugar entra uma pilha de maços de dinheiro (img/dinheiro.jpg, gerada,
+   em P&B e em multiply). A primeira versão tinha uma bandeira lima desenhada.
    Post conceitual: dois penhascos (foto gerada na ElevenLabs, gpt-image-2.5, em P&B e em multiply sobre o
    cinza), "Sua empresa" de um lado e "Resultado" do outro, e a ponte é uma barra de prompt de IA desenhada
    em HTML. Ideia da referência que a Talita mandou (ponte feita de barra de busca), refeita para a NEXA.
@@ -30,7 +31,7 @@
 .rot::after{content:"";display:block;width:1.5px;height:66px;margin:12px auto 0;background:#10120e}
 .rot span{display:block;width:9px;height:9px;margin:-4px auto 0;border-radius:50%;background:#10120e;position:absolute;left:50%;transform:translateX(-50%);bottom:-5px}
 .rot.a{left:44px;top:752px;text-align:left}.rot.a::after{margin-left:31px}
-.rot.b{left:994px;top:690px;transform:translateX(-50%)}
+.rot.b{left:976px;top:772px;transform:translateX(-50%)}
 .ponte{left:112px;top:968px;width:770px;height:100px;border-radius:999px;display:flex;align-items:center;gap:18px;padding:0 12px 0 30px;
   background:linear-gradient(180deg,#fbfcf8 0,#eceee6 100%);
   box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(16,18,14,.08),0 0 0 1.5px rgba(16,18,14,.16),0 22px 34px -12px rgba(16,18,14,.45),0 50px 60px -30px rgba(16,18,14,.35)}
@@ -64,16 +65,10 @@
       <mask id="nvm"><rect width="1080" height="1440" fill="url(#nvg)"/></mask>
     </defs>
     <g mask="url(#nvm)"><rect width="1080" height="1440" filter="url(#nv2)" opacity=".9"/><rect width="1080" height="1440" filter="url(#nv)" opacity=".75"/></g>
-    <path d="M110 880C300 620 760 600 948 826" stroke="#10120e" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round" fill="none" opacity=".5"/>
-    <path d="M946.1 808.1L948 826 931.3 818.9" stroke="#10120e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".5"/>
+    <path d="M110 880C300 620 760 600 930 862" stroke="#10120e" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round" fill="none" opacity=".5"/>
+    <path d="M929.1 844L930 862 914 853.8" stroke="#10120e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".5"/>
   </svg>
-  <svg class="abs" style="left:930px;top:820px;overflow:visible" width="140" height="180" viewBox="0 0 140 180" fill="none">
-    <ellipse cx="64" cy="172" rx="34" ry="6" fill="#10120e" opacity=".28"/>
-    <path d="M64 172V14" stroke="#10120e" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="64" cy="12" r="6" fill="#10120e"/>
-    <path d="M67 20C88 14 104 30 132 22V74C104 82 88 66 67 72Z" fill="#d4f969" stroke="#10120e" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M67 46C88 40 104 56 132 48" stroke="#10120e" stroke-width="1.5" opacity=".25"/>
-  </svg>
+  <img class="abs" src="img/dinheiro.jpg" alt="" style="left:878px;top:900px;width:196px;mix-blend-mode:multiply">
   <div class="abs rot a">Sua empresa</div>
   <div class="abs rot b">Resultado</div>
   <div class="abs ponte">
