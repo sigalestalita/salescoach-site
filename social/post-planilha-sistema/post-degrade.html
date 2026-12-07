@@ -5,13 +5,14 @@
 /* Variação do post.html para a transição do grid: o post continua claro, como os dois vizinhos da fileira.
    O topo ganha um cinza bem suave, que se desfaz até o branco sem borda marcada, e uma grade de planilha
    atrás do título (linhas de células, valores apagados e uma célula ativa com #REF!), que some ao chegar na
-   cena. É o primeiro passo para a sequência seguinte, de fundo acinzentado. Layout igual ao do post.html. */
+   cena. É o primeiro passo para a sequência seguinte, de fundo acinzentado. Na fileira ele fica à esquerda do
+   post dos 40% (branco), por isso o cinza é mais forte à esquerda e mais leve na borda direita. Layout igual ao do post.html. */
 @font-face{font-family:'Mono';src:url(fonts/JetBrainsMono-Regular.ttf)}
 @font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
 .slide{width:1080px;height:1440px;position:relative;overflow:hidden;color:#10120e;
-  background:linear-gradient(180deg,#d3d4cd 0px,#d4d5ce 68px,#d6d7d1 137px,#dadbd5 205px,#dedfda 273px,#e4e4e0 342px,#e9eae6 410px,#eeefec 478px,#f4f4f2 547px,#f8f8f7 615px,#fcfcfb 683px,#fefefe 752px,#ffffff 820px)}
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 30%,rgba(255,255,255,.62) 100%),linear-gradient(180deg,#d3d4cd 0px,#d4d5ce 68px,#d6d7d1 137px,#dadbd5 205px,#dedfda 273px,#e4e4e0 342px,#e9eae6 410px,#eeefec 478px,#f4f4f2 547px,#f8f8f7 615px,#fcfcfb 683px,#fefefe 752px,#ffffff 820px)}
 .grade{left:0;top:0;width:1080px;height:800px;pointer-events:none;
   background-image:linear-gradient(rgba(16,18,14,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(16,18,14,.10) 1.5px,transparent 1.5px);
   background-size:124px 58px;background-position:72px 4px;
