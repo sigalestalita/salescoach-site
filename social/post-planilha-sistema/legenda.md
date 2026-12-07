@@ -1,10 +1,10 @@
-# NEXA · Da planilha ao seu sistema (post)
+# NEXA · A planilha da sua empresa já virou pilha? (post)
 
 ## Instagram
 
-Da planilha ao seu sistema.
+A planilha da sua empresa já virou pilha?
 
-Planilha resolve até o dia em que vira pilha: uma versão em cada computador, pedido copiado à mão do CRM para o ERP, cliente avisado quando alguém lembra.
+Planilha resolve no começo. Depois é uma versão em cada computador, pedido copiado à mão do CRM para o ERP e cliente avisado quando alguém lembra.
 
 A NEXA desenvolve o ERP ou o sistema que a sua empresa precisa, feito pro seu processo. A venda fecha no CRM, o pedido nasce no ERP e o cliente recebe o aviso no WhatsApp, sem ninguém digitar de novo.
 

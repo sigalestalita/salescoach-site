@@ -64,7 +64,7 @@ add(dict(id='nexa-o-que-fazemos', titulo='O que fazemos? (post fixado)', produto
          pasta=S + 'nexa-quem-somos', telas=[S + 'nexa-quem-somos/out/o-que-fazemos.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('nexa-quem-somos/legenda.md', '## O que fazemos'),
          nota='Para fixar na grade, par do "Quem nós somos" e na mesma linguagem: pincel, seta à mão e a tecla em lima com o ponto de interrogação.'))
-add(dict(id='planilha-sistema', titulo='Da planilha ao seu sistema', produto='nexa', editoria='Comercial', formato='Post',
+add(dict(id='planilha-sistema', titulo='A planilha da sua empresa já virou pilha?', produto='nexa', editoria='Comercial', formato='Post',
          pasta=S + 'post-planilha-sistema', telas=[S + 'post-planilha-sistema/out/post.jpg'], medida='3:4 · 1 tela',
          legenda=_sec('post-planilha-sistema/legenda.md', '## Instagram'), serie='Fábrica de soluções',
          nota='Releitura de um post trazido pronto: sem o degradê preto, título inteiro no topo e um dashboard de sistema, com dados fictícios, encaixado por perspectiva no notebook da foto. A legenda é uma sugestão.'))

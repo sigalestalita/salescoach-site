@@ -1,12 +1,13 @@
-# NEXA · Da planilha ao seu sistema (post, releitura)
+# NEXA · A planilha da sua empresa já virou pilha? (post, releitura de "Da planilha ao seu sistema")
 
 Releitura de um post que a Talita trouxe pronto, em 3:4 (1080×1440). O que mudou e por quê:
 
 - **Sem o degradê preto** da direita, que engolia o notebook; o post volta para a linha clara da marca
   (fundo branco, tinta, lima).
-- **Título inteiro no topo**, em duas linhas, em vez de "Da planilha" em cima e "ao seu sistema." embaixo da
-  foto. "SEU SISTEMA." fica no pincel (Rock Salt, o do "VENDE") sobre um traço de marca-texto lima, no lugar
-  do pincel verde em tarja preta.
+- **Título novo, inteiro no topo**: "A planilha da sua empresa já virou PILHA?", em três linhas, escolhido
+  pela Talita como gancho mais forte que o "Da planilha ao seu sistema." do original (que vinha partido em
+  cima e embaixo da foto). "PILHA?" fica no pincel (Rock Salt, o do "VENDE") sobre um traço de marca-texto
+  lima, no lugar do pincel verde em tarja preta. A pilha da foto ilustra a pergunta.
 - **Notebook em ângulo, com teclado, e a tela encaixada.** A foto (`img/cena.jpg`) é uma só, com a pilha de
   planilhas e o notebook, gerada na ElevenLabs (gpt-image-2.5) com a tela em verde de recorte e ampliada 2×
   (Topaz). `montar.py` acha o verde, ajusta uma reta a cada lado da tela e leva `img/tela.png` para esse
