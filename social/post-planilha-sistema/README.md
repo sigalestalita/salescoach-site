@@ -24,13 +24,17 @@ Releitura de um post que a Talita trouxe pronto, em 3:4 (1080×1440). O que mudo
 
 - **Variações para a transição do grid do claro para o escuro**, com a mesma cena recortada do fundo branco
   (`img/cena-recorte.webp`, por `recortar.py`) e título, logo e seta em claro:
-  - `post-degrade.html` → `out/post-degrade.jpg`: degradê vertical, tinta em cima (onde fica o título) abrindo
-    para o osso embaixo, onde a cena assenta como num fundo de estúdio.
+  - `post-degrade.html` → `out/post-degrade.jpg`: **o post de transição**. Continua branco, como os dois
+    vizinhos da fileira (o dos 40% e o do Muse), e ganha só uma faixa escura no topo, com o logo em claro e
+    uma grade de planilha sutil, que se desfaz antes do título. No grid os posts novos entram por cima, então
+    o topo escuro anuncia a sequência seguinte, de fundo acinzentado. Usa a cena normal (`img/cena.jpg`), 7%
+    menor, e o título em tinta. Uma versão anterior, com o escuro até a metade do card e o título em claro,
+    foi considerada escura demais pela Talita.
   - `post-escuro.html` → `out/post-escuro.jpg`: fundo tinta chapado, com uma luz suave atrás da cena.
   - Uma primeira tentativa com o degradê na horizontal foi descartada pela Talita ("parece uma mancha"): a
     faixa de meio-tom atravessava o notebook.
-  - Nas duas, o marca-texto do "PILHA?" é mais alto, para a letra não sumir no escuro.
-  - **Grafismo**: nas duas, uma grade de planilha bem sutil atrás do título (células de 124×58 px), que se
+  - Na versão toda escura, o marca-texto do "PILHA?" é mais alto, para a letra não sumir no escuro.
+  - **Grafismo** (na versão toda escura): uma grade de planilha bem sutil atrás do título (células de 124×58 px), que se
     desfaz ao chegar na cena. À direita do título, valores apagados em monoespaçada e uma célula ativa em lima
     com `#REF!`, o erro clássico de planilha. Na versão escura, a luz atrás do notebook é lima.
 

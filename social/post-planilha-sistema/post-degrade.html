@@ -1,54 +1,42 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<title>NEXA · A planilha da sua empresa já virou pilha? (post, variação com degradê vertical)</title>
+<title>NEXA · A planilha da sua empresa já virou pilha? (post de transição: branco com topo escuro)</title>
 <link rel="stylesheet" href="inter.css">
 <style>
-/* Variação do post.html para a transição do grid do claro para o escuro: fundo tinta em cima, onde fica o
-   título (em claro), abrindo na vertical para o osso embaixo, onde a cena assenta como na versão clara.
-   A cena é a mesma, recortada do fundo branco (img/cena-recorte.webp, feita por recortar.py). Uma primeira
-   tentativa com o degradê na horizontal foi descartada: atravessava o notebook e parecia mancha. */
+/* Variação do post.html para a transição do grid: o post continua BRANCO, como os dois vizinhos da fileira,
+   e ganha só uma faixa escura no topo (onde fica o logo, em claro), que se desfaz antes do título. No grid
+   os posts novos entram por cima, então o topo escuro anuncia a sequência seguinte, de fundo acinzentado.
+   A faixa leva uma grade de planilha bem sutil. Título e cena descem um pouco e a cena fica 7% menor. */
 @font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
-.slide{width:1080px;height:1440px;position:relative;overflow:hidden;color:#f3f4ee;
-  background:linear-gradient(180deg,#10120e 0,#10120e 44%,#141612 46.5%,#21231f 49.0%,#333531 51.5%,#4b4d48 54.0%,#656762 56.5%,#82837e 59.0%,#9e9f9a 61.5%,#b8b9b4 64.0%,#d0d1cb 66.5%,#e2e3dd 69.0%,#eff0ea 71.5%,#f3f4ee 74%)}
-/* grafismo: grade de planilha atrás do título, que se desfaz ao chegar na cena; uma célula ativa com erro */
-@font-face{font-family:'Mono';src:url(fonts/JetBrainsMono-Regular.ttf)}
-.grade{left:0;top:0;width:1080px;height:760px;pointer-events:none;
-  background-image:linear-gradient(rgba(243,244,238,.085) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(243,244,238,.085) 1.5px,transparent 1.5px);
-  background-size:124px 58px;background-position:72px 4px;
-  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55) 0,#000 16%,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.55) 0,#000 16%,#000 50%,transparent 100%)}
-.cel{position:absolute;width:124px;height:58px;padding:0 13px;display:flex;align-items:center;justify-content:flex-end;font-family:'Mono';font-size:22px;letter-spacing:-.02em;color:rgba(243,244,238,.2)}
-.cel.erro{justify-content:flex-start;color:#d4f969;box-shadow:inset 0 0 0 2.5px #d4f969;background:rgba(212,249,105,.07)}
-.cel.erro::after{content:"";position:absolute;right:-5px;bottom:-5px;width:10px;height:10px;background:#d4f969;box-shadow:0 0 0 2px #10120e}
-svg.grao{left:0;top:0;width:1080px;height:1440px;mix-blend-mode:overlay;opacity:.5;pointer-events:none;z-index:5}
+.slide{width:1080px;height:1440px;position:relative;overflow:hidden;color:#10120e;
+  background:linear-gradient(180deg,#10120e 0,#10120e 92px,#151713 104px,#222420 116px,#353734 128px,#4e4f4c 140px,#6a6b69 152px,#888886 164px,#a5a6a4 176px,#c1c2c1 188px,#dadad9 200px,#ededed 212px,#fafafa 224px,#fff 236px)}
+.grade{left:0;top:0;width:1080px;height:236px;pointer-events:none;
+  background-image:linear-gradient(rgba(243,244,238,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(243,244,238,.10) 1.5px,transparent 1.5px);
+  background-size:124px 58px;background-position:72px 34px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 40%,transparent 82%);mask-image:linear-gradient(180deg,#000 0,#000 40%,transparent 82%)}
 .abs{position:absolute}
-.logo{left:72px;top:66px;height:25px}
-.h1{left:68px;top:126px;font-weight:800;font-size:112px;line-height:.98;letter-spacing:-.058em;white-space:nowrap}
-.h2{left:68px;top:346px;display:flex;align-items:center;gap:22px;font-weight:800;font-size:112px;line-height:.98;letter-spacing:-.058em;white-space:nowrap}
-.h2 i{position:relative;font-family:'Pincel';font-style:normal;font-weight:400;font-size:60px;letter-spacing:-.03em;line-height:1.5;padding:0 28px 0 22px;transform:rotate(-2.5deg) translateY(8px);-webkit-text-stroke:1.2px #10120e;color:#10120e;z-index:1}
-.h2 i::before{content:"";position:absolute;left:0;right:0;top:3px;bottom:-5px;background:#d4f969;border-radius:10px 16px 12px 18px;transform:skewX(-7deg);z-index:-1}
-.sub{left:72px;top:492px;width:650px;font-weight:400;font-size:34px;line-height:1.28;letter-spacing:-.022em;color:rgba(243,244,238,.76)}
-.sub b{font-weight:600;color:#f3f4ee}
+.logo{left:72px;top:40px;height:25px}
+.h1{left:68px;top:226px;font-weight:800;font-size:106px;line-height:.98;letter-spacing:-.058em;white-space:nowrap}
+.h2{left:68px;top:434px;display:flex;align-items:center;gap:21px;font-weight:800;font-size:106px;line-height:.98;letter-spacing:-.058em;white-space:nowrap}
+.h2 i{position:relative;font-family:'Pincel';font-style:normal;font-weight:400;font-size:57px;letter-spacing:-.03em;line-height:1.5;padding:0 27px 0 21px;transform:rotate(-2.5deg) translateY(8px);-webkit-text-stroke:1.2px #10120e;z-index:1}
+.h2 i::before{content:"";position:absolute;left:0;right:0;top:17px;bottom:12px;background:#d4f969;border-radius:10px 16px 12px 18px;transform:skewX(-7deg);z-index:-1}
+.sub{left:72px;top:572px;width:700px;font-weight:400;font-size:34px;line-height:1.28;letter-spacing:-.022em;color:#2b2e25}
+.sub b{font-weight:600;color:#10120e}
 svg.seta{left:0;top:0;width:1080px;height:1440px;z-index:3}
-.cena{left:-292px;top:622px;width:1500px}
+.cena{left:-272px;top:686px;width:1400px}
 </style></head><body>
 <div class="slide">
-  <div class="abs grade">
-    <span class="cel" style="left:816px;top:120px">12.480</span><span class="cel" style="left:940px;top:120px">8.900</span>
-    <span class="cel erro" style="left:816px;top:178px">#REF!</span><span class="cel" style="left:940px;top:178px">21.300</span>
-    <span class="cel" style="left:816px;top:236px">4.750</span><span class="cel" style="left:940px;top:236px">#N/D</span>
-    <span class="cel" style="left:816px;top:294px">6.120</span><span class="cel" style="left:940px;top:294px">3.480</span>
-  </div>
+  <div class="abs grade"></div>
   <img class="abs logo" src="img/nexa-claro.svg" alt="NEXA">
   <div class="abs h1">A planilha da<br>sua empresa</div>
   <div class="abs h2">já virou<i>PILHA?</i></div>
   <div class="abs sub">A NEXA desenvolve o ERP ou o sistema que a sua empresa precisa, <b>feito pro seu processo.</b></div>
-  <img class="abs cena" src="img/cena-recorte.webp" alt="">
-  <svg class="abs seta" viewBox="0 0 1080 1440" fill="none" stroke="#f3f4ee" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <img class="abs cena" src="img/cena.jpg" alt="">
+  <svg class="abs seta" viewBox="0 0 1080 1440" fill="none" stroke="#10120e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
     <defs><filter id="lapis" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter></defs>
-    <g filter="url(#lapis)"><path d="M412 706C470 668 546 676 592 736C602 750 608 766 612 782"/><path d="M578 764L614 788L630 748"/></g>
+    <g filter="url(#lapis)" transform="translate(-272 686) scale(.9333) translate(292 -606)"><path d="M392 680C460 634 544 646 592 720C602 736 608 752 612 768"/><path d="M578 750L614 774L630 734"/></g>
   </svg>
-  <svg class="abs grao" viewBox="0 0 1080 1440"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="1.6 0 0 0 -.3  1.6 0 0 0 -.3  1.6 0 0 0 -.3  0 0 0 .22 0"/></filter><rect width="1080" height="1440" filter="url(#gr)"/></svg>
 </div>
 <script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>
 </body></html>
