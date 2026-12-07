@@ -8,19 +8,22 @@
    Dado de apoio da IDC, "2024 Business Opportunity of AI" (nov/2024, mais de 4 mil líderes, estudo
    encomendado pela Microsoft): retorno médio de 3,7× por dólar investido em IA generativa. Conferido no blog
    oficial da Microsoft.
+   Névoa em SVG (feTurbulence) subindo dos penhascos até perto do selo, por cima da foto e por baixo do
+   texto, e um arco pontilhado de "Sua empresa" até "Resultado", para o meio do post não ficar vazio.
    Histórico: MIT 95% (contra uma fábrica de software), robô de lata (infantil), gráfico de colunas (chapado)
    e curva (01-retorno-3-7x.html, guardada) vieram antes.
    Fundo: degradê lateral que continua o do post da planilha (borda direita #d0d1ca, igual à borda esquerda
    dele) e escurece um passo até a esquerda (#bfc0b9). */
 .slide{background:linear-gradient(90deg,#bfc0b9 0,#d0d1ca 100%)}
 .logo{left:50%;transform:translateX(-50%);top:84px;height:27px}
-.topo{left:0;right:0;top:262px;text-align:center}
+.topo{z-index:3;left:0;right:0;top:262px;text-align:center}
 .h{position:relative;font-size:118px;letter-spacing:-.06em}
 .h i{font-size:.6em}
 .h2{margin-top:26px;font-weight:400;font-size:66px;line-height:1.08;letter-spacing:-.045em;color:#10120e}
 .dado{display:inline-flex;align-items:center;gap:14px;margin-top:40px;padding:12px 24px 13px 14px;border-radius:999px;border:1.5px solid rgba(16,18,14,.22);background:rgba(243,244,238,.42);font-size:25px;letter-spacing:-.02em;color:#2b2e25}
 .dado b{display:inline-block;padding:6px 13px 7px;border-radius:999px;background:#10120e;color:#d4f969;font-weight:700;letter-spacing:-.03em}
 .foto{left:-68px;top:760px;width:1216px;mix-blend-mode:multiply}
+.nevoa{left:0;top:0;width:1080px;height:1440px;pointer-events:none}
 .rot{font-weight:600;font-size:24px;letter-spacing:-.02em;color:#10120e;text-align:center;white-space:nowrap}
 .rot::after{content:"";display:block;width:1.5px;height:52px;margin:12px auto 0;background:#10120e}
 .rot span{display:block;width:9px;height:9px;margin:-4px auto 0;border-radius:50%;background:#10120e;position:absolute;left:50%;transform:translateX(-50%);bottom:-5px}
@@ -43,6 +46,25 @@
     <div class="dado"><b>3,7×</b>de retorno médio por real investido em IA generativa</div>
   </div>
   <img class="abs foto" src="img/penhascos.jpg" alt="">
+  <svg class="abs nevoa" viewBox="0 0 1080 1440">
+    <defs>
+      <filter id="nv" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".0026 .0085" numOctaves="4" seed="11"/>
+        <feColorMatrix values="0 0 0 0 .97  0 0 0 0 .975  0 0 0 0 .96  1.9 0 0 0 -.62"/>
+        <feGaussianBlur stdDeviation="6"/>
+      </filter>
+      <filter id="nv2" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".0016 .006" numOctaves="3" seed="4"/>
+        <feColorMatrix values="0 0 0 0 .96  0 0 0 0 .965  0 0 0 0 .95  1.6 0 0 0 -.5"/>
+        <feGaussianBlur stdDeviation="14"/>
+      </filter>
+      <linearGradient id="nvg" x1="0" y1="0" x2="0" y2="1"><stop offset=".16" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset=".72" stop-color="#fff" stop-opacity=".9"/><stop offset=".86" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient>
+      <mask id="nvm"><rect width="1080" height="1440" fill="url(#nvg)"/></mask>
+    </defs>
+    <g mask="url(#nvm)"><rect width="1080" height="1440" filter="url(#nv2)" opacity=".9"/><rect width="1080" height="1440" filter="url(#nv)" opacity=".75"/></g>
+    <path d="M198 912C370 680 800 700 940 920" stroke="#10120e" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round" fill="none" opacity=".5"/>
+    <path d="M938.5 902.1L940 920 923.7 912.4" stroke="#10120e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".5"/>
+  </svg>
   <div class="abs rot a">Sua empresa</div>
   <div class="abs rot b">Resultado</div>
   <div class="abs ponte">
