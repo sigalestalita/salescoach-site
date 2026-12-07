@@ -3,13 +3,15 @@
 Três posts 3:4 que fazem a passagem do grid claro para o escuro. Ordem de publicação: 1, 2, 3 (no grid, o 3
 fica à esquerda e o 1 à direita).
 
-## 1 · 95% das empresas ainda não viram retorno da IA
+## 1 · 95% dos pilotos de IA travam
 
-95% das empresas ainda não viram retorno da IA generativa.
+95% dos pilotos de IA travam. Quem acerta não faz sozinho.
 
-O número é do MIT (The GenAI Divide, 2025): 95% das organizações pesquisadas não viram retorno mensurável. E o motivo quase nunca é a tecnologia. É comprar a ferramenta antes de entender o processo.
+O número é do MIT (The GenAI Divide, 2025): a grande maioria dos pilotos de IA generativa nas empresas para sem impacto mensurável no resultado. E o estudo diz por quê: o problema não é a qualidade da IA, é ferramenta genérica que não aprende nem se adapta ao processo da empresa.
 
-IA dá retorno quando entra num trabalho que já existe, com começo, meio e fim. Por isso a gente começa pelo diagnóstico: onde a IA resolve um problema real e onde não vale a pena.
+A outra metade do dado é a que interessa. Comprar de fornecedor especializado ou construir em parceria dá certo em cerca de 67% dos casos. Feito em casa, um terço disso.
+
+É assim que a gente trabalha: entende o processo, constrói a solução e coloca em uso.
 
 🔗 Agende uma conversa pelo link na bio.
 

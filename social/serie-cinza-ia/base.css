@@ -1,5 +1,7 @@
 /* Série de 3 posts 3:4 (1080×1440) em fundo cinza: a fileira que faz a passagem do grid claro para o escuro.
-   Cinza de fundo: #c6c7c0. Tinta #10120e, lima #d4f969. Inter Tight + pincel (Rock Salt). */
+   O fundo é um degradê lateral encadeado: a borda direita de cada post tem o tom da borda esquerda do
+   anterior (planilha #d0d1ca → post 1 #bfc0b9 → post 2 #adaea7 → post 3 preto), porque cada post novo
+   entra no grid à esquerda do anterior. Tinta #10120e, lima #d4f969. Inter Tight + pincel (Rock Salt). */
 @font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
 @font-face{font-family:'Mono';src:url(fonts/JetBrainsMono-Regular.ttf)}
 @font-face{font-family:'Inter';font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
