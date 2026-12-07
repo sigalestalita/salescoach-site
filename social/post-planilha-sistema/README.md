@@ -24,12 +24,13 @@ Releitura de um post que a Talita trouxe pronto, em 3:4 (1080×1440). O que mudo
 
 - **Variações para a transição do grid do claro para o escuro**, com a mesma cena recortada do fundo branco
   (`img/cena-recorte.webp`, por `recortar.py`) e título, logo e seta em claro:
-  - `post-degrade.html` → `out/post-degrade.jpg`: **o post de transição**. Continua branco, como os dois
-    vizinhos da fileira (o dos 40% e o do Muse), e ganha só uma faixa escura no topo, com o logo em claro e
-    uma grade de planilha sutil, que se desfaz antes do título. No grid os posts novos entram por cima, então
-    o topo escuro anuncia a sequência seguinte, de fundo acinzentado. Usa a cena normal (`img/cena.jpg`), 7%
-    menor, e o título em tinta. Uma versão anterior, com o escuro até a metade do card e o título em claro,
-    foi considerada escura demais pela Talita.
+  - `post-degrade.html` → `out/post-degrade.jpg`: **o post de transição**. Continua claro, como os dois
+    vizinhos da fileira (o dos 40% e o do Muse), com o mesmo layout do `post.html` e o título em tinta. O
+    topo ganha um cinza bem suave, que se desfaz até o branco sem borda marcada, e a grade de planilha atrás
+    do título (linhas de células, valores apagados e uma célula ativa em lima com `#REF!`), que some ao chegar
+    na cena. Usa a cena recortada, para o fundo branco da foto não marcar uma linha sobre a grade.
+    Tentativas descartadas pela Talita: escuro até a metade do card ("escuro demais") e uma faixa preta só no
+    topo ("muito marcado"). O que ela aprovou desde o início foi a grade de planilha.
   - `post-escuro.html` → `out/post-escuro.jpg`: fundo tinta chapado, com uma luz suave atrás da cena.
   - Uma primeira tentativa com o degradê na horizontal foi descartada pela Talita ("parece uma mancha"): a
     faixa de meio-tom atravessava o notebook.
