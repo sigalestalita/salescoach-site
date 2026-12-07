@@ -67,7 +67,7 @@ add(dict(id='nexa-o-que-fazemos', titulo='O que fazemos? (post fixado)', produto
 add(dict(id='cinza-retorno-3-7x', titulo='3,7× de retorno para cada real investido em IA generativa.', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'serie-cinza-ia', telas=[S + 'serie-cinza-ia/out/01-retorno-3-7x.jpg'], medida='3:4 · 1 tela',
          legenda=_sec('serie-cinza-ia/legendas.md', '## 1 · 3,7×'), serie='Fileira cinza',
-         nota='Primeiro da fileira cinza (passagem do grid claro para o escuro). Dado da IDC, Business Opportunity of AI (2024), estudo encomendado pela Microsoft: retorno médio de 3,7× por dólar investido em IA generativa, 10,3× nas empresas líderes. Gráfico de colunas em CSS.'))
+         nota='Primeiro da fileira cinza (passagem do grid claro para o escuro). Dado da IDC, Business Opportunity of AI (2024), estudo encomendado pela Microsoft: retorno médio de 3,7× por dólar investido em IA generativa, 10,3× nas empresas líderes. Curva de crescimento em SVG.'))
 add(dict(id='cinza-ctrl-c-ctrl-v', titulo='Seu time ainda vive de Ctrl C, Ctrl V?', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'serie-cinza-ia', telas=[S + 'serie-cinza-ia/out/02-ctrl-c-ctrl-v.jpg'], medida='3:4 · 1 tela',
          legenda=_sec('serie-cinza-ia/legendas.md', '## 2 · Seu time'), serie='Fileira cinza',

@@ -5,13 +5,13 @@ do post da planilha (`../post-planilha-sistema`). Sem Sales Coach. No grid ficam
 3, 2, 1 (o 1 é publicado primeiro).
 
 - **`01-retorno-3-7x.html`**: "3,7× de RETORNO para cada real investido em IA generativa." Número e título em
-  grotesca pesada, palavra no pincel sobre marca-texto lima e um gráfico de colunas desenhado em CSS (1
-  investido, 3,7× de retorno médio, 10,3× nas empresas líderes; as colunas são pilhas de blocos iguais, na
-  proporção real). Dado da IDC, "2024 Business Opportunity of AI" (nov/2024, mais de 4 mil líderes, estudo
+  grotesca pesada, palavra no pincel sobre marca-texto lima e uma curva de crescimento em SVG que
+  passa por 1 (investido), 3,7× (retorno médio) e 10,3× (empresas líderes), na escala real, com área em lima,
+  malha de pontos, anéis em volta do ponto mais alto e uma seta tracejada de projeção. Dado da IDC, "2024 Business Opportunity of AI" (nov/2024, mais de 4 mil líderes, estudo
   encomendado pela Microsoft), conferido no blog oficial da Microsoft; o original é por dólar investido.
   Histórico: as versões anteriores usavam o dado do MIT (95% dos pilotos de IA travam), que a Talita achou
   ruim para uma fábrica de software, e um robô de lata gerado, que ela achou infantil para falar com
-  empresa séria. Dados da PwC foram cogitados e descartados por não ter sido possível conferir a fonte.
+  empresa séria; o gráfico de colunas seguinte ela achou chapado. Dados da PwC foram cogitados e descartados por não ter sido possível conferir a fonte.
 - **`02-ctrl-c-ctrl-v.html`**: "Seu time ainda vive de [Ctrl][C] [Ctrl][V]?" Estética dos posts fixados
   (`../nexa-quem-somos`): papel granulado, letra de giz, setas a lápis e as teclas em lima (a mesma foto,
   `img/tecla.webp`, com as letras por cima).
