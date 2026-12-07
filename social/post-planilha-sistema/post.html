@@ -4,8 +4,8 @@
 <style>
 /* Post 3:4 (1080×1440). Releitura de um post da NEXA ("Da planilha ao seu sistema"), na linha clara da marca:
    fundo branco, foto P&B da pilha de planilhas, título inteiro no topo (grotesca pesada + pincel sobre um
-   traço de marca-texto lima) e, no lugar do notebook em perspectiva, a tela do sistema redesenhada em HTML,
-   grande e legível. Sem degradê escuro. */
+   traço de marca-texto lima) e um notebook desenhado em CSS, de frente, com a tela do sistema em HTML encaixada
+   na tampa e legível. Sem degradê escuro. */
 @font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
@@ -18,24 +18,33 @@ body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing
 .h2 i::before{content:"";position:absolute;left:0;right:0;top:20px;bottom:14px;background:#d4f969;border-radius:10px 16px 12px 18px;transform:skewX(-7deg);z-index:-1}
 .sub{left:72px;top:452px;width:700px;font-weight:400;font-size:34px;line-height:1.28;letter-spacing:-.022em;color:#2b2e25}
 .sub b{font-weight:600;color:#10120e}
-.pilha{left:-34px;bottom:-14px;height:812px;mix-blend-mode:multiply}
+.pilha{left:-66px;bottom:-6px;height:850px;mix-blend-mode:multiply}
 svg.seta{left:0;top:0;width:1080px;height:1440px;z-index:3}
-/* janela do sistema */
-.jan{right:54px;top:742px;width:610px;border-radius:30px;background:#10120e;color:#f3f4ee;padding:30px 30px 20px;z-index:2;
-  box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 50px 90px -30px rgba(16,18,14,.55),0 18px 34px -16px rgba(16,18,14,.4)}
-.jan .top{display:flex;align-items:center;gap:14px;font-weight:600;font-size:31px;letter-spacing:-.02em}
-.jan .top s{width:26px;height:26px;border-radius:8px;background:#d4f969}
-.jan .top em{margin-left:auto;font-style:normal;font-weight:400;font-size:22px;color:#a9ad9f;display:flex;align-items:center;gap:9px;letter-spacing:-.01em}
-.jan .top em::before{content:"";width:9px;height:9px;border-radius:50%;background:#d4f969;box-shadow:0 0 0 4px rgba(212,249,105,.18)}
-.fluxo{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.fluxo span{height:44px;padding:0 16px 0 12px;border-radius:22px;background:#1d201a;border:1px solid #2b2f26;display:flex;align-items:center;gap:9px;font-size:22px;color:#a9ad9f;letter-spacing:-.01em;white-space:nowrap}
+/* notebook desenhado em CSS, de frente: tampa com borda preta, tela recortada pelo raio do vidro e base de
+   alumínio. A tela é HTML dentro da tampa, então o encaixe é exato. */
+.nb{left:266px;top:838px;width:744px;z-index:2}
+.tampa{position:relative;height:478px;border-radius:26px 26px 4px 4px;padding:15px 15px 17px;background:#0a0b09;
+  box-shadow:0 0 0 2px #a9aaa5,0 0 0 3px #6f706b,inset 0 0 0 1.5px #23251f}
+.tampa::before{content:"";position:absolute;left:50%;top:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#1d2030;box-shadow:0 0 0 1px #15160f}
+.tela{position:relative;width:100%;height:100%;border-radius:11px 11px 2px 2px;overflow:hidden;background:#10120e;color:#f3f4ee;padding:24px 26px 0}
+.tela::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.07) 0,rgba(255,255,255,0) 30%);pointer-events:none}
+.base{position:relative;height:22px;margin:0 -46px;border-radius:3px 3px 18px 18px;
+  background:linear-gradient(180deg,#f1f1ee 0,#d9d9d5 22%,#bdbdb8 62%,#8f8f8a 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.25)}
+.base::before{content:"";position:absolute;left:50%;top:0;width:128px;height:9px;margin-left:-64px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#a7a7a2,#cfcfca)}
+.chao{position:absolute;left:-70px;right:-70px;top:496px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(16,18,14,.34),rgba(16,18,14,0));filter:blur(6px);z-index:-1}
+.tela .top{display:flex;align-items:center;gap:12px;font-weight:600;font-size:28px;letter-spacing:-.02em}
+.tela .top s{width:23px;height:23px;border-radius:7px;background:#d4f969}
+.tela .top em{margin-left:auto;font-style:normal;font-weight:400;font-size:21px;color:#a9ad9f;display:flex;align-items:center;gap:9px;letter-spacing:-.01em}
+.tela .top em::before{content:"";width:9px;height:9px;border-radius:50%;background:#d4f969;box-shadow:0 0 0 4px rgba(212,249,105,.18)}
+.fluxo{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.fluxo span{height:38px;padding:0 13px 0 10px;border-radius:19px;background:#1d201a;border:1px solid #2b2f26;display:flex;align-items:center;gap:7px;font-size:21px;color:#a9ad9f;letter-spacing:-.022em;white-space:nowrap}
 .fluxo b{font-weight:600;color:#f3f4ee}
-.fluxo span::before{content:"";width:20px;height:20px;border-radius:50%;background:#d4f969 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.500 10.400l3 3 6-6.600' fill='none' stroke='%2310120e' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover}
-.tab{margin-top:22px;border-radius:20px;background:#171a14;border:1px solid #262a21;padding:6px 22px}
-.lin{display:flex;align-items:center;height:68px;font-size:27px;letter-spacing:-.02em}
+.fluxo span::before{content:"";width:18px;height:18px;border-radius:50%;background:#d4f969 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.500 10.400l3 3 6-6.600' fill='none' stroke='%2310120e' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover}
+.tab{margin-top:16px;border-radius:17px;background:#171a14;border:1px solid #262a21;padding:2px 20px}
+.lin{display:flex;align-items:center;height:59px;font-size:25px;letter-spacing:-.02em}
 .lin+.lin{border-top:1px solid #262a21}
-.lin u{text-decoration:none;width:96px;color:#8d9184;font-size:23px;font-variant-numeric:tabular-nums}
-.lin q{quotes:none;margin-left:auto;height:38px;padding:0 15px;border-radius:19px;display:flex;align-items:center;font-weight:600;font-size:22px;letter-spacing:-.01em;background:#262a21;color:#d7dacd}
+.lin u{text-decoration:none;width:90px;color:#8d9184;font-size:22px;font-variant-numeric:tabular-nums}
+.lin q{quotes:none;margin-left:auto;height:35px;padding:0 14px;border-radius:18px;display:flex;align-items:center;font-weight:600;font-size:21px;letter-spacing:-.01em;background:#262a21;color:#d7dacd}
 .lin q.ok{background:#d4f969;color:#10120e}
 </style></head><body>
 <div class="slide">
@@ -46,17 +55,20 @@ svg.seta{left:0;top:0;width:1080px;height:1440px;z-index:3}
   <img class="abs pilha" src="img/pilha.jpg" alt="">
   <svg class="abs seta" viewBox="0 0 1080 1440" fill="none" stroke="#10120e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
     <defs><filter id="lapis" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter></defs>
-    <g filter="url(#lapis)"><path d="M272 676C318 636 380 632 432 672C448 685 460 700 468 716"/><path d="M434 706L470 720L474 682"/></g>
+    <g filter="url(#lapis)"><path d="M300 640C372 596 470 612 536 690C558 716 574 748 584 784"/><path d="M548 770L586 792L598 750"/></g>
   </svg>
-  <div class="abs jan">
-    <div class="top"><s></s>Operação<em>Atualizado agora</em></div>
-    <div class="fluxo"><span><b>CRM</b> venda fechada</span><span><b>ERP</b> pedido criado</span><span><b>WhatsApp</b> cliente avisado</span></div>
-    <div class="tab">
-      <div class="lin"><u>#2048</u>Verde Alimentos<q class="ok">Faturado</q></div>
-      <div class="lin"><u>#2047</u>Casa Aurora<q>Em produção</q></div>
-      <div class="lin"><u>#2046</u>Distribuidora Sul<q class="ok">Entregue</q></div>
-      <div class="lin"><u>#2045</u>Studio Lume<q>Novo</q></div>
-    </div>
+  <div class="abs nb">
+    <div class="tampa"><div class="tela">
+      <div class="top"><s></s>Operação<em>Atualizado agora</em></div>
+      <div class="fluxo"><span><b>CRM</b> venda fechada</span><span><b>ERP</b> pedido criado</span><span><b>WhatsApp</b> cliente avisado</span></div>
+      <div class="tab">
+        <div class="lin"><u>#2048</u>Verde Alimentos<q class="ok">Faturado</q></div>
+        <div class="lin"><u>#2047</u>Casa Aurora<q>Em produção</q></div>
+        <div class="lin"><u>#2046</u>Distribuidora Sul<q class="ok">Entregue</q></div>
+        <div class="lin"><u>#2045</u>Studio Lume<q>Novo</q></div>
+      </div>
+    </div></div>
+    <div class="base"></div><div class="chao"></div>
   </div>
 </div>
 <script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>

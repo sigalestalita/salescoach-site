@@ -67,7 +67,7 @@ add(dict(id='nexa-o-que-fazemos', titulo='O que fazemos? (post fixado)', produto
 add(dict(id='planilha-sistema', titulo='Da planilha ao seu sistema', produto='nexa', editoria='Comercial', formato='Post',
          pasta=S + 'post-planilha-sistema', telas=[S + 'post-planilha-sistema/out/post.jpg'], medida='3:4 · 1 tela',
          legenda=_sec('post-planilha-sistema/legenda.md', '## Instagram'), serie='Fábrica de soluções',
-         nota='Releitura de um post trazido pronto: sem o degradê preto, título inteiro no topo e a tela do sistema redesenhada em HTML, grande e legível. A legenda é uma sugestão.'))
+         nota='Releitura de um post trazido pronto: sem o degradê preto, título inteiro no topo e um notebook desenhado de frente, com a tela do sistema encaixada e legível. A legenda é uma sugestão.'))
 add(dict(id='2020-2026', titulo='2020 e 2026: as ferramentas que mudaram tudo', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'post-2020-2026', telas=[S + 'post-2020-2026/out/post.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-2020-2026/legenda.md', '## Instagram'), serie='Fábrica de soluções',
