@@ -35,10 +35,11 @@ peça ter profundidade não é a foto, é a **ordem das camadas**:
 5. **Moldura mínima**: logo da NEXA no canto superior esquerdo com "Fábrica de soluções"
    embaixo, na largura exata do logo (letter-spacing calculado); título; texto de 2 a 3
    linhas centralizado. Sem @, hashtag, pílulas, seta ou rodapé de contato.
-6. **Fundo com movimento, nunca chapado**: linhas de fluxo finas em leque (tinta com
-   opacidade de 12 a 22%, uma em cada 11 em osso), faixas de tom em onda entre elas, um
-   brilho claro atrás do objeto e granulado leve. Um véu da cor do fundo atrás do texto
-   corrido para manter a leitura.
+6. **Fundo com profundidade, nunca chapado, mas sempre sóbrio**: grade técnica fina
+   (células de 54 px, tinta a ~13%) que some nas bordas, névoa clara (feTurbulence) em
+   faixa horizontal, brilho atrás do objeto, 2 ou 3 arcos pontilhados finos em volta dele,
+   vinheta leve nas bordas e granulado de papel. Evite linhas em leque, ondas e faixas
+   coloridas: parecem papel de parede genérico e saem da estética premium da NEXA.
 7. **Legibilidade antes da profundidade**: o objeto entrelaça com a palavra clara e
    grande; a linha escura que fecha o título fica sobre fundo liso (tinta sobre metal
    escuro some).

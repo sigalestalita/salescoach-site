@@ -21,7 +21,7 @@ body { background: #222; }
 .logo { left: 64px; top: 64px; width: 176px; }
 .tag { left: 64px; top: 108px; font: 600 12.5px/1 'Inter Tight'; text-transform: uppercase; white-space: nowrap; }
 
-/* grafismo de fundo: linhas de fluxo em tinta e osso, com granulado */
+/* fundo premium: grade fina, névoa, brilho, arcos pontilhados, vinheta e granulado */
 .fundo { left: 0; top: 0; width: 1080px; height: 1350px; }
 
 /* título em três camadas de profundidade */
@@ -42,17 +42,35 @@ body { background: #222; }
 </head>
 <body>
 <div class="card" id="post">
-  <svg class="abs fundo" id="fundo" viewBox="0 0 1080 1350" aria-hidden="true">
+  <svg class="abs fundo" viewBox="0 0 1080 1350" aria-hidden="true">
     <defs>
-      <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .06  0 0 0 0 .07  0 0 0 0 .05  0 0 0 .55 0"/></filter>
-      <radialGradient id="brilho" cx="66%" cy="38%" r="42%"><stop offset="0" stop-color="#f6f8ee" stop-opacity=".55"/><stop offset="1" stop-color="#f6f8ee" stop-opacity="0"/></radialGradient>
+      <!-- grade técnica fina, que some nas bordas -->
+      <pattern id="grade" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="#10120e" stroke-opacity=".13" stroke-width="1"/></pattern>
+      <radialGradient id="someGrade" cx="62%" cy="44%" r="58%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <mask id="mGrade"><rect width="1080" height="1350" fill="url(#someGrade)"/></mask>
+      <!-- névoa clara, larga e horizontal -->
+      <filter id="nevoa" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".0022 .006" numOctaves="4" seed="11"/>
+        <feColorMatrix values="0 0 0 0 .97  0 0 0 0 .99  0 0 0 0 .93  0 0 0 1.5 -.62"/>
+        <feGaussianBlur stdDeviation="6"/>
+      </filter>
+      <linearGradient id="someNevoa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".9"/><stop offset=".8" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="mNevoa"><rect width="1080" height="1350" fill="url(#someNevoa)"/></mask>
+      <radialGradient id="brilho" cx="66%" cy="40%" r="40%"><stop offset="0" stop-color="#f6f8ee" stop-opacity=".6"/><stop offset="1" stop-color="#f6f8ee" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vinheta" cx="55%" cy="45%" r="75%"><stop offset=".6" stop-color="#7fa60c" stop-opacity="0"/><stop offset="1" stop-color="#7fa60c" stop-opacity=".35"/></radialGradient>
+      <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .06  0 0 0 0 .07  0 0 0 0 .05  0 0 0 .5 0"/></filter>
     </defs>
+    <rect width="1080" height="1350" fill="url(#grade)" mask="url(#mGrade)"/>
     <rect width="1080" height="1350" fill="url(#brilho)"/>
-    <g id="faixas"></g>
-    <g id="linhas" fill="none"></g>
-    <radialGradient id="veu" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#bfe83a" stop-opacity=".92"/><stop offset=".7" stop-color="#bfe83a" stop-opacity=".55"/><stop offset="1" stop-color="#bfe83a" stop-opacity="0"/></radialGradient>
-    <ellipse cx="540" cy="1130" rx="560" ry="150" fill="url(#veu)"/>
-    <rect width="1080" height="1350" filter="url(#grao)" opacity=".18"/>
+    <rect width="1080" height="1350" filter="url(#nevoa)" mask="url(#mNevoa)" opacity=".75"/>
+    <!-- arcos pontilhados em volta do cadeado, como uma varredura -->
+    <g fill="none" stroke="#10120e" stroke-linecap="round" stroke-dasharray="1.5 11">
+      <circle cx="704" cy="560" r="330" stroke-opacity=".38" stroke-width="2"/>
+      <circle cx="704" cy="560" r="470" stroke-opacity=".24" stroke-width="2"/>
+      <circle cx="704" cy="560" r="620" stroke-opacity=".14" stroke-width="2"/>
+    </g>
+    <rect width="1080" height="1350" fill="url(#vinheta)"/>
+    <rect width="1080" height="1350" filter="url(#grao)" opacity=".16"/>
   </svg>
   <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA">
   <div class="abs tag">Fábrica de soluções</div>
@@ -67,35 +85,6 @@ body { background: #222; }
 
 </div>
 <script>
-// Linhas de fluxo: ondas que nascem no canto inferior esquerdo e se abrem em leque
-// atrás do cadeado. Determinístico (sem Math.random), para o render sair sempre igual.
-(() => {
-  const ns = 'http://www.w3.org/2000/svg';
-  const onda = (i, x) => { const t = x / 1080;
-    return 1500 - i * 30 - t * (520 + i * 9) + 70 * Math.sin(t * 5.2 + i * 0.21) + 34 * Math.sin(t * 11.5 - i * 0.37); };
-  // faixas de tom: entre algumas linhas, um preenchimento mais escuro ou mais claro, em onda
-  const f = document.getElementById('faixas');
-  [[3, 9, '#9fca14', .55], [14, 19, '#eefcbf', .35], [24, 31, '#9fca14', .45], [36, 40, '#eefcbf', .3]].forEach(([a, b, cor, op]) => {
-    let ida = '', volta = '';
-    for (let x = -60; x <= 1140; x += 12) ida += (x === -60 ? 'M' : 'L') + x + ' ' + onda(a, x).toFixed(1);
-    for (let x = 1140; x >= -60; x -= 12) volta += 'L' + x + ' ' + onda(b, x).toFixed(1);
-    const p = document.createElementNS(ns, 'path');
-    p.setAttribute('d', ida + volta + 'Z'); p.setAttribute('fill', cor); p.setAttribute('fill-opacity', op);
-    f.appendChild(p);
-  });
-  const g = document.getElementById('linhas');
-  for (let i = 0; i < 44; i++) {
-    let d = '';
-    for (let x = -60; x <= 1140; x += 12) d += (x === -60 ? 'M' : 'L') + x + ' ' + onda(i, x).toFixed(1);
-    const p = document.createElementNS(ns, 'path');
-    p.setAttribute('d', d);
-    const destaque = i % 11 === 4;
-    p.setAttribute('stroke', destaque ? '#f6f8ee' : '#10120e');
-    p.setAttribute('stroke-opacity', destaque ? '.7' : (0.12 + 0.1 * Math.sin(i * 0.35) ** 2).toFixed(3));
-    p.setAttribute('stroke-width', destaque ? '1.8' : '1.4');
-    g.appendChild(p);
-  }
-})();
 document.fonts.ready.then(() => {
   // "Fábrica de soluções" com a largura exata do logo
   const tag = document.querySelector('.tag'), logo = document.querySelector('.logo');
