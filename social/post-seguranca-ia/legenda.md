@@ -7,17 +7,25 @@ investir em sistemas feitos com IA por causa de segurança.
 
 Quem invadiu foi a IA?
 
-Os maiores vazamentos dos últimos anos não vieram de sistemas feitos com IA. Vieram de
-sistemas escritos à mão, por times inteiros de programadores, em empresas que juravam ter
-o código mais seguro do mercado.
+C&M Software, a empresa por trás do ataque ao Pix em 2025. Marks & Spencer. Jaguar Land
+Rover, com a produção parada por semanas. Qantas. Ticketmaster. AT&T. Change Healthcare.
+Carnival. Medtronic.
 
-Segurança nunca dependeu de quem digita o código. Depende do método: isolar os dados de
-cada cliente, criptografar o que é sensível, controlar quem acessa o quê e revisar antes
-de colocar no ar.
+Nenhuma dessas invasões teve a ver com sistema feito com IA. São empresas gigantes, com
+times inteiros de programadores e anos de código escrito à mão. E foram invadidas por
+credencial vendida, ligação de engenharia social, fornecedor sem controle de acesso.
 
-É assim que a fábrica de soluções da NEXA constrói cada sistema, com IA acelerando o
-trabalho e método garantindo a segurança.
+Então a pergunta certa não é "esse sistema foi feito com IA ou não?". É: qual é o método?
+- Os dados de cada cliente ficam isolados?
+- O que é sensível está criptografado?
+- Quem acessa o quê está controlado e registrado?
+- Alguém revisa antes de colocar no ar?
+
+Segurança nunca dependeu de quem, ou do que, digita o código. Depende do método.
+
+É assim que a fábrica de soluções da NEXA constrói cada sistema: IA para acelerar,
+método para proteger.
 
 Tem um sistema para tirar do papel? Fale com a gente pelo link da bio.
 
-#fabricadesolucoes #inteligenciaartificial #segurancadainformacao #nocode #lowcode #nexa
+#fabricadesolucoes #inteligenciaartificial #segurancadainformacao #ciberseguranca #nocode #lowcode #nexa
