@@ -32,6 +32,13 @@ peça ter profundidade não é a foto, é a **ordem das camadas**:
    suave (`drop-shadow`) para destacar do fundo sem sair da paleta.
 4. **Um tom só**: fundo em degradê da mesma cor, título em tinta + branco/osso,
    destaque do texto corrido em branco. Sem caixas, sem ícones extras.
-5. **Moldura mínima**: logo da NEXA no canto superior esquerdo, @ai.nexatech no
-   direito, hashtag vertical encostada no objeto, texto de 2 a 3 linhas centralizado,
-   pílulas "salve para depois" e seta, e uma linha de contato no rodapé.
+5. **Moldura mínima**: logo da NEXA no canto superior esquerdo com "Fábrica de soluções"
+   embaixo, na largura exata do logo (letter-spacing calculado); título; texto de 2 a 3
+   linhas centralizado. Sem @, hashtag, pílulas, seta ou rodapé de contato.
+6. **Fundo com movimento, nunca chapado**: linhas de fluxo finas em leque (tinta com
+   opacidade de 12 a 22%, uma em cada 11 em osso), faixas de tom em onda entre elas, um
+   brilho claro atrás do objeto e granulado leve. Um véu da cor do fundo atrás do texto
+   corrido para manter a leitura.
+7. **Legibilidade antes da profundidade**: o objeto entrelaça com a palavra clara e
+   grande; a linha escura que fecha o título fica sobre fundo liso (tinta sobre metal
+   escuro some).

@@ -17,9 +17,12 @@ body { background: #222; }
   font-family: 'Inter Tight', sans-serif; color: var(--tinta);
 }
 .abs { position: absolute; }
-/* topo minimalista: marca à esquerda, fábrica de soluções à direita */
+/* topo minimalista: marca com "Fábrica de soluções" embaixo, na largura exata do logo */
 .logo { left: 64px; top: 64px; width: 176px; }
-.tag { right: 64px; top: 72px; font: 600 15px/1 'Inter Tight'; letter-spacing: .24em; text-transform: uppercase; }
+.tag { left: 64px; top: 108px; font: 600 12.5px/1 'Inter Tight'; text-transform: uppercase; white-space: nowrap; }
+
+/* grafismo de fundo: linhas de fluxo em tinta e osso, com granulado */
+.fundo { left: 0; top: 0; width: 1080px; height: 1350px; }
 
 /* título em três camadas de profundidade */
 .big { font-family: 'Anton'; line-height: .84; text-transform: uppercase; white-space: nowrap; }
@@ -39,6 +42,18 @@ body { background: #222; }
 </head>
 <body>
 <div class="card" id="post">
+  <svg class="abs fundo" id="fundo" viewBox="0 0 1080 1350" aria-hidden="true">
+    <defs>
+      <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .06  0 0 0 0 .07  0 0 0 0 .05  0 0 0 .55 0"/></filter>
+      <radialGradient id="brilho" cx="66%" cy="38%" r="42%"><stop offset="0" stop-color="#f6f8ee" stop-opacity=".55"/><stop offset="1" stop-color="#f6f8ee" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1080" height="1350" fill="url(#brilho)"/>
+    <g id="faixas"></g>
+    <g id="linhas" fill="none"></g>
+    <radialGradient id="veu" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#bfe83a" stop-opacity=".92"/><stop offset=".7" stop-color="#bfe83a" stop-opacity=".55"/><stop offset="1" stop-color="#bfe83a" stop-opacity="0"/></radialGradient>
+    <ellipse cx="540" cy="1130" rx="560" ry="150" fill="url(#veu)"/>
+    <rect width="1080" height="1350" filter="url(#grao)" opacity=".18"/>
+  </svg>
   <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA">
   <div class="abs tag">Fábrica de soluções</div>
 
@@ -51,6 +66,44 @@ body { background: #222; }
   <p class="abs texto">Os maiores vazamentos dos últimos anos vieram de sistemas <b>escritos à mão</b>, por times inteiros de programadores. Segurança não depende de quem digita o código. <b>Depende do método.</b></p>
 
 </div>
-<script>document.fonts.ready.then(() => { const i = document.querySelector('.cadeado'); (i.complete ? Promise.resolve() : new Promise(r => i.onload = i.onerror = r)).then(() => document.body.dataset.ok = 1); });</script>
+<script>
+// Linhas de fluxo: ondas que nascem no canto inferior esquerdo e se abrem em leque
+// atrás do cadeado. Determinístico (sem Math.random), para o render sair sempre igual.
+(() => {
+  const ns = 'http://www.w3.org/2000/svg';
+  const onda = (i, x) => { const t = x / 1080;
+    return 1500 - i * 30 - t * (520 + i * 9) + 70 * Math.sin(t * 5.2 + i * 0.21) + 34 * Math.sin(t * 11.5 - i * 0.37); };
+  // faixas de tom: entre algumas linhas, um preenchimento mais escuro ou mais claro, em onda
+  const f = document.getElementById('faixas');
+  [[3, 9, '#9fca14', .55], [14, 19, '#eefcbf', .35], [24, 31, '#9fca14', .45], [36, 40, '#eefcbf', .3]].forEach(([a, b, cor, op]) => {
+    let ida = '', volta = '';
+    for (let x = -60; x <= 1140; x += 12) ida += (x === -60 ? 'M' : 'L') + x + ' ' + onda(a, x).toFixed(1);
+    for (let x = 1140; x >= -60; x -= 12) volta += 'L' + x + ' ' + onda(b, x).toFixed(1);
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', ida + volta + 'Z'); p.setAttribute('fill', cor); p.setAttribute('fill-opacity', op);
+    f.appendChild(p);
+  });
+  const g = document.getElementById('linhas');
+  for (let i = 0; i < 44; i++) {
+    let d = '';
+    for (let x = -60; x <= 1140; x += 12) d += (x === -60 ? 'M' : 'L') + x + ' ' + onda(i, x).toFixed(1);
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', d);
+    const destaque = i % 11 === 4;
+    p.setAttribute('stroke', destaque ? '#f6f8ee' : '#10120e');
+    p.setAttribute('stroke-opacity', destaque ? '.7' : (0.12 + 0.1 * Math.sin(i * 0.35) ** 2).toFixed(3));
+    p.setAttribute('stroke-width', destaque ? '1.8' : '1.4');
+    g.appendChild(p);
+  }
+})();
+document.fonts.ready.then(() => {
+  // "Fábrica de soluções" com a largura exata do logo
+  const tag = document.querySelector('.tag'), logo = document.querySelector('.logo');
+  const n = tag.textContent.length, alvo = logo.getBoundingClientRect().width;
+  tag.style.letterSpacing = '0px';
+  const sobra = alvo - tag.getBoundingClientRect().width;
+  tag.style.letterSpacing = (sobra / (n - 1)) + 'px';
+  tag.style.marginRight = (-sobra / (n - 1)) + 'px';
+ const i = document.querySelector('.cadeado'); (i.complete ? Promise.resolve() : new Promise(r => i.onload = i.onerror = r)).then(() => document.body.dataset.ok = 1); });</script>
 </body>
 </html>
