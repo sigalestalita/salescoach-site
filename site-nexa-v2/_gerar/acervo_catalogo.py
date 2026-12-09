@@ -71,7 +71,7 @@ add(dict(id='claude-nao-resolve', titulo='5 problemas da empresa que o Claude n�
 add(dict(id='seguranca-quem-invadiu', titulo='Quem invadiu foi a IA?', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'post-seguranca-ia', telas=[S + 'post-seguranca-ia/out/post.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-seguranca-ia/legenda.md', '## Instagram'),
-         nota='Fábrica de soluções: tira o medo de segurança em sistemas feitos com IA. Título em Anton. Cadeado arrombado recortado, em duotone tinta e lima, na frente de INVADIU com a palavra em contorno por cima; FOI A IA? sobre fundo liso. Versão minimalista: logo com Fábrica de soluções embaixo, título e texto; fundo lima com grade fina, névoa, arcos pontilhados e granulado.'))
+         nota='Fábrica de soluções: tira o medo de segurança em sistemas feitos com IA. Título em Anton. Cadeado arrombado recortado, em duotone tinta e lima, na frente de INVADIU com a palavra em contorno por cima; FOI A IA? sobre fundo liso. Versão minimalista: logo com Fábrica de soluções embaixo, título e texto; fundo lima com grade fina, névoa e granulado.'))
 add(dict(id='cinza-ponte', titulo='IA é a ponte entre a sua empresa e o resultado.', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'serie-cinza-ia', telas=[S + 'serie-cinza-ia/out/01-ponte.jpg'], medida='3:4 · 1 tela',
          legenda=_sec('serie-cinza-ia/legendas.md', '## 1 · IA é a ponte'), serie='Fileira cinza',

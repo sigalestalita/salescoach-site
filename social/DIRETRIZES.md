@@ -37,9 +37,9 @@ peça ter profundidade não é a foto, é a **ordem das camadas**:
    linhas centralizado. Sem @, hashtag, pílulas, seta ou rodapé de contato.
 6. **Fundo com profundidade, nunca chapado, mas sempre sóbrio**: grade técnica fina
    (células de 54 px, tinta a ~13%) que some nas bordas, névoa clara (feTurbulence) em
-   faixa horizontal, brilho atrás do objeto, 2 ou 3 arcos pontilhados finos em volta dele,
+   faixa horizontal, brilho atrás do objeto,
    vinheta leve nas bordas e granulado de papel. Evite linhas em leque, ondas e faixas
-   coloridas: parecem papel de parede genérico e saem da estética premium da NEXA.
+   coloridas (papel de parede genérico) e círculos ou arcos atrás do objeto.
 7. **Legibilidade antes da profundidade**: o objeto entrelaça com a palavra clara e
    grande; a linha escura que fecha o título fica sobre fundo liso (tinta sobre metal
    escuro some).
