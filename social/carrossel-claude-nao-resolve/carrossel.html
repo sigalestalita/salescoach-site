@@ -59,28 +59,7 @@ svg.grao{left:0;top:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity
 .cl-comp .plus{width:30px;height:30px;border-radius:9px;border:1px solid #e3dfd3;display:grid;place-items:center;color:#6b675c;font-size:19px;line-height:1}
 .cl-comp .mod{margin-left:auto;font-size:17px;color:#6b675c;display:flex;align-items:center;gap:4px}
 .cl-comp .env{width:32px;height:32px;border-radius:9px;background:#c96442;display:grid;place-items:center}
-/* tela de CRM (problema 04): o negócio parado depois da resposta do Claude */
-.crm{left:584px;top:640px;width:472px;z-index:2;background:#fff;border:1px solid #dcdcd4;border-radius:20px;overflow:hidden;font-family:'Inter',sans-serif;color:#1d2330;box-shadow:0 2px 4px rgba(16,18,14,.06),0 40px 70px -30px rgba(16,18,14,.45)}
-.crm-bar{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#1d2330;color:#e8ebf2;font-size:17px}
-.crm-bar i{width:26px;height:26px;border-radius:7px;background:#3a64d8;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:#fff}
-.crm-bar span{color:#9aa3b8;margin-left:auto;font-size:15px}
-.crm-in{padding:18px 18px 20px}
-.crm-h{display:flex;justify-content:space-between;align-items:flex-start}
-.crm-h b{font-size:24px;font-weight:600;letter-spacing:-.02em}
-.crm-h small{display:block;font-size:16px;color:#6b7385;margin-top:2px}
-.crm-h em{font-style:normal;font-size:21px;font-weight:600}
-.crm-et{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 0 18px}
-.crm-et span{font-size:11.5px;text-align:center;padding:7px 0;background:#eef0f5;color:#6b7385;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%)}
-.crm-et span.on{background:#3a64d8;color:#fff;font-weight:600}
-.crm-et span.ok{background:#c9d6f6;color:#2b4fb5}
-.crm-f{display:grid;grid-template-columns:128px 1fr;gap:12px 12px;align-items:center;font-size:16px;padding:16px 0;border-top:1px solid #eceef3}
-.crm-f dt{color:#6b7385}
-.crm-f dd{font-weight:500}
-.crm-f .vazio{border:1.5px dashed #d9765a;color:#c4561f;border-radius:8px;padding:6px 10px;font-weight:500;background:#fdf1ec}
-.crm-f .alerta{color:#c4561f;font-weight:600}
-.crm-at{border-top:1px solid #eceef3;padding-top:14px;font-size:16px;color:#6b7385}
-.crm-at b{display:block;color:#1d2330;font-weight:600;margin-bottom:8px;font-size:16px}
-.crm-at p{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:#f6f7fa}
+.marca-claude{right:48px;top:560px;width:330px;height:330px;z-index:0}
 /* capa */
 .capa{background:linear-gradient(90deg,#bfc0b9 0,#d0d1ca 100%)}
 .capa .pre{left:72px;top:170px;font-size:46px;font-weight:600;letter-spacing:-.03em;color:var(--mut)}
@@ -105,6 +84,7 @@ svg.grao{left:0;top:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity
   <div class="abs pre">5 problemas da empresa</div>
   <div class="abs h">que o Claude<br><i>NÃO RESOLVE</i></div>
   <div class="abs arraste"><span>→</span>Arrasta pro lado</div>
+  <svg class="abs marca-claude" viewBox="0 0 100 100" aria-hidden="true"><g fill="#d97757"><rect x="46" y="2" width="8" height="48" rx="4" transform="rotate(0 50 50)"/><rect x="46" y="2" width="8" height="48" rx="4" transform="rotate(30 50 50)"/><rect x="46" y="2" width="8" height="48" rx="4" transform="rotate(60 50 50)"/><rect x="46" y="2" width="8" height="48" rx="4" transform="rotate(90 50 50)"/><rect x="46" y="2" width="8" height="48" rx="4" transform="rotate(120 50 50)"/><rect x="46" y="2" width="8" height="48" rx="4" transform="rotate(150 50 50)"/><rect x="46" y="2" width="8" height="48" rx="4" transform="rotate(180 50 50)"/><rect x="46" y="2" width="8" height="48" rx="4" transform="rotate(210 50 50)"/><rect x="46" y="2" width="8" height="48" rx="4" transform="rotate(240 50 50)"/><rect x="46" y="2" width="8" height="48" rx="4" transform="rotate(270 50 50)"/><rect x="46" y="2" width="8" height="48" rx="4" transform="rotate(300 50 50)"/><rect x="46" y="2" width="8" height="48" rx="4" transform="rotate(330 50 50)"/></g></svg>
   <img class="abs foto" src="img/fios.jpg" alt="" style="left:0;top:470px;width:1080px;height:880px;object-fit:cover;object-position:center 20%;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 14%,#000 36%)">
   <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="g1"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="6"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .46 0 0 0 .42 -.1"/></filter><rect width="1080" height="1350" filter="url(#g1)"/></svg>
 </div>
@@ -169,15 +149,7 @@ svg.grao{left:0;top:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity
   <div class="abs num">Problema 04</div>
   <div class="abs h">Responde, mas<br>não <i>EXECUTA</i></div>
   <div class="abs txt">A resposta é boa. Mas <b>o CRM continua desatualizado</b> e ninguém agendou a demonstração.</div>
-  <div class="abs crm">
-    <div class="crm-bar"><i>C</i>Negócios<span>CRM</span></div>
-    <div class="crm-in">
-      <div class="crm-h"><div><b>Grupo Alfa</b><small>Plano anual · 40 licenças</small></div><em>R$ 48.000</em></div>
-      <div class="crm-et"><span class="ok">Qualificação</span><span class="on">Proposta</span><span>Demonstração</span><span>Fechamento</span></div>
-      <dl class="crm-f"><dt>Próximo passo</dt><dd class="vazio">Não definido</dd><dt>Demonstração</dt><dd class="vazio">Não agendada</dd><dt>Proposta</dt><dd class="vazio">Não enviada</dd><dt>Última atividade</dt><dd class="alerta">há 12 dias</dd></dl>
-      <div class="crm-at"><b>Atividades</b><p>Nenhuma atividade registrada desde a reunião.</p></div>
-    </div>
-  </div>
+  <img class="abs foto grande fade-lb" src="img/crm.jpg" alt="">
   <div class="abs cl esq">
     <div class="cl-top"><b>Resumo da reunião com Grupo Alfa</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b675c" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
     <div class="cl-body"><div class="cl-user"><span class="cl-av">MR</span><p>Resume a reunião com o Grupo Alfa?</p></div>

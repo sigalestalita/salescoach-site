@@ -5,11 +5,12 @@ P&B (gerada na ElevenLabs, gpt-image-2.5, em `img/`) entrando em `multiply`, tí
 palavra-chave no pincel sobre lima e uma janela de sessão do Claude.ai recriada em HTML em cada slide (título da
 conversa, mensagem com avatar, resposta em serifa Source Serif 4, ações e caixa "Responda ao Claude…"). Texto corrido em duas frases, terminando numa linha da NEXA
 com marca-texto lima. Uma primeira versão com ilustrações de interface e linhas em bullet foi descartada
-por parecer "IA" e blocada. Sem contadores de card. A capa mostra fios de poste emaranhados ocupando a metade de baixo, com o topo esmaecendo no fundo. Nos problemas, a
+por parecer "IA" e blocada. Sem contadores de card. A capa mostra fios de poste emaranhados ocupando a metade de baixo, com o topo esmaecendo no fundo e o asterisco
+laranja do Claude preso entre os fios (por baixo da foto, em multiply). Nos problemas, a
 janela de sessão do Claude.ai (modelo Opus 5.5) fica numa coluna à esquerda e a foto na outra, sem sobrepor, e cada
 foto mostra o que o Claude não faz: cabos soltos sem conectar (integração), uma fileira de dominós esperando alguém
-empurrar o primeiro (automação), um homem com o rosto coberto de post-its (regra na cabeça), uma tela de CRM
-recriada em HTML com o negócio parado (resposta que não vira ação) e um arquivo com o cadeado aberto (controle).
+empurrar o primeiro (automação), um homem com o rosto coberto de post-its (regra na cabeça), um notebook com o
+funil do CRM e um post-it "ATUALIZAR CRM" (resposta que não vira ação) e um arquivo com o cadeado aberto (controle).
 
 Fundo: a capa entra no grid à esquerda do post da planilha, então a borda direita dela tem o tom da borda
 esquerda dele (#d0d1ca) e escurece até #bfc0b9. Os slides internos alternam #d0d1ca e #e4e5de nas bordas,
