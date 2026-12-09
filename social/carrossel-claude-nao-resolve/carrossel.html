@@ -33,6 +33,7 @@ body{background:#888;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing
 .foto{mix-blend-mode:multiply;z-index:1}
 .col{right:0;top:560px;width:540px;height:680px;object-fit:contain;object-position:center bottom}
 .cl.esq{left:60px;top:640px;width:500px}
+.grande{right:0;top:540px;width:540px;height:720px;object-fit:cover;object-position:center top}
 .fade-v{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%)}
 .fade-b{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 84%,transparent 100%)}
 .fade-lb{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(180deg,#000 0,#000 80%,transparent 100%);-webkit-mask-composite:source-in}
@@ -62,7 +63,7 @@ svg.grao{left:0;top:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity
 .capa{background:linear-gradient(90deg,#bfc0b9 0,#d0d1ca 100%)}
 .capa .pre{left:72px;top:170px;font-size:46px;font-weight:600;letter-spacing:-.03em;color:var(--mut)}
 .capa .h{top:236px;font-size:124px}
-.arraste{left:72px;top:520px;display:flex;align-items:center;gap:14px;font-size:28px;font-weight:600;z-index:3}
+.arraste{left:72px;top:520px;z-index:5;display:flex;align-items:center;gap:14px;font-size:28px;font-weight:600;z-index:3}
 .arraste span{width:56px;height:56px;border-radius:50%;background:var(--tinta);color:var(--lima);display:grid;place-items:center;font-size:26px}
 /* cta */
 .cta .pre{left:72px;top:170px;font-size:46px;font-weight:600;letter-spacing:-.03em;color:var(--mut);line-height:1.15}
@@ -82,7 +83,7 @@ svg.grao{left:0;top:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity
   <div class="abs pre">5 problemas da empresa</div>
   <div class="abs h">que o Claude<br><i>NÃO RESOLVE</i></div>
   <div class="abs arraste"><span>→</span>Arrasta pro lado</div>
-  <img class="abs foto" src="img/fios.jpg" alt="" style="left:0;top:610px;width:1080px;height:740px;object-fit:cover;object-position:center top">
+  <img class="abs foto" src="img/fios.jpg" alt="" style="left:0;top:470px;width:1080px;height:880px;object-fit:cover;object-position:center 20%;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 14%,#000 36%)">
   <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="g1"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="6"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .46 0 0 0 .42 -.1"/></filter><rect width="1080" height="1350" filter="url(#g1)"/></svg>
 </div>
 
@@ -110,7 +111,7 @@ svg.grao{left:0;top:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity
   <div class="abs num">Problema 02</div>
   <div class="abs h">Nada roda<br><i>SOZINHO</i></div>
   <div class="abs txt">O Claude escreve quando você pede. A cobrança de amanhã <b>continua esperando alguém lembrar.</b></div>
-  <img class="abs foto col" src="img/manivela.jpg" alt="" style="width:600px;right:-20px">
+  <img class="abs foto grande fade-b" src="img/domino.jpg" alt="">
   <div class="abs cl esq">
     <div class="cl-top"><b>E-mail de cobrança de faturas</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b675c" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
     <div class="cl-body"><div class="cl-user"><span class="cl-av">MR</span><p>Escreve a cobrança das faturas vencidas?</p></div>
@@ -128,7 +129,7 @@ svg.grao{left:0;top:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity
   <div class="abs num">Problema 03</div>
   <div class="abs h">A regra mora<br>na <i>CABEÇA</i></div>
   <div class="abs txt">O Claude organiza a regra que você descrever. Mas ela <b>continua na cabeça de alguém</b>, fora do processo.</div>
-  <img class="abs foto col fade-b" src="img/postits.jpg" alt="">
+  <img class="abs foto grande fade-b" src="img/tempora.jpg" alt="">
   <div class="abs cl esq">
     <div class="cl-top"><b>Regra de desconto da empresa</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b675c" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
     <div class="cl-body"><div class="cl-user"><span class="cl-av">MR</span><p>Qual é a regra de desconto da empresa?</p></div>
@@ -146,7 +147,7 @@ svg.grao{left:0;top:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity
   <div class="abs num">Problema 04</div>
   <div class="abs h">Responde, mas<br>não <i>EXECUTA</i></div>
   <div class="abs txt">A resposta é boa. Mas <b>o CRM continua desatualizado</b> e ninguém agendou a demonstração.</div>
-  <img class="abs foto col fade-lb" src="img/aviao.jpg" alt="" style="object-position:right center">
+  <img class="abs foto grande fade-b" src="img/agenda.jpg" alt="">
   <div class="abs cl esq">
     <div class="cl-top"><b>Resumo da reunião com Grupo Alfa</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b675c" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
     <div class="cl-body"><div class="cl-user"><span class="cl-av">MR</span><p>Resume a reunião com o Grupo Alfa?</p></div>

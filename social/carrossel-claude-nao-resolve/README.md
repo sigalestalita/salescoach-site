@@ -5,11 +5,11 @@ P&B (gerada na ElevenLabs, gpt-image-2.5, em `img/`) entrando em `multiply`, tí
 palavra-chave no pincel sobre lima e uma janela de sessão do Claude.ai recriada em HTML em cada slide (título da
 conversa, mensagem com avatar, resposta em serifa Source Serif 4, ações e caixa "Responda ao Claude…"). Texto corrido em duas frases, terminando numa linha da NEXA
 com marca-texto lima. Uma primeira versão com ilustrações de interface e linhas em bullet foi descartada
-por parecer "IA" e blocada. Sem contadores de card. A capa mostra fios de poste emaranhados ocupando a metade de baixo. Nos problemas, a
+por parecer "IA" e blocada. Sem contadores de card. A capa mostra fios de poste emaranhados ocupando a metade de baixo, com o topo esmaecendo no fundo. Nos problemas, a
 janela de sessão do Claude.ai (modelo Opus 5.5) fica numa coluna à esquerda e a foto na outra, sem sobrepor, e cada
-foto mostra o que o Claude não faz: cabos soltos sem conectar (integração), uma manivela que precisa de alguém
-girando (automação), post-its colados na cabeça (regra fora do sistema), um aviãozinho de papel parado (resposta
-que não é executada) e um arquivo com o cadeado aberto (controle).
+foto mostra o que o Claude não faz: cabos soltos sem conectar (integração), uma fileira de dominós esperando alguém
+empurrar o primeiro (automação), um homem apontando para a própria têmpora (regra na cabeça), uma agenda aberta
+com a semana em branco (resposta que não vira ação) e um arquivo com o cadeado aberto (controle).
 
 Fundo: a capa entra no grid à esquerda do post da planilha, então a borda direita dela tem o tom da borda
 esquerda dele (#d0d1ca) e escurece até #bfc0b9. Os slides internos alternam #d0d1ca e #e4e5de nas bordas,
