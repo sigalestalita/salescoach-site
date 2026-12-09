@@ -2,10 +2,11 @@
 
 Refeito a partir de uma versão escura com fotos, na estética do post da planilha: fundo cinza claro, foto em
 P&B (gerada na ElevenLabs, gpt-image-2.5, em `img/`) entrando em `multiply`, título em duas linhas com a
-palavra-chave no pincel sobre lima e uma janela de conversa do Claude recriada em HTML em cada problema
-(fonte serifada Source Serif 4, em `fonts/`). Texto corrido em duas frases, terminando numa linha da NEXA
+palavra-chave no pincel sobre lima e uma janela de sessão do Claude.ai recriada em HTML em cada slide (título da
+conversa, mensagem com avatar, resposta em serifa Source Serif 4, ações e caixa "Responda ao Claude…"). Texto corrido em duas frases, terminando numa linha da NEXA
 com marca-texto lima. Uma primeira versão com ilustrações de interface e linhas em bullet foi descartada
-por parecer "IA" e blocada.
+por parecer "IA" e blocada. Sem contadores de card. O problema 01 mostra uma mesa bagunçada; a capa, uma mesa vazia
+(sem pessoas).
 
 Fundo: a capa entra no grid à esquerda do post da planilha, então a borda direita dela tem o tom da borda
 esquerda dele (#d0d1ca) e escurece até #bfc0b9. Os slides internos alternam #d0d1ca e #e4e5de nas bordas,
