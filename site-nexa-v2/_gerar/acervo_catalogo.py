@@ -68,6 +68,10 @@ add(dict(id='claude-nao-resolve', titulo='5 problemas da empresa que o Claude n�
          pasta=S + 'carrossel-claude-nao-resolve', telas=[S + 'carrossel-claude-nao-resolve/out/card-*.jpg'], medida='4:5 · 7 telas',
          legenda=_sec('carrossel-claude-nao-resolve/legenda.md', '## Instagram'),
          nota='Capa com fios de poste emaranhados. Em cada problema, uma sessão do Claude.ai recriada ao lado de uma foto P&B do que ele não faz. Capa com a borda direita no tom da borda esquerda do post da planilha. CTA com a palavra SISTEMA.'))
+add(dict(id='seguranca-sem-ia', titulo='Sem IA. Invadido mesmo assim.', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'post-seguranca-ia', telas=[S + 'post-seguranca-ia/out/post-sem-ia.jpg'], medida='4:5 · 1 tela',
+         legenda=_sec('post-seguranca-ia/legenda.md', '## Instagram (versão "Sem IA. Invadido mesmo assim.")'),
+         nota='Segunda versão do post de segurança: o foco é que sistemas feitos do jeito tradicional, sem IA, também foram invadidos. Mesmo cadeado entrelaçado com o título e registro de incidentes reais em fade.'))
 add(dict(id='seguranca-quem-invadiu', titulo='Quem invadiu foi a IA?', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'post-seguranca-ia', telas=[S + 'post-seguranca-ia/out/post.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-seguranca-ia/legenda.md', '## Instagram'),
