@@ -26,10 +26,13 @@ Tem um sistema para tirar do papel? Fale com a gente pelo link da bio.
 
 Sem IA. Invadido mesmo assim.
 
-C&M Software, Marks & Spencer, Jaguar Land Rover, Ticketmaster, AT&T. Empresas enormes,
-com times inteiros de programadores e sistemas construídos do jeito tradicional, sem IA.
-Todas foram invadidas nos últimos anos, em casos que pararam fábricas, expuseram dados de
-milhões de clientes e viraram manchete no mundo inteiro.
+JPMorgan Chase: dados de 76 milhões de famílias. Capital One: 106 milhões de clientes.
+Equifax: 147 milhões de pessoas. Yahoo: 3 bilhões de contas. Aqui no Brasil, o Banco
+Inter e o ataque ao Pix pela C&M Software.
+
+Bancos e empresas gigantes, com times inteiros de programadores e sistemas construídos
+do jeito tradicional, sem IA. Todos foram invadidos, em casos que viraram manchete no
+mundo inteiro.
 
 Programar "à moda antiga" nunca foi garantia de segurança. O que protege um sistema é o
 método: dados de cada cliente isolados, informação sensível criptografada, acesso
