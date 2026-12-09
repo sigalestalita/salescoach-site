@@ -67,7 +67,7 @@ add(dict(id='nexa-o-que-fazemos', titulo='O que fazemos? (post fixado)', produto
 add(dict(id='claude-nao-resolve', titulo='5 problemas da empresa que o Claude não resolve', produto='nexa', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-claude-nao-resolve', telas=[S + 'carrossel-claude-nao-resolve/out/card-*.jpg'], medida='4:5 · 7 telas',
          legenda=_sec('carrossel-claude-nao-resolve/legenda.md', '## Instagram'),
-         nota='Estética do post da planilha: foto P&B gerada em multiply sobre o cinza, palavra no pincel e uma janela de conversa do Claude recriada em cada problema. Capa com a borda direita no tom da borda esquerda do post da planilha. CTA com a palavra SISTEMA.'))
+         nota='Capa com fios de poste emaranhados. Em cada problema, uma sessão do Claude.ai recriada ao lado de uma foto P&B do que ele não faz. Capa com a borda direita no tom da borda esquerda do post da planilha. CTA com a palavra SISTEMA.'))
 add(dict(id='cinza-ponte', titulo='IA é a ponte entre a sua empresa e o resultado.', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'serie-cinza-ia', telas=[S + 'serie-cinza-ia/out/01-ponte.jpg'], medida='3:4 · 1 tela',
          legenda=_sec('serie-cinza-ia/legendas.md', '## 1 · IA é a ponte'), serie='Fileira cinza',
