@@ -1,0 +1,241 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>NEXA · 5 problemas da empresa que o Claude não resolve (carrossel, 7 telas)</title>
+<link rel="stylesheet" href="inter.css">
+<style>
+/* Carrossel 4:5 (1080×1350), versão clara da NEXA (diretriz de out/2026): osso, tinta, lima de destaque.
+   Refeito a partir de uma versão escura com fotos: cada problema ganhou uma ilustração de interface em
+   HTML (no lugar da foto), o texto de apoio subiu para 30 px ou mais, o título ficou sempre alinhado à
+   esquerda e o contador foi para o canto. O Claude aparece só no texto (sem o logo da Anthropic).
+   Estrutura de cada problema: rótulo, título com uma palavra no pincel, frase curta, ilustração e três
+   linhas: o que o Claude faz, o que continua faltando na empresa e o que a NEXA constrói. */
+@font-face{font-family:'Pincel';src:url(fonts/RockSalt.ttf)}
+@font-face{font-family:'Mono';src:url(fonts/JetBrainsMono-Regular.ttf)}
+@font-face{font-family:'Inter';font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
+:root{--osso:#f3f4ee;--branco:#fff;--tinta:#10120e;--mut:#5d6156;--fraco:#a3a79a;--linha:#dfe0d8;--lima:#d4f969;--oliva:#587406;--alerta:#c4561f;--alertabg:#fbe9df}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased;color:var(--tinta)}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--osso);margin:0 0 40px}
+.abs{position:absolute}
+.logo{left:72px;top:68px;height:24px}
+.cont{right:72px;top:66px;font-family:'Mono';font-size:22px;color:var(--mut);letter-spacing:.02em}
+.tag{left:72px;top:150px;display:inline-flex;align-items:center;gap:10px;font-size:24px;font-weight:600;padding:9px 18px 9px 14px;border-radius:999px;background:var(--branco);border:1.5px solid var(--linha)}
+.tag::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 5px var(--lima)}
+.h{left:68px;top:222px;font-weight:800;font-size:104px;line-height:.97;letter-spacing:-.055em;white-space:nowrap}
+.h i{position:relative;display:inline-block;font-family:'Pincel';font-style:normal;font-weight:400;font-size:.6em;letter-spacing:-.02em;line-height:1.5;padding:0 .42em 0 .34em;transform:rotate(-2.5deg);-webkit-text-stroke:1.2px var(--tinta);z-index:1;vertical-align:.06em}
+.h i::before{content:"";position:absolute;left:0;right:0;top:.14em;bottom:.04em;background:var(--lima);border-radius:10px 16px 12px 18px;transform:skewX(-7deg);z-index:-1}
+.sub{left:72px;top:486px;width:936px;font-size:36px;line-height:1.25;letter-spacing:-.025em;color:var(--mut)}
+.vis{left:72px;top:562px;width:936px;height:380px;background:var(--branco);border:1.5px solid var(--linha);border-radius:28px;overflow:hidden}
+.rows{left:72px;top:984px;width:936px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:center;font-size:30px;line-height:1.22;letter-spacing:-.02em;padding:0 4px}
+.row .k{font-size:22px;font-weight:600;padding:7px 0;border-radius:999px;text-align:center}
+.row.claude .k{background:#e6e7df;color:var(--mut)}
+.row.claude{color:var(--mut)}
+.row.falta .k{background:var(--alertabg);color:var(--alerta)}
+.row.nexa{background:var(--tinta);color:var(--osso);border-radius:22px;padding:20px 22px 20px 20px;margin-top:4px}
+.row.nexa .k{background:var(--lima);color:var(--tinta);font-weight:700}
+.row.nexa b{color:var(--lima);font-weight:700}
+svg.grao{left:0;top:0;width:1080px;height:1350px;mix-blend-mode:multiply;opacity:.3;pointer-events:none;z-index:9}
+/* peças de interface comuns */
+.ui{font-family:'Inter',sans-serif;font-size:21px;letter-spacing:-.01em}
+.card{position:absolute;background:var(--branco);border:1.5px solid var(--linha);border-radius:18px;box-shadow:0 1px 2px rgba(16,18,14,.05),0 18px 34px -20px rgba(16,18,14,.3)}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;flex:none}
+.pill{display:inline-block;font-size:17px;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.p-alerta{background:var(--alertabg);color:var(--alerta)}
+.p-ok{background:#eaf6c9;color:var(--oliva)}
+.p-cinza{background:#eeefe8;color:var(--mut)}
+.grade{background-image:radial-gradient(circle,#d9dad1 1.5px,transparent 1.6px);background-size:26px 26px}
+/* capa */
+.capa .h{top:200px;font-size:118px;line-height:.95}
+.capa .h small{display:block;font-size:46px;font-weight:600;letter-spacing:-.03em;color:var(--mut);margin-bottom:22px}
+.indice{left:72px;top:720px;width:936px;border-top:1.5px solid var(--tinta)}
+.indice li{list-style:none;display:grid;grid-template-columns:70px minmax(0,1fr) auto;align-items:center;font-size:36px;font-weight:600;letter-spacing:-.03em;padding:20px 0;border-bottom:1.5px solid var(--linha)}
+.indice li span{font-family:'Mono';font-size:22px;color:var(--mut);font-weight:400}
+.indice li em{font-style:normal;font-size:22px;color:var(--fraco);font-weight:500}
+.arraste{right:72px;bottom:64px;display:flex;align-items:center;gap:14px;font-size:28px;font-weight:600}
+.arraste i{width:64px;height:64px;border-radius:50%;background:var(--tinta);color:var(--lima);display:grid;place-items:center;font-style:normal;font-size:30px}
+.rodape-capa{left:72px;bottom:80px;font-size:26px;color:var(--mut)}
+/* cta */
+.cta .h{top:190px;font-size:96px;line-height:1}
+.cta .h small{display:block;font-size:46px;font-weight:600;letter-spacing:-.03em;color:var(--mut);margin-bottom:22px;line-height:1.15}
+.palavra{left:72px;top:520px;width:936px;background:var(--tinta);border-radius:32px;padding:54px 56px 58px;color:var(--osso)}
+.palavra p{font-size:32px;color:#c9ccc0;letter-spacing:-.02em}
+.palavra .kw{display:inline-block;margin:26px 0 30px;font-family:'Pincel';font-size:112px;line-height:1.3;color:var(--tinta);background:var(--lima);padding:0 36px 0 30px;border-radius:20px 28px 22px 30px;transform:rotate(-2deg)}
+.palavra p b{color:var(--osso);font-weight:600}
+.acoes{left:72px;bottom:150px;width:936px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.acoes div{border:1.5px solid var(--linha);background:var(--branco);border-radius:20px;padding:22px 24px;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.acoes div small{display:block;font-size:22px;color:var(--mut);font-weight:500;margin-top:4px}
+</style></head><body>
+
+<!-- 1 · capa -->
+<div class="slide capa" id="s1">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs cont">01 / 07</div>
+  <div class="abs h"><small>5 problemas da empresa</small>que o Claude<br><i>NÃO RESOLVE</i></div>
+  <ol class="abs indice">
+    <li><span>01</span>Dados em ilhas<em>Integração</em></li>
+    <li><span>02</span>Nada roda sozinho<em>Automação</em></li>
+    <li><span>03</span>A regra mora na cabeça<em>Sistema</em></li>
+    <li><span>04</span>Responde, mas não executa<em>Agente</em></li>
+    <li><span>05</span>IA solta, sem controle<em>Governança</em></li>
+  </ol>
+  <div class="abs rodape-capa">E o que resolve cada um.</div>
+  <div class="abs arraste">Arrasta pro lado <i>→</i></div>
+</div>
+
+<!-- 2 · dados em ilhas -->
+<div class="slide" id="s2">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs cont">02 / 07</div>
+  <div class="abs tag">Problema 01</div>
+  <div class="abs h">Dados<br>em <i>ILHAS</i></div>
+  <div class="abs sub">Cada ferramenta guarda um pedaço da verdade.</div>
+  <div class="abs vis grade ui">
+    <svg class="abs" style="left:0;top:0" width="936" height="380" fill="none">
+      <g stroke="#b9bbb1" stroke-width="2.5" stroke-dasharray="3 10" stroke-linecap="round">
+        <path d="M330 92H606"/><path d="M330 268H606"/><path d="M190 156V204"/><path d="M746 156V204"/>
+      </g>
+      <g font-family="Inter Tight" font-weight="800" font-size="20" text-anchor="middle">
+        <circle cx="468" cy="92" r="17" fill="#fbe9df"/><text x="468" y="99" fill="#c4561f">✕</text>
+        <circle cx="468" cy="268" r="17" fill="#fbe9df"/><text x="468" y="275" fill="#c4561f">✕</text>
+        <circle cx="190" cy="180" r="17" fill="#fbe9df"/><text x="190" y="187" fill="#c4561f">✕</text>
+        <circle cx="746" cy="180" r="17" fill="#fbe9df"/><text x="746" y="187" fill="#c4561f">✕</text>
+      </g>
+    </svg>
+    <div class="card" style="left:46px;top:30px;width:284px;padding:16px 18px"><div style="display:flex;gap:12px;align-items:center"><div class="ic" style="background:#2b5fd9">CRM</div><b>CRM</b></div><p style="margin-top:12px;color:var(--mut)">Pedido 2049</p><b style="font-size:26px">R$ 18.400</b></div>
+    <div class="card" style="left:606px;top:30px;width:284px;padding:16px 18px"><div style="display:flex;gap:12px;align-items:center"><div class="ic" style="background:#7a3fd1">ERP</div><b>ERP</b></div><p style="margin-top:12px;color:var(--mut)">Pedido 2049</p><span class="pill p-alerta">não encontrado</span></div>
+    <div class="card" style="left:46px;top:206px;width:284px;padding:16px 18px"><div style="display:flex;gap:12px;align-items:center"><div class="ic" style="background:#1f8a4c">XLS</div><b>Planilha</b></div><p style="margin-top:12px;color:var(--mut)">Pedido 2049</p><b style="font-size:26px">R$ 18.000</b></div>
+    <div class="card" style="left:606px;top:206px;width:284px;padding:16px 18px"><div style="display:flex;gap:12px;align-items:center"><div class="ic" style="background:#25a35a">WA</div><b>WhatsApp</b></div><p style="margin-top:12px;color:var(--mut)">“Fechou o 2049?”</p><span class="pill p-cinza">sem resposta</span></div>
+  </div>
+  <div class="abs rows">
+    <div class="row claude"><span class="k">Claude</span><span>Cruza os dados que você colar na conversa.</span></div>
+    <div class="row falta"><span class="k">Falta</span><span>Os sistemas seguem separados e alguém copia e cola.</span></div>
+    <div class="row nexa"><span class="k">NEXA</span><span><b>Integra:</b> venda no CRM vira pedido no ERP e aviso no WhatsApp.</span></div>
+  </div>
+  <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="g2"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .46 0 0 0 .42 -.1"/></filter><rect width="1080" height="1350" filter="url(#g2)"/></svg>
+</div>
+
+<!-- 3 · nada roda sozinho -->
+<div class="slide" id="s3">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs cont">03 / 07</div>
+  <div class="abs tag">Problema 02</div>
+  <div class="abs h">Nada roda<br><i>SOZINHO</i></div>
+  <div class="abs sub">A operação não pode esperar alguém pedir.</div>
+  <div class="abs vis ui" style="background:#f8f9f4">
+    <div class="card" style="left:36px;top:40px;width:400px;padding:22px">
+      <p style="font-size:17px;color:var(--mut);font-weight:600">Claude</p>
+      <p style="margin-top:8px;line-height:1.45">Bom dia, Marina. Segue o lembrete da fatura 0312, vencida ontem. Qualquer dúvida, estou à disposição.</p>
+      <div style="display:flex;gap:10px;margin-top:18px"><span class="pill p-cinza" style="font-size:18px;padding:8px 16px">Copiar</span><span style="font-size:18px;color:var(--fraco);align-self:center">e depois?</span></div>
+    </div>
+    <div class="card" style="left:470px;top:40px;width:430px;padding:20px 22px">
+      <p style="display:flex;justify-content:space-between"><b>Hoje</b><span style="color:var(--mut);font-size:18px">rotinas da operação</span></p>
+      <div style="display:grid;gap:12px;margin-top:16px">
+        <div style="display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--linha)"><span style="font-family:Mono;font-size:18px;color:var(--mut)">08:00</span><span>Cobrar faturas vencidas<br><span class="pill p-alerta" style="margin-top:6px">esperando alguém</span></span></div>
+        <div style="display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--linha)"><span style="font-family:Mono;font-size:18px;color:var(--mut)">10:30</span><span>Atualizar o relatório<br><span class="pill p-alerta" style="margin-top:6px">esperando alguém</span></span></div>
+        <div style="display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center"><span style="font-family:Mono;font-size:18px;color:var(--mut)">18:00</span><span>Avisar o time<br><span class="pill p-alerta" style="margin-top:6px">esperando alguém</span></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="abs rows">
+    <div class="row claude"><span class="k">Claude</span><span>Escreve o e-mail e o relatório quando você pede.</span></div>
+    <div class="row falta"><span class="k">Falta</span><span>Nada dispara sozinho, na hora certa, nos seus sistemas.</span></div>
+    <div class="row nexa"><span class="k">NEXA</span><span><b>Automatiza:</b> roda sem ninguém lembrar, com conferência humana.</span></div>
+  </div>
+  <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="g3"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .46 0 0 0 .42 -.1"/></filter><rect width="1080" height="1350" filter="url(#g3)"/></svg>
+</div>
+
+<!-- 4 · regra na cabeça -->
+<div class="slide" id="s4">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs cont">04 / 07</div>
+  <div class="abs tag">Problema 03</div>
+  <div class="abs h">A regra mora<br>na <i>CABEÇA</i></div>
+  <div class="abs sub">O processo depende de uma pessoa lembrar.</div>
+  <div class="abs vis grade ui">
+    <svg class="abs" style="left:0;top:0" width="936" height="380" fill="none">
+      <g stroke="#10120e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M246 284H318"/><path d="M308 274l10 10-10 10"/><path d="M548 284H620"/><path d="M610 274l10 10-10 10"/></g>
+    </svg>
+    <div class="card" style="left:46px;top:240px;width:200px;padding:16px 18px;text-align:center"><b>Pedido</b><p style="color:var(--mut);font-size:18px">chegou</p></div>
+    <div class="card" style="left:318px;top:240px;width:230px;padding:16px 18px;text-align:center"><b>Desconto?</b><p style="color:var(--mut);font-size:18px">acima de 10%</p></div>
+    <div style="position:absolute;left:620px;top:228px;width:270px;height:112px;border:2.5px dashed var(--alerta);border-radius:18px;display:grid;place-items:center;text-align:center;background:var(--alertabg)"><div><b style="color:var(--alerta);font-size:30px">?</b><p style="color:var(--alerta);font-size:18px;font-weight:600">regra não escrita</p></div></div>
+    <div style="position:absolute;left:470px;top:34px;width:360px;padding:24px 26px;background:#f2f8d9;border-radius:6px;transform:rotate(3deg);box-shadow:0 18px 30px -18px rgba(16,18,14,.35);font-size:24px;line-height:1.35">
+      <span style="position:absolute;top:-10px;left:50%;width:90px;height:22px;margin-left:-45px;background:rgba(16,18,14,.12);transform:rotate(-3deg)"></span>
+      <span style="font-family:Pincel;font-size:21px;line-height:1.6">Desconto acima de 10%? Só com o ok da Marta.</span>
+    </div>
+  </div>
+  <div class="abs rows">
+    <div class="row claude"><span class="k">Claude</span><span>Organiza e explica as regras que você descrever.</span></div>
+    <div class="row falta"><span class="k">Falta</span><span>A regra continua na cabeça de alguém, fora do processo.</span></div>
+    <div class="row nexa"><span class="k">NEXA</span><span><b>Constrói o sistema</b> sob medida, com as regras dentro.</span></div>
+  </div>
+  <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="g4"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .46 0 0 0 .42 -.1"/></filter><rect width="1080" height="1350" filter="url(#g4)"/></svg>
+</div>
+
+<!-- 5 · responde, mas não executa -->
+<div class="slide" id="s5">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs cont">05 / 07</div>
+  <div class="abs tag">Problema 04</div>
+  <div class="abs h">Responde, mas<br>não <i>EXECUTA</i></div>
+  <div class="abs sub">Uma boa resposta não atualiza o seu sistema sozinha.</div>
+  <div class="abs vis ui" style="background:#f8f9f4">
+    <div class="card" style="left:36px;top:66px;width:400px;padding:22px">
+      <p style="font-size:17px;color:var(--mut);font-weight:600">Claude</p>
+      <p style="margin-top:8px;line-height:1.45">Próximo passo: enviar a proposta até sexta e marcar a demonstração com o diretor.</p>
+    </div>
+    <div style="position:absolute;left:446px;top:146px;font-size:34px;color:var(--fraco)">→</div>
+    <div class="card" style="left:490px;top:66px;width:410px;padding:20px 22px">
+      <p style="display:flex;justify-content:space-between"><b>Negócio · Grupo Alfa</b><span style="color:var(--mut);font-size:18px">CRM</span></p>
+      <div style="display:grid;gap:10px;margin-top:14px;font-size:19px">
+        <p style="display:flex;justify-content:space-between;align-items:center">Próximo passo<span class="pill p-alerta">vazio</span></p>
+        <p style="display:flex;justify-content:space-between;align-items:center">Demonstração<span class="pill p-alerta">não marcada</span></p>
+        <p style="display:flex;justify-content:space-between;align-items:center">Atualizado<span class="pill p-cinza">há 12 dias</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="abs rows">
+    <div class="row claude"><span class="k">Claude</span><span>Responde, resume e redige com qualidade.</span></div>
+    <div class="row falta"><span class="k">Falta</span><span>Atualizar o CRM, agendar e acionar o time.</span></div>
+    <div class="row nexa"><span class="k">NEXA</span><span><b>Cria o agente:</b> atende, qualifica, registra e chama uma pessoa.</span></div>
+  </div>
+  <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="g5"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="10"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .46 0 0 0 .42 -.1"/></filter><rect width="1080" height="1350" filter="url(#g5)"/></svg>
+</div>
+
+<!-- 6 · ia solta -->
+<div class="slide" id="s6">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs cont">06 / 07</div>
+  <div class="abs tag">Problema 05</div>
+  <div class="abs h">IA solta,<br>sem <i>CONTROLE</i></div>
+  <div class="abs sub">Dado de cliente pede regra, permissão e revisão.</div>
+  <div class="abs vis ui">
+    <div style="position:absolute;left:36px;top:52px;right:36px">
+      <p style="display:flex;justify-content:space-between;margin-bottom:12px"><b>Agente de IA no atendimento</b><span class="pill p-cinza">permissões</span></p>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;font-size:19px;color:var(--mut);padding:8px 0;border-bottom:1.5px solid var(--tinta)"><span>Dado</span><span>Quem vê</span><span>Precisa de aprovação</span></div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha)"><span>CPF do cliente</span><span><span class="pill p-alerta">não definido</span></span><span><span class="pill p-alerta">não definido</span></span></div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha)"><span>Desconto especial</span><span><span class="pill p-alerta">não definido</span></span><span><span class="pill p-alerta">não definido</span></span></div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;padding:12px 0"><span>Histórico de compras</span><span><span class="pill p-alerta">não definido</span></span><span><span class="pill p-alerta">não definido</span></span></div>
+    </div>
+  </div>
+  <div class="abs rows">
+    <div class="row claude"><span class="k">Claude</span><span>Ajuda a pensar as regras de uso e de acesso.</span></div>
+    <div class="row falta"><span class="k">Falta</span><span>Quem vê o quê, o que exige aprovação, o que fica registrado.</span></div>
+    <div class="row nexa"><span class="k">NEXA</span><span><b>Constrói com cuidado:</b> revisão humana e LGPD no desenho.</span></div>
+  </div>
+  <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="g6"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .46 0 0 0 .42 -.1"/></filter><rect width="1080" height="1350" filter="url(#g6)"/></svg>
+</div>
+
+<!-- 7 · cta -->
+<div class="slide cta" id="s7">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs cont">07 / 07</div>
+  <div class="abs h"><small>O que o Claude não resolve<br>pra sua empresa,</small>a NEXA <i>RESOLVE</i></div>
+  <div class="abs palavra">
+    <p>Comenta a palavra</p>
+    <div class="kw">SISTEMA</div>
+    <p>e a gente te chama no direct pra uma <b>conversa de diagnóstico</b>, sem custo.</p>
+  </div>
+  <div class="abs acoes">
+    <div>Salva<small>pra rever depois</small></div>
+    <div>Manda<small>pra quem precisa</small></div>
+    <div>Segue<small>@ai.nexatech</small></div>
+  </div>
+  <div class="abs" style="left:72px;bottom:74px;font-size:26px;color:var(--mut)">nexatech.ia.br</div>
+  <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="g7"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="12"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .46 0 0 0 .42 -.1"/></filter><rect width="1080" height="1350" filter="url(#g7)"/></svg>
+</div>
+
+<script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{document.body.dataset.ok=1})</script>
+</body></html>

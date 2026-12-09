@@ -64,6 +64,10 @@ add(dict(id='nexa-o-que-fazemos', titulo='O que fazemos? (post fixado)', produto
          pasta=S + 'nexa-quem-somos', telas=[S + 'nexa-quem-somos/out/o-que-fazemos.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('nexa-quem-somos/legenda.md', '## O que fazemos'),
          nota='Para fixar na grade, par do "Quem nós somos" e na mesma linguagem: pincel, seta à mão e a tecla em lima com o ponto de interrogação.'))
+add(dict(id='claude-nao-resolve', titulo='5 problemas da empresa que o Claude não resolve', produto='nexa', editoria='Conteúdo', formato='Carrossel',
+         pasta=S + 'carrossel-claude-nao-resolve', telas=[S + 'carrossel-claude-nao-resolve/out/card-*.jpg'], medida='4:5 · 7 telas',
+         legenda=_sec('carrossel-claude-nao-resolve/legenda.md', '## Instagram'),
+         nota='Versão clara, com uma ilustração de interface por problema (integração, automação, sistema, agente e governança) e CTA com a palavra SISTEMA.'))
 add(dict(id='cinza-ponte', titulo='IA é a ponte entre a sua empresa e o resultado.', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'serie-cinza-ia', telas=[S + 'serie-cinza-ia/out/01-ponte.jpg'], medida='3:4 · 1 tela',
          legenda=_sec('serie-cinza-ia/legendas.md', '## 1 · IA é a ponte'), serie='Fileira cinza',
