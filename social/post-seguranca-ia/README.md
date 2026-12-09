@@ -6,3 +6,14 @@
 - `img/cadeado-original.png`: foto gerada (gpt-image-2, ElevenLabs). `img/cadeado.png`:
   recorte local (ImageMagick, fundo branco removido) com duotone tinta #10120e → lima claro.
 - Fonte do título: Anton (Google Fonts, OFL).
+
+## Registro de incidentes no fundo
+
+Linhas em fade (JetBrains Mono) com ataques reais e públicos: só empresa, ano e uma
+descrição genérica, sem números (os totais variam entre fontes). Sem logos: marca de
+terceiro em peça de propaganda sugere associação. Fontes consultadas em 09/12/2026:
+
+- C&M Software, 2025, desvio via Pix: [InfoMoney](https://www.infomoney.com.br/brasil/hackers-invadem-empresa-ligada-ao-pix-e-desviam-ao-menos-r-400-milhoes/), [Canaltech](https://canaltech.com.br/mercado/como-hackers-conseguiram-desviar-quase-r-1-bi-usando-o-sistema-do-pix/)
+- Marks & Spencer, Jaguar Land Rover, Harrods, Qantas, 2025: [Computer Weekly](https://www.computerweekly.com/news/366636226/Top-10-cyber-crime-stories-of-2025), [The National](https://www.thenationalnews.com/news/uk/2025/09/26/uk-cyber-attack-jaguar-land-rover-marks-and-spencer-harrods), [Insurance News](https://www.insurancenews.com.au/analysis/big-breaches-the-top-cyber-incidents-of-2025)
+- Ticketmaster, AT&T, Change Healthcare, 2024: [UpGuard](https://www.upguard.com/blog/biggest-data-breaches)
+- Carnival, Medtronic, Capcom, Canvas (Instructure), 2026: [eSecurityPlanet](https://www.esecurityplanet.com/threats/news-major-data-breaches-2026/), [Bright Defense](https://www.brightdefense.com/resources/recent-data-breaches/), [Wikipedia: 2026 Canvas data breach](https://en.wikipedia.org/wiki/2026_Canvas_data_breach)

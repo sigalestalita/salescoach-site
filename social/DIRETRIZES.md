@@ -40,6 +40,9 @@ peça ter profundidade não é a foto, é a **ordem das camadas**:
    faixa horizontal, brilho atrás do objeto,
    vinheta leve nas bordas e granulado de papel. Evite linhas em leque, ondas e faixas
    coloridas (papel de parede genérico) e círculos ou arcos atrás do objeto.
+   Quando o tema pede, o fundo pode carregar uma ideia: no post de segurança, um
+   registro de incidentes reais (empresa, ano, tipo de ataque) em fonte mono, em fade,
+   com tarjas de "censurado", forte só na faixa do título. Nunca logos de terceiros.
 7. **Legibilidade antes da profundidade**: o objeto entrelaça com a palavra clara e
    grande; a linha escura que fecha o título fica sobre fundo liso (tinta sobre metal
    escuro some).

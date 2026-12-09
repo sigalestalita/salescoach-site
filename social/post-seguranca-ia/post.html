@@ -5,6 +5,7 @@
 <title>Quem invadiu foi a IA?</title>
 <style>
 @font-face { font-family: 'Anton'; src: url(fonts/Anton.ttf) format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: url(fonts/JetBrainsMono-Medium.ttf) format('truetype'); }
 @font-face { font-family: 'Inter Tight'; font-weight: 500; src: url(fonts/inter-tight-500-latin.woff2) format('woff2'); }
 @font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(fonts/inter-tight-600-latin.woff2) format('woff2'); }
 @font-face { font-family: 'Inter Tight'; font-weight: 700; src: url(fonts/inter-tight-700-latin.woff2) format('woff2'); }
@@ -21,7 +22,11 @@ body { background: #222; }
 .logo { left: 64px; top: 64px; width: 176px; }
 .tag { left: 64px; top: 108px; font: 600 12.5px/1 'Inter Tight'; text-transform: uppercase; white-space: nowrap; }
 
-/* fundo premium: grade fina, névoa, brilho, vinheta e granulado */
+/* fundo premium: registro de incidentes reais em fade, névoa, brilho, vinheta e granulado */
+.log { left: -40px; top: 150px; width: 1200px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 58%, transparent 76%); font: 500 21px/1 'JetBrains Mono'; letter-spacing: .02em; color: var(--tinta); white-space: nowrap; text-transform: uppercase; }
+.log div { height: 58px; opacity: .08; }
+.log div:nth-child(3n+2) { opacity: .12; }
+.log span.x { display: inline-block; background: var(--tinta); height: .9em; vertical-align: -.1em; border-radius: 2px; }
 .fundo { left: 0; top: 0; width: 1080px; height: 1350px; }
 
 /* título em três camadas de profundidade */
@@ -60,12 +65,12 @@ body { background: #222; }
       <radialGradient id="vinheta" cx="55%" cy="45%" r="75%"><stop offset=".6" stop-color="#7fa60c" stop-opacity="0"/><stop offset="1" stop-color="#7fa60c" stop-opacity=".35"/></radialGradient>
       <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .06  0 0 0 0 .07  0 0 0 0 .05  0 0 0 .5 0"/></filter>
     </defs>
-    <rect width="1080" height="1350" fill="url(#grade)" mask="url(#mGrade)"/>
     <rect width="1080" height="1350" fill="url(#brilho)"/>
     <rect width="1080" height="1350" filter="url(#nevoa)" mask="url(#mNevoa)" opacity=".75"/>
     <rect width="1080" height="1350" fill="url(#vinheta)"/>
     <rect width="1080" height="1350" filter="url(#grao)" opacity=".16"/>
   </svg>
+  <div class="abs log" id="log" aria-hidden="true"></div>
   <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA">
   <div class="abs tag">Fábrica de soluções</div>
 
@@ -79,6 +84,30 @@ body { background: #222; }
 
 </div>
 <script>
+// Ataques reais e públicos, só nome, ano e descrição genérica (fontes no README).
+(() => {
+  const casos = [
+    '2025 · C&M Software · desvio via Pix', '2025 · Marks & Spencer · ransomware',
+    '2025 · Jaguar Land Rover · produção parada', '2025 · Qantas · dados de clientes',
+    '2025 · Harrods · ataque cibernético', '2024 · Ticketmaster · dados de clientes',
+    '2024 · AT&T · dados de clientes', '2024 · Change Healthcare · ransomware',
+    '2026 · Carnival · engenharia social', '2026 · Medtronic · acesso não autorizado',
+    '2026 · Capcom · dados de usuários', '2026 · Canvas · dados de usuários',
+  ];
+  const log = document.getElementById('log');
+  for (let l = 0; l < 20; l++) {
+    const linha = document.createElement('div');
+    let html = '';
+    for (let k = 0; k < 5; k++) {
+      const c = casos[(l * 5 + k * 7) % casos.length];
+      html += c.replace(/&/g, '&amp;') + '&nbsp;&nbsp;//&nbsp;&nbsp;';
+      if ((l + k) % 4 === 1) html += '<span class="x" style="width:' + (60 + ((l * 37 + k * 23) % 120)) + 'px"></span>&nbsp;&nbsp;//&nbsp;&nbsp;';
+    }
+    linha.innerHTML = html;
+    linha.style.marginLeft = (-((l * 173) % 420)) + 'px';
+    log.appendChild(linha);
+  }
+})();
 document.fonts.ready.then(() => {
   // "Fábrica de soluções" com a largura exata do logo
   const tag = document.querySelector('.tag'), logo = document.querySelector('.logo');
