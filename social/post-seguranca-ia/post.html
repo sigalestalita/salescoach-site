@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Quem invadiu foi a IA?</title>
+<style>
+@font-face { font-family: 'Anton'; src: url(fonts/Anton.ttf) format('truetype'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 500; src: url(fonts/inter-tight-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(fonts/inter-tight-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 700; src: url(fonts/inter-tight-700-latin.woff2) format('woff2'); }
+:root { --tinta: #10120e; --lima: #d4f969; --osso: #f6f8ee; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #222; }
+.card {
+  position: relative; width: 1080px; height: 1350px; overflow: hidden;
+  background: radial-gradient(90% 70% at 62% 42%, #d4f969 0%, #c3eb3f 55%, #addb22 100%);
+  font-family: 'Inter Tight', sans-serif; color: var(--tinta);
+}
+.abs { position: absolute; }
+/* topo, como na referência: marca à esquerda, perfil à direita */
+.logo { left: 64px; top: 64px; width: 176px; }
+.tag { left: 64px; top: 104px; font: 600 14px/1 'Inter Tight'; letter-spacing: .24em; text-transform: uppercase; }
+.perfil { right: 64px; top: 66px; font: 600 21px/1 'Inter Tight'; }
+
+/* título em três camadas de profundidade */
+.big { font-family: 'Anton'; line-height: .84; text-transform: uppercase; white-space: nowrap; }
+.l1 { left: 60px; top: 226px; font-size: 240px; color: var(--tinta); }
+.l2 { left: 62px; top: 418px; font-size: 318px; color: var(--osso); letter-spacing: -.004em; }
+.l2.contorno { color: transparent; -webkit-text-stroke: 2.5px var(--osso); }
+.l3 { right: 62px; top: 686px; font-size: 212px; color: var(--tinta); }
+
+/* objeto recortado: fica na frente de QUEM e de INVADIU, atrás de FOI A IA? */
+.cadeado { left: 448px; top: -40px; width: 424px; filter: drop-shadow(0 30px 40px rgba(16,18,14,.28)); }
+
+.hash { left: 296px; top: 960px; transform-origin: left top; transform: rotate(-90deg); font: 600 18px/1 'Inter Tight'; color: var(--osso); letter-spacing: .02em; }
+
+.texto { left: 110px; right: 110px; top: 1004px; text-align: center; font: 500 29px/1.4 'Inter Tight'; letter-spacing: -.01em; }
+.texto b { font-weight: 700; }
+
+.pill { top: 1150px; height: 62px; border: 3px solid var(--tinta); border-radius: 40px; display: flex; align-items: center; gap: 12px; font: 600 23px/1 'Inter Tight'; padding: 0 28px; }
+.salvar { left: 64px; }
+.seta { right: 64px; width: 140px; justify-content: center; }
+.rodape { left: 64px; bottom: 56px; font: 500 21px/1.4 'Inter Tight'; }
+.rodape strong { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="card" id="post">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA">
+  <div class="abs tag">Fábrica de soluções</div>
+  <div class="abs perfil">@ai.nexatech</div>
+
+  <div class="abs big l1">Quem</div>
+  <div class="abs big l2">Invadiu</div>
+  <img class="abs cadeado" src="img/cadeado.png" alt="">
+  <div class="abs big l2 contorno">Invadiu</div>
+  <div class="abs big l3">Foi a IA?</div>
+
+  <div class="abs hash">#fabricadesolucoes</div>
+
+  <p class="abs texto">Os maiores vazamentos dos últimos anos vieram de sistemas <b>escritos à mão</b>, por times inteiros de programadores. Segurança não depende de quem digita o código. <b>Depende do método.</b></p>
+
+  <div class="abs pill salvar"><svg width="20" height="24" viewBox="0 0 20 24"><path d="M2 2h16v20l-8-5.5L2 22z" fill="#10120e"/></svg>salve para depois</div>
+  <div class="abs pill seta"><svg width="70" height="20" viewBox="0 0 70 20"><path d="M2 10h62M55 2l9 8-9 8" fill="none" stroke="#10120e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+  <div class="abs rodape"><strong>Tem um sistema para tirar do papel?</strong><br>Fale com a NEXA: nexatech.ia.br</div>
+</div>
+<script>document.fonts.ready.then(() => { const i = document.querySelector('.cadeado'); (i.complete ? Promise.resolve() : new Promise(r => i.onload = i.onerror = r)).then(() => document.body.dataset.ok = 1); });</script>
+</body>
+</html>

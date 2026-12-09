@@ -11,3 +11,27 @@
 - **Todo conteúdo novo entra no acervo** (`site-nexa-v2/acervo`, área interna do site): salve a
   legenda num `.md` dentro da pasta do post, inclua o post em `site-nexa-v2/_gerar/acervo_catalogo.py`
   e rode `python3 acervo.py` em `site-nexa-v2/_gerar/`.
+
+## Profundidade: tipografia entrelaçada com o objeto
+
+Referência: post "What's stopping you?" (semáforo atravessando o título). O que faz a
+peça ter profundidade não é a foto, é a **ordem das camadas**:
+
+1. **Objeto recortado, sem fundo** (PNG com transparência). Nunca só `mix-blend-mode`
+   sobre o fundo: sem recorte o objeto não consegue ficar na frente de uma letra e
+   atrás de outra. Gere com fundo liso e recorte (birefnet) antes de montar.
+2. **Título grande e condensado** (Anton, caixa alta, entrelinha ~0,85), em 2 ou 3 linhas
+   de tamanhos diferentes, cada linha numa camada:
+   - linha atrás do objeto (o objeto cobre parte dela);
+   - a palavra principal em cor clara, atrás do objeto **e** repetida por cima só em
+     contorno (`color: transparent; -webkit-text-stroke`), para a letra "continuar"
+     desenhada por cima do objeto;
+   - a última linha na frente do objeto (cobre a base dele).
+   A leitura vai de trás para a frente: é isso que dá a sensação de espaço.
+3. **Objeto na cor da peça** (duotone tinta → lima no caso da NEXA), com sombra
+   suave (`drop-shadow`) para destacar do fundo sem sair da paleta.
+4. **Um tom só**: fundo em degradê da mesma cor, título em tinta + branco/osso,
+   destaque do texto corrido em branco. Sem caixas, sem ícones extras.
+5. **Moldura mínima**: logo da NEXA no canto superior esquerdo, @ai.nexatech no
+   direito, hashtag vertical encostada no objeto, texto de 2 a 3 linhas centralizado,
+   pílulas "salve para depois" e seta, e uma linha de contato no rodapé.
