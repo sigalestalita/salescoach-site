@@ -26,21 +26,27 @@ Tem um sistema para tirar do papel? Fale com a gente pelo link da bio.
 
 Sem IA. Invadido mesmo assim.
 
-JPMorgan Chase: dados de 76 milhões de famílias. Capital One: 106 milhões de clientes.
-Equifax: 147 milhões de pessoas. Yahoo: 3 bilhões de contas. Aqui no Brasil, o Banco
-Inter e o ataque ao Pix pela C&M Software.
+JPMorgan Chase: dados de 76 milhões de famílias.
+Capital One: 106 milhões de clientes.
+Equifax: 147 milhões de pessoas.
+Yahoo: 3 bilhões de contas.
+Banco Inter: dados de quase 20 mil correntistas.
 
-Bancos e empresas gigantes, com times inteiros de programadores e sistemas construídos
-do jeito tradicional, sem IA. Todos foram invadidos, em casos que viraram manchete no
-mundo inteiro.
+Bancos e empresas gigantes, com times inteiros de programadores e sistemas construídos do
+jeito tradicional, anos antes de a IA entrar no desenvolvimento. Todos foram invadidos.
 
-Programar "à moda antiga" nunca foi garantia de segurança. O que protege um sistema é o
-método: dados de cada cliente isolados, informação sensível criptografada, acesso
-controlado e registrado, revisão antes de ir para o ar.
+Então, quando alguém diz que sistema feito com IA é arriscado, vale a pergunta: arriscado
+comparado a quê? Programar "à moda antiga" nunca foi garantia de segurança.
 
-Com esse método, desenvolver com IA é tão seguro quanto qualquer outro caminho, e muito
-mais rápido. É assim que a fábrica de soluções da NEXA constrói cada sistema.
+O que protege um sistema é o método:
+→ os dados de cada cliente ficam isolados
+→ o que é sensível é criptografado
+→ quem acessa o quê é controlado e registrado
+→ tudo é revisado antes de ir para o ar
+
+Com método, desenvolver com IA é tão seguro quanto qualquer outro caminho, e muito mais
+rápido. É assim que a fábrica de soluções da NEXA constrói cada sistema.
 
 Tem um sistema para tirar do papel? Fale com a gente pelo link da bio.
 
-#fabricadesolucoes #inteligenciaartificial #segurancadainformacao #ciberseguranca #nocode #lowcode #nexa
+#fabricadesolucoes #inteligenciaartificial #segurancadainformacao #ciberseguranca #desenvolvimentodesoftware #nexa
