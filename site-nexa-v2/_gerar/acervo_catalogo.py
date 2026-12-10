@@ -68,6 +68,18 @@ add(dict(id='claude-nao-resolve', titulo='5 problemas da empresa que o Claude n�
          pasta=S + 'carrossel-claude-nao-resolve', telas=[S + 'carrossel-claude-nao-resolve/out/card-*.jpg'], medida='4:5 · 7 telas',
          legenda=_sec('carrossel-claude-nao-resolve/legenda.md', '## Instagram'),
          nota='Capa com fios de poste emaranhados. Em cada problema, uma sessão do Claude.ai recriada ao lado de uma foto P&B do que ele não faz. Capa com a borda direita no tom da borda esquerda do post da planilha. CTA com a palavra SISTEMA.'))
+add(dict(id='seguranca-01-rosto', titulo='O risco tem rosto.', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'posts-seguranca-ia', telas=[S + 'posts-seguranca-ia/out/01-rosto.jpg'], medida='4:5 · 1 tela',
+         legenda=_sec('posts-seguranca-ia/legendas.md', '## 1 · O risco tem rosto.'), serie='Segurança e IA',
+         nota='62% das violações envolvem o fator humano (Verizon DBIR 2026). Homem ao telefone recortado em duotone dentro de ROSTO.'))
+add(dict(id='seguranca-02-controle', titulo='IA sem controle é o risco.', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'posts-seguranca-ia', telas=[S + 'posts-seguranca-ia/out/02-controle.jpg'], medida='4:5 · 1 tela',
+         legenda=_sec('posts-seguranca-ia/legendas.md', '## 2 · IA sem controle é o risco.'), serie='Segurança e IA',
+         nota='97% das empresas com incidente envolvendo IA não tinham controle de acesso à IA (IBM 2025). Mão com chave atravessando CONTROLE.'))
+add(dict(id='seguranca-03-protege', titulo='A IA também protege.', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'posts-seguranca-ia', telas=[S + 'posts-seguranca-ia/out/03-protege.jpg'], medida='4:5 · 1 tela',
+         legenda=_sec('posts-seguranca-ia/legendas.md', '## 3 · A IA também protege.'), serie='Segurança e IA',
+         nota='US$ 1,9 mi a menos por vazamento para quem usa IA na segurança (IBM 2026). Analista de segurança recortada dentro de PROTEGE.'))
 add(dict(id='seguranca-sem-ia', titulo='Sem IA. Invadido mesmo assim.', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'post-seguranca-ia', telas=[S + 'post-seguranca-ia/out/post-sem-ia.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-seguranca-ia/legenda.md', '## Instagram (versão "Sem IA. Invadido mesmo assim.")'),

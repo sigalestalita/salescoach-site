@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>{{titulo}}</title>
+<style>
+@font-face { font-family: 'Anton'; src: url(fonts/Anton.ttf) format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: url(fonts/JetBrainsMono-Medium.ttf) format('truetype'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 500; src: url(fonts/inter-tight-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(fonts/inter-tight-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 700; src: url(fonts/inter-tight-700-latin.woff2) format('woff2'); }
+:root { --tinta: #10120e; --lima: #d4f969; --osso: #f6f8ee; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #222; }
+.card {
+  position: relative; width: 1080px; height: 1350px; overflow: hidden;
+  background: radial-gradient(90% 70% at 62% 42%, #d4f969 0%, #c3eb3f 55%, #addb22 100%);
+  font-family: 'Inter Tight', sans-serif; color: var(--tinta);
+}
+.abs { position: absolute; }
+/* topo minimalista: marca com "Fábrica de soluções" embaixo, na largura exata do logo */
+.logo { left: 64px; top: 64px; width: 176px; }
+.tag { left: 64px; top: 108px; font: 600 12.5px/1 'Inter Tight'; text-transform: uppercase; white-space: nowrap; }
+
+/* fundo premium: registro de incidentes reais em fade, névoa, brilho, vinheta e granulado */
+.log { left: -40px; top: 150px; width: 1200px; font: 500 21px/1 'JetBrains Mono'; letter-spacing: .02em; color: var(--tinta); white-space: nowrap; text-transform: uppercase; }
+.log div { height: 58px; opacity: .085; }
+.log div:nth-child(3n+2) { opacity: .13; }
+.log span.x { display: inline-block; background: var(--tinta); height: .9em; vertical-align: -.1em; border-radius: 2px; }
+.fundo { left: 0; top: 0; width: 1080px; height: 1350px; }
+
+/* título em camadas: linha escura atrás, palavra clara grande atrás da pessoa e repetida em contorno por cima */
+.big { font-family: 'Anton'; line-height: .84; text-transform: uppercase; white-space: nowrap; }
+.l1 { left: 60px; top: {{l1top}}px; font-size: {{l1px}}px; color: var(--tinta); }
+.l2 { left: {{l2left}}px; top: {{l2top}}px; font-size: {{l2px}}px; color: var(--osso); letter-spacing: -.004em; }
+.l2.contorno { color: transparent; -webkit-text-stroke: 2.5px var(--osso); }
+/* pessoa recortada, em duotone; o esmaecimento de baixo já vem no PNG (esmaecer.sh) */
+.obj { {{imgcss}} filter: drop-shadow(0 30px 40px rgba(16,18,14,.22)); }
+/* dado de mercado: número grande + explicação + fonte */
+.dado { left: 0; right: 0; top: {{dadotop}}px; display: flex; justify-content: center; align-items: center; gap: 28px; }
+.dado .num { font: 400 150px/.84 'Anton'; letter-spacing: -.01em; white-space: nowrap; }
+.dado .txt { font: 600 29px/1.22 'Inter Tight'; letter-spacing: -.02em; }
+.dado .fonte { display: inline-block; margin-top: 12px; background: var(--tinta); color: var(--lima); font: 500 17px/1 'JetBrains Mono'; text-transform: uppercase; letter-spacing: .03em; padding: 9px 12px 8px; border-radius: 6px; }
+.frase { left: 60px; right: 60px; top: {{frasetop}}px; text-align: center; font: 500 30px/1.3 'Inter Tight'; letter-spacing: -.02em; }
+.frase b { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="card" id="post">
+  <svg class="abs fundo" viewBox="0 0 1080 1350" aria-hidden="true">
+    <defs>
+      <!-- grade técnica fina, que some nas bordas -->
+      <pattern id="grade" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="#10120e" stroke-opacity=".13" stroke-width="1"/></pattern>
+      <radialGradient id="someGrade" cx="62%" cy="44%" r="58%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <mask id="mGrade"><rect width="1080" height="1350" fill="url(#someGrade)"/></mask>
+      <!-- névoa clara, larga e horizontal -->
+      <filter id="nevoa" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".0022 .006" numOctaves="4" seed="11"/>
+        <feColorMatrix values="0 0 0 0 .97  0 0 0 0 .99  0 0 0 0 .93  0 0 0 1.5 -.62"/>
+        <feGaussianBlur stdDeviation="6"/>
+      </filter>
+      <linearGradient id="someNevoa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".9"/><stop offset=".8" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="mNevoa"><rect width="1080" height="1350" fill="url(#someNevoa)"/></mask>
+      <radialGradient id="brilho" cx="66%" cy="40%" r="40%"><stop offset="0" stop-color="#f6f8ee" stop-opacity=".6"/><stop offset="1" stop-color="#f6f8ee" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vinheta" cx="55%" cy="45%" r="75%"><stop offset=".6" stop-color="#7fa60c" stop-opacity="0"/><stop offset="1" stop-color="#7fa60c" stop-opacity=".35"/></radialGradient>
+      <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .06  0 0 0 0 .07  0 0 0 0 .05  0 0 0 .5 0"/></filter>
+    </defs>
+    <rect width="1080" height="1350" fill="url(#brilho)"/>
+    <rect width="1080" height="1350" filter="url(#nevoa)" mask="url(#mNevoa)" opacity=".75"/>
+    <rect width="1080" height="1350" fill="url(#vinheta)"/>
+    <rect width="1080" height="1350" filter="url(#grao)" opacity=".16"/>
+  </svg>
+  <div class="abs log" id="log" aria-hidden="true"></div>
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA">
+  <div class="abs tag">Fábrica de soluções</div>
+
+  <div class="abs big l1">{{l1}}</div>
+  <div class="abs big l2">{{l2}}</div>
+  <img class="abs obj" src="img/{{img}}" alt="">
+  <div class="abs big l2 contorno">{{l2}}</div>
+
+  <div class="abs dado"><div class="num">{{num}}</div><div><div class="txt">{{txt}}</div><span class="fonte">{{fonte}}</span></div></div>
+  <p class="abs frase">{{frase}}</p>
+
+</div>
+<script>
+// Ataques reais e públicos, só nome, ano e descrição genérica (fontes no README).
+(() => {
+  const casos = [
+    '2014 · JPMorgan Chase · 76 mi de famílias', '2019 · Capital One · 106 mi de clientes',
+    '2017 · Equifax · 147 mi de pessoas', '2013 · Yahoo · 3 bi de contas',
+    '2016 · Banco de Bangladesh · roubo via SWIFT', '2018 · Banco Inter · dados de correntistas',
+    '2025 · C&M Software · desvio via Pix', '2018 · Marriott · dados de hóspedes',
+    '2013 · Target · dados de cartões', '2011 · Sony PlayStation · contas de usuários',
+    '2024 · Ticketmaster · dados de clientes', '2025 · Jaguar Land Rover · produção parada',
+  ];
+  const log = document.getElementById('log');
+  for (let l = 0; l < 20; l++) {
+    const linha = document.createElement('div');
+    let html = '';
+    for (let k = 0; k < 5; k++) {
+      const c = casos[(l * 5 + k * 7) % casos.length];
+      html += c.replace(/&/g, '&amp;') + '&nbsp;&nbsp;//&nbsp;&nbsp;';
+      if ((l + k) % 4 === 1) html += '<span class="x" style="width:' + (60 + ((l * 37 + k * 23) % 120)) + 'px"></span>&nbsp;&nbsp;//&nbsp;&nbsp;';
+    }
+    linha.innerHTML = html;
+    linha.style.marginLeft = (-((l * 173) % 420)) + 'px';
+    log.appendChild(linha);
+  }
+})();
+document.fonts.ready.then(() => {
+  // "Fábrica de soluções" com a largura exata do logo
+  const tag = document.querySelector('.tag'), logo = document.querySelector('.logo');
+  const n = tag.textContent.length, alvo = logo.getBoundingClientRect().width;
+  tag.style.letterSpacing = '0px';
+  const sobra = alvo - tag.getBoundingClientRect().width;
+  tag.style.letterSpacing = (sobra / (n - 1)) + 'px';
+  tag.style.marginRight = (-sobra / (n - 1)) + 'px';
+ const i = document.querySelector('.obj'); (i.complete ? Promise.resolve() : new Promise(r => i.onload = i.onerror = r)).then(() => document.body.dataset.ok = 1); });</script>
+</body>
+</html>
