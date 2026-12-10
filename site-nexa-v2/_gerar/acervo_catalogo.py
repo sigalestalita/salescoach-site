@@ -91,7 +91,7 @@ add(dict(id='seguranca-05-planilha', titulo='Sua empresa roda em planilha?', pro
 add(dict(id='carrossel-5-perguntas-sistema-ia', titulo='5 perguntas antes de contratar um sistema feito com IA', produto='nexa', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-perguntas-sistema-ia', telas=[S + 'carrossel-perguntas-sistema-ia/out/card-*.jpg', S + 'carrossel-perguntas-sistema-ia/out-pincel/card-*.jpg'], medida='4:5 · 7 telas',
          legenda=_sec('carrossel-perguntas-sistema-ia/legenda.md', '## Instagram'), serie='Segurança e IA',
-         nota='Capa dark com o cadeado entrelaçado em 5 PERGUNTAS; perguntas alternando osso (ficha técnica) e tinta, com a resposta esperada e a da NEXA; fecho lima: se a resposta for confia, desconfie.'))
+         nota='Capa dark com uma mão segurando a caneta sobre um contrato desenhado, prestes a assinar (versão com pincel: antes de assinar escrito na folha); perguntas alternando osso (ficha técnica) e tinta, com a resposta esperada e a da NEXA; fecho lima: se a resposta for confia, desconfie.'))
 add(dict(id='carrossel-plano-de-ia', titulo='Todo mundo quer IA. Quase ninguém tem plano.', produto='nexa', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-plano-de-ia', telas=[S + 'carrossel-plano-de-ia/out/card-*.jpg', S + 'carrossel-plano-de-ia/out-pincel/card-*.jpg'], medida='4:5 · 7 telas',
          legenda=_sec('carrossel-plano-de-ia/legenda.md', '## Instagram'), serie='Segurança e IA',
