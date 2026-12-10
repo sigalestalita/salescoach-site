@@ -11,6 +11,6 @@ for p in $EXTRA "3,3" "$((W-4)),3" "3,$((H/2))" "$((W-4)),$((H/2))" "3,$((H-4))"
 done
 eval convert "$1" -fuzz ${FUZZ:-7}% -fill "'#ff00ff'" $SEEDS $T-f.png
 convert $T-f.png -fill white +opaque '#ff00ff' -fill black -opaque '#ff00ff' -morphology Open Disk:1 -blur 0x1.3 $T-m.png
-convert "$1" -colorspace gray -level 0%,97% +level-colors '#10120e','#eefcc4' $T-d.png
+convert "$1" -colorspace gray -level 0%,97% +level-colors "${C1:-#10120e}","${C2:-#eefcc4}" $T-d.png
 convert $T-d.png $T-m.png -alpha off -compose CopyOpacity -composite -trim +repage "$2"
 rm -f $T-*.png

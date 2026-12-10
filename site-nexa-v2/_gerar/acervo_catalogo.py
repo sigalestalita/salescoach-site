@@ -71,15 +71,31 @@ add(dict(id='claude-nao-resolve', titulo='5 problemas da empresa que o Claude n�
 add(dict(id='seguranca-01-rosto', titulo='O risco tem rosto.', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'posts-seguranca-ia', telas=[S + 'posts-seguranca-ia/out/01-rosto.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('posts-seguranca-ia/legendas.md', '## 1 · O risco tem rosto.'), serie='Segurança e IA',
-         nota='62% das violações envolvem o fator humano (Verizon DBIR 2026). Homem ao telefone recortado em duotone dentro de ROSTO.'))
+         nota='Dark: fundo tinta, homem ao telefone em P&B dentro de ROSTO (lima). 62% das violações envolvem o fator humano (Verizon DBIR 2026).'))
 add(dict(id='seguranca-02-controle', titulo='IA sem controle é o risco.', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'posts-seguranca-ia', telas=[S + 'posts-seguranca-ia/out/02-controle.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('posts-seguranca-ia/legendas.md', '## 2 · IA sem controle é o risco.'), serie='Segurança e IA',
-         nota='97% das empresas com incidente envolvendo IA não tinham controle de acesso à IA (IBM 2025). Mão com chave atravessando CONTROLE.'))
+         nota='Light: ficha técnica em osso com grade, mão com chave atravessando CONTROLE, checklist permissão/limite/registro. 97% sem controle de acesso à IA (IBM 2025).'))
 add(dict(id='seguranca-03-protege', titulo='A IA também protege.', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'posts-seguranca-ia', telas=[S + 'posts-seguranca-ia/out/03-protege.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('posts-seguranca-ia/legendas.md', '## 3 · A IA também protege.'), serie='Segurança e IA',
-         nota='US$ 1,9 mi a menos por vazamento para quem usa IA na segurança (IBM 2026). Analista de segurança recortada dentro de PROTEGE.'))
+         nota='Oliva: analista em duotone lima com interface de monitoramento (cantoneiras, varredura, painel). US$ 1,9 mi a menos por vazamento com IA na segurança (IBM 2026).'))
+add(dict(id='seguranca-04-time-usa-ia', titulo='Seu time já usa IA. Só não te contou.', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'posts-seguranca-ia', telas=[S + 'posts-seguranca-ia/out/04-time-usa-ia.jpg'], medida='4:5 · 1 tela',
+         legenda=_sec('posts-seguranca-ia/legendas.md', '## 4 · Seu time já usa IA.'), serie='Segurança e IA',
+         nota='Lima: mulher fazendo shh com o celular, cabelo entrando em JÁ USA IA. 78% de quem usa IA leva a própria ferramenta (Microsoft e LinkedIn 2024).'))
+add(dict(id='seguranca-05-planilha', titulo='Sua empresa roda em planilha?', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'posts-seguranca-ia', telas=[S + 'posts-seguranca-ia/out/05-planilha.jpg'], medida='4:5 · 1 tela',
+         legenda=_sec('posts-seguranca-ia/legendas.md', '## 5 · Sua empresa roda em planilha?'), serie='Segurança e IA',
+         nota='Dark: planilha impressa amassada atravessando PLANILHA?, etiquetas de erro em lima. 9 em 10 planilhas auditadas tinham erro (Panko).'))
+add(dict(id='carrossel-5-perguntas-sistema-ia', titulo='5 perguntas antes de contratar um sistema feito com IA', produto='nexa', editoria='Conteúdo', formato='Carrossel',
+         pasta=S + 'carrossel-perguntas-sistema-ia', telas=[S + 'carrossel-perguntas-sistema-ia/out/card-*.jpg'], medida='4:5 · 7 telas',
+         legenda=_sec('carrossel-perguntas-sistema-ia/legenda.md', '## Instagram'), serie='Segurança e IA',
+         nota='Capa dark com o cadeado entrelaçado em 5 PERGUNTAS; perguntas alternando osso (ficha técnica) e tinta, com a resposta esperada e a da NEXA; fecho lima: se a resposta for confia, desconfie.'))
+add(dict(id='carrossel-plano-de-ia', titulo='Todo mundo quer IA. Quase ninguém tem plano.', produto='nexa', editoria='Conteúdo', formato='Carrossel',
+         pasta=S + 'carrossel-plano-de-ia', telas=[S + 'carrossel-plano-de-ia/out/card-*.jpg'], medida='4:5 · 7 telas',
+         legenda=_sec('carrossel-plano-de-ia/legenda.md', '## Instagram'), serie='Segurança e IA',
+         nota='Work Trend Index 2024: 79%, 60%, 75%, 39%, um número por tela com barra, cada tela num fundo (oliva, lima, tinta, osso); plano em 3 passos; fecho lima.'))
 add(dict(id='seguranca-sem-ia', titulo='Sem IA. Invadido mesmo assim.', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'post-seguranca-ia', telas=[S + 'post-seguranca-ia/out/post-sem-ia.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-seguranca-ia/legenda.md', '## Instagram (versão "Sem IA. Invadido mesmo assim.")'),
