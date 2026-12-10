@@ -6,7 +6,17 @@
 .t1 { left: 60px; top: 196px; font-size: 196px; z-index: 3; }
 .t2 { left: 56px; top: 372px; font-size: 236px; }
 .t2.contorno { color: transparent; -webkit-text-stroke: 2.5px var(--tinta); z-index: 2; }
-.pessoa { left: 430px; top: 600px; width: 640px; z-index: 1; filter: drop-shadow(-20px 30px 50px rgba(16,18,14,.25)); }
+.pessoa { left: 310px; top: 560px; width: 900px; z-index: 1; filter: drop-shadow(-20px 30px 50px rgba(16,18,14,.28)); }
+/* conversa desenhada dentro da tela do celular (tela branca da foto, inclinada ~ -3,3°) */
+.tela { left: 665px; top: 584px; width: 216px; height: 360px; transform: rotate(-3.3deg); transform-origin: left top; z-index: 2; padding: 16px 12px; font-family: 'Inter Tight'; color: var(--tinta); }
+.tela-top { font: 500 9px/1 'JetBrains Mono'; text-transform: uppercase; letter-spacing: .05em; opacity: .55; padding-bottom: 10px; border-bottom: 1px solid rgba(16,18,14,.12); }
+.tela-msg { margin: 14px 0 0 22px; background: var(--tinta); color: var(--osso); border-radius: 12px 12px 3px 12px; padding: 9px 10px; font: 500 12.5px/1.25 'Inter Tight'; }
+.tela-arq { display: grid; grid-template-columns: 26px 1fr; column-gap: 8px; align-items: center; margin: 8px 0 0 50px; border: 1px solid rgba(16,18,14,.2); border-radius: 9px; padding: 7px; font: 600 10.5px/1.2 'Inter Tight'; }
+.tela-arq b { grid-row: span 2; height: 30px; border-radius: 4px; background: var(--lima); display: grid; place-items: center; font: 500 8px 'JetBrains Mono'; }
+.tela-arq small { font-weight: 500; font-size: 9px; opacity: .55; }
+.tela-resp { display: flex; gap: 5px; margin-top: 16px; }
+.tela-resp i { width: 7px; height: 7px; border-radius: 50%; background: var(--tinta); opacity: .35; }
+.tela-aviso { position: absolute; left: 12px; top: 210px; font: 500 9px/1 'JetBrains Mono'; text-transform: uppercase; letter-spacing: .05em; background: var(--lima); padding: 5px 6px; border-radius: 4px; }
 .sub { left: 64px; top: 640px; font: 600 50px/1 'Inter Tight'; letter-spacing: -.04em; z-index: 3; }
 .num { left: 60px; top: 860px; font: 400 170px/.84 'Anton'; z-index: 3; }
 .num-txt { left: 64px; top: 1020px; width: 330px; font: 600 25px/1.25 'Inter Tight'; letter-spacing: -.02em; z-index: 3; }
@@ -21,14 +31,18 @@
 .frase { font-weight: 300 !important; }
 .frase b { font-weight: 600 !important; }
 .sub { font-weight: 300 !important; }
-.p4 { left: 60px; top: 712px; font-size: 56px; color: var(--tinta); -webkit-text-stroke: 1.5px var(--tinta); transform: rotate(-4deg); }
+.p4 { left: 56px; top: 612px; font-size: 48px; color: var(--tinta); -webkit-text-stroke: 1.5px var(--tinta); transform: rotate(-4deg); }
 </style></head><body><div class="card" id="post">
 <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs tag">Fábrica de soluções</div>
 <div class="abs big t2">Já usa IA.</div>
-<img class="abs pessoa" src="img/shh-fade.png" alt="">
+<img class="abs pessoa" src="img/maos.png" alt="">
+<div class="abs tela"><div class="tela-top">IA pessoal · conta grátis</div>
+  <div class="tela-msg">Resume essa planilha de clientes e monta a proposta?</div>
+  <div class="tela-arq"><b>XLS</b>clientes_2026.xlsx<small>3.214 linhas · CPF, e-mail</small></div>
+  <div class="tela-resp"><i></i><i></i><i></i></div>
+  <div class="tela-aviso">fora da empresa</div></div>
 <div class="abs big t1">Seu time</div>
-<div class="abs sub">Só não te contou.</div>
-<div class="abs pincel p4">escondido.</div>
+<div class="abs pincel p4">Só não te contou.</div>
 <div class="abs num">78%</div>
 <div class="abs num-txt">de quem usa IA no trabalho leva a própria ferramenta.</div>
 <div class="abs mono fonte">Microsoft e LinkedIn · Work Trend Index 2024</div>
