@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>IA sem controle.</title>
+<link rel="stylesheet" href="base.css"><style>
+.card { background: var(--osso); color: var(--tinta); }
+.grade { left: 0; top: 0; width: 1080px; height: 1350px; background-image: linear-gradient(rgba(16,18,14,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(16,18,14,.06) 1px, transparent 1px); background-size: 54px 54px; background-position: 10px 10px; }
+.marca { width: 26px; height: 26px; border-color: var(--tinta); border-style: solid; border-width: 0; opacity: .5; }
+.tag { color: var(--tinta); }
+.rotulo { right: 64px; top: 70px; text-align: right; }
+.rotulo i { display: block; font-style: normal; opacity: .5; }
+.t1 { left: 60px; top: 236px; font-size: 176px; }
+.t2 { left: 58px; top: 430px; font-size: 262px; }
+.t2.contorno { color: transparent; -webkit-text-stroke: 2.5px var(--osso); }
+.chave { left: 470px; top: 120px; width: 330px; filter: drop-shadow(18px 26px 26px rgba(16,18,14,.28)); }
+.anot { left: 812px; top: 250px; width: 210px; }
+.anot::before { content: ''; position: absolute; left: -64px; top: 8px; width: 52px; height: 1.5px; background: var(--tinta); }
+.num-wrap { left: 64px; top: 930px; }
+.num { position: relative; isolation: isolate; font: 400 220px/.84 'Anton'; }
+.num::after { content: ''; position: absolute; left: -10px; right: -14px; bottom: 6px; height: 74px; background: var(--lima); z-index: -1; }
+.num-txt { left: 64px; top: 1132px; width: 470px; font: 600 28px/1.25 'Inter Tight'; letter-spacing: -.02em; }
+.fonte { left: 64px; top: 1250px; opacity: .55; }
+.check { left: 620px; top: 1030px; width: 396px; }
+.check .mono { opacity: .6; margin-bottom: 18px; }
+.check div.item { display: flex; align-items: center; gap: 16px; font: 700 38px/1 'Inter Tight'; letter-spacing: -.02em; padding: 13px 0; border-top: 1.5px solid rgba(16,18,14,.18); }
+.check div.item span { width: 30px; height: 30px; border-radius: 6px; background: var(--lima); border: 2px solid var(--tinta); display: grid; place-items: center; font-size: 20px; }
+@font-face { font-family: 'Pincel'; src: url(fonts/RockSalt.ttf); }
+@font-face { font-family: 'Inter Tight'; font-weight: 300; src: url(fonts/InterTight-300.ttf); }
+@font-face { font-family: 'Inter Tight'; font-weight: 200; src: url(fonts/InterTight-200.ttf); }
+.pincel { font-family: 'Pincel'; font-weight: 400; line-height: 1.3; white-space: nowrap; letter-spacing: -.04em; paint-order: stroke fill; z-index: 5; }
+.num-txt { font-weight: 300 !important; }
+.p2 { left: 612px; top: 930px; font-size: 58px; color: var(--oliva); -webkit-text-stroke: 2px var(--oliva); transform: rotate(-5deg); }
+.check { top: 1050px !important; }
+</style></head><body><div class="card" id="post">
+<div class="abs grade"></div>
+<div class="abs marca" style="left:24px;top:24px;border-left-width:1.5px;border-top-width:1.5px"></div>
+<div class="abs marca" style="right:24px;top:24px;border-right-width:1.5px;border-top-width:1.5px"></div>
+<div class="abs marca" style="left:24px;bottom:24px;border-left-width:1.5px;border-bottom-width:1.5px"></div>
+<div class="abs marca" style="right:24px;bottom:24px;border-right-width:1.5px;border-bottom-width:1.5px"></div>
+<img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs tag">Fábrica de soluções</div>
+<div class="abs big t1">IA sem</div>
+<div class="abs big t2">Controle</div>
+<img class="abs chave" src="img/chave-osso-fade.png" alt="">
+<div class="abs mono anot">Fig. 01<br>Chave de acesso<br><span style="opacity:.5">sem dono, sem limite</span></div>
+<div class="abs num-wrap"><div class="num">97%</div></div>
+<div class="abs num-txt">das empresas com incidente envolvendo IA não tinham controle de acesso à IA.</div>
+<div class="abs mono fonte">Fonte: IBM, Cost of a Data Breach 2025</div>
+<div class="abs pincel p2">com regra.</div>
+<div class="abs check"><div class="mono">Na NEXA, a IA trabalha com</div>
+<div class="item"><span>✓</span>Permissão</div><div class="item"><span>✓</span>Limite</div><div class="item"><span>✓</span>Registro</div></div>
+<svg class="abs grao" viewBox="0 0 1080 1350"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0"/></filter><rect width="1080" height="1350" filter="url(#g)" opacity=".05"/></svg>
+</div><script src="base.js"></script></body></html>

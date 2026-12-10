@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>A IA também protege.</title>
+<link rel="stylesheet" href="base.css"><style>
+.card { background: radial-gradient(80% 60% at 50% 32%, #3e5508 0%, #24320a 50%, #111608 100%); color: var(--osso); }
+.pontos { left: 0; top: 0; width: 1080px; height: 1350px; background-image: radial-gradient(rgba(212,249,105,.16) 1.2px, transparent 1.4px); background-size: 27px 27px; -webkit-mask-image: radial-gradient(60% 50% at 50% 35%, #000, transparent); }
+.tag { color: var(--lima); }
+.rotulo { right: 64px; top: 70px; text-align: right; color: var(--lima); }
+.rotulo i { display: block; font-style: normal; color: var(--osso); opacity: .55; }
+.pessoa { left: 200px; top: 150px; width: 680px; }
+.hud { left: 420px; top: 230px; width: 250px; height: 290px; }
+.hud b { position: absolute; width: 38px; height: 38px; border: 0 solid var(--lima); }
+.hud .scan { position: absolute; left: -30px; right: -30px; top: 62%; height: 2px; background: var(--lima); box-shadow: 0 0 16px 3px rgba(212,249,105,.55); opacity: .8; }
+.hud-label { left: 420px; top: 196px; color: var(--lima); }
+.lado { left: 64px; top: 330px; color: var(--osso); }
+.lado div { margin-bottom: 14px; }
+.lado b { color: var(--lima); font-weight: 500; }
+.painel { right: 64px; top: 600px; width: 330px; padding: 20px 22px; border: 1.5px solid var(--lima); background: rgba(12,16,6,.6); }
+.painel .mono { color: var(--lima); font-size: 13px; }
+.painel .n { font: 400 74px/.9 'Anton'; white-space: nowrap; color: var(--lima); margin: 10px 0 8px; }
+.painel p { font: 500 20px/1.3 'Inter Tight'; }
+.t1 { left: 60px; top: 900px; font-size: 120px; color: var(--osso); }
+.t2 { left: 52px; top: 1000px; font-size: 300px; color: var(--lima); }
+.frase { left: 64px; right: 64px; top: 1268px; font: 500 23px/1.3 'Inter Tight'; color: var(--osso); }
+.frase b { color: var(--lima); font-weight: 600; }
+@font-face { font-family: 'Pincel'; src: url(fonts/RockSalt.ttf); }
+@font-face { font-family: 'Inter Tight'; font-weight: 300; src: url(fonts/InterTight-300.ttf); }
+@font-face { font-family: 'Inter Tight'; font-weight: 200; src: url(fonts/InterTight-200.ttf); }
+.pincel { font-family: 'Pincel'; font-weight: 400; line-height: 1.3; white-space: nowrap; letter-spacing: -.04em; paint-order: stroke fill; z-index: 5; }
+.frase { font-weight: 300 !important; }
+.painel p { font-weight: 300 !important; }
+.frase b { font-weight: 500 !important; }
+.p3 { left: 700px; top: 880px; font-size: 62px; color: var(--lima); -webkit-text-stroke: 2px var(--lima); transform: rotate(-6deg); }
+</style></head><body><div class="card" id="post">
+<div class="abs pontos"></div>
+<img class="abs logo" src="img/nexa-claro.svg" alt="NEXA"><div class="abs tag">Fábrica de soluções</div>
+<img class="abs pessoa" src="img/analista-lima-fade.png" alt="">
+<div class="abs mono hud-label">● Monitorando · identidade verificada</div>
+<div class="abs hud">
+  <b style="left:0;top:0;border-left-width:3px;border-top-width:3px"></b><b style="right:0;top:0;border-right-width:3px;border-top-width:3px"></b>
+  <b style="left:0;bottom:0;border-left-width:3px;border-bottom-width:3px"></b><b style="right:0;bottom:0;border-right-width:3px;border-bottom-width:3px"></b>
+  <div class="scan"></div></div>
+<div class="abs mono lado"><div>Acesso <b>autorizado</b></div><div>Padrão <b>normal</b></div><div>Alerta <b>0</b></div></div>
+<div class="abs painel"><div class="mono">Impacto · IBM 2026</div><div class="n">US$ 1,9 mi</div><p>a menos por vazamento para quem usa IA na segurança.</p></div>
+<div class="abs big t1">A IA também</div>
+<div class="abs pincel p3">com gente.</div>
+<div class="abs big t2">Protege.</div>
+<p class="abs frase">Na NEXA, a IA monitora e acelera a resposta. <b>E gente de verdade cuida do resto.</b></p>
+<svg class="abs grao" viewBox="0 0 1080 1350"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0"/></filter><rect width="1080" height="1350" filter="url(#g)" opacity=".08"/></svg>
+</div><script src="base.js"></script></body></html>

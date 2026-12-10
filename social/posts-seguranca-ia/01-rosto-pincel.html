@@ -1,0 +1,40 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>O risco tem rosto.</title>
+<link rel="stylesheet" href="base.css"><style>
+.card { background: radial-gradient(70% 55% at 72% 42%, #262d18 0%, #161911 55%, #0c0d0a 100%); color: var(--osso); }
+.tag { color: var(--osso); }
+.rotulo { right: 64px; top: 70px; text-align: right; color: var(--lima); }
+.rotulo i { display: block; font-style: normal; color: var(--osso); opacity: .5; }
+.t1 { left: 60px; top: 250px; font-size: 200px; color: var(--osso); }
+.t2 { left: 60px; top: 418px; font-size: 200px; color: var(--osso); }
+.t3 { left: 52px; top: 600px; font-size: 330px; color: var(--lima); letter-spacing: -.005em; }
+.t3.contorno { color: transparent; -webkit-text-stroke: 2.5px var(--lima); }
+.pessoa { left: 370px; top: 250px; width: 800px; filter: drop-shadow(-30px 20px 60px rgba(0,0,0,.55)); }
+.num { left: 60px; top: 960px; font: 400 210px/.84 'Anton'; color: var(--lima); }
+.num-txt { left: 64px; top: 1150px; width: 470px; font: 600 28px/1.25 'Inter Tight'; letter-spacing: -.02em; }
+.fonte { left: 64px; top: 1250px; color: var(--osso); opacity: .55; }
+.linha { left: 64px; top: 945px; width: 70px; height: 3px; background: var(--lima); }
+.frase { right: 64px; top: 1222px; width: 420px; text-align: right; font: 500 22px/1.35 'Inter Tight'; color: var(--osso); }
+.frase b { color: var(--lima); font-weight: 600; }
+@font-face { font-family: 'Pincel'; src: url(fonts/RockSalt.ttf); }
+@font-face { font-family: 'Inter Tight'; font-weight: 300; src: url(fonts/InterTight-300.ttf); }
+@font-face { font-family: 'Inter Tight'; font-weight: 200; src: url(fonts/InterTight-200.ttf); }
+.pincel { font-family: 'Pincel'; font-weight: 400; line-height: 1.3; white-space: nowrap; letter-spacing: -.04em; paint-order: stroke fill; z-index: 5; }
+.num-txt { font-weight: 300 !important; }
+.frase { font-weight: 300 !important; }
+.frase b { font-weight: 500 !important; }
+.p1 { left: 160px; top: 872px; font-size: 54px; color: var(--lima); -webkit-text-stroke: 2px var(--lima); transform: rotate(-6deg); }
+</style></head><body><div class="card" id="post">
+<img class="abs logo" src="img/nexa-claro.svg" alt="NEXA"><div class="abs tag">Fábrica de soluções</div>
+<div class="abs big t1">O risco</div>
+<div class="abs big t2">tem</div>
+<div class="abs big t3">Rosto.</div>
+<img class="abs pessoa" src="img/rosto-pb-fade.png" alt="">
+<div class="abs big t3 contorno">Rosto.</div>
+<div class="abs linha"></div>
+<div class="abs num">62%</div>
+<div class="abs pincel p1">humano.</div>
+<div class="abs num-txt">das violações envolvem uma pessoa: uma senha, um clique, uma ligação.</div>
+<div class="abs mono fonte">Fonte: Verizon DBIR 2026</div>
+<p class="abs frase">Por isso todo sistema da NEXA nasce com <b>acesso mínimo, dupla verificação e registro de cada acesso.</b></p>
+<svg class="abs grao" viewBox="0 0 1080 1350"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .5 0"/></filter><rect width="1080" height="1350" filter="url(#g)" opacity=".07"/></svg>
+</div><script src="base.js"></script></body></html>
