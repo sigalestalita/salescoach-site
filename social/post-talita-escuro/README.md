@@ -7,8 +7,8 @@ Linha de posts com a Talita no front para humanizar o perfil da NEXA, vendendo s
 Layout (a partir do post de que ela gostou): fundo quase preto, foto à direita esfumada, texto à esquerda com hierarquia fixa:
 1. sem selo de nome (pedido da Talita);
 2. rótulo pequeno em caixa alta com ponto lima;
-3. título em dois pesos (Inter Tight 300 nas linhas de contexto, 800 na frase-chave, a última em lima);
-4. pincel lima logo abaixo, como continuação;
+3. título em dois pesos (Inter Tight 300 nas linhas de contexto, 800 branco na frase-chave);
+4. frase manuscrita (Rock Salt) só em lima, sem fundo, logo abaixo;
 5. apoio curto em cinza (opcional);
 6. assinatura NEXA · Fábrica de soluções no rodapé.
 
