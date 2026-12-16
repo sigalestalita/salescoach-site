@@ -74,7 +74,8 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40p
 #p4 .marca { left: 50%; bottom: 96px; transform: translateX(-50%); --w: 170px; filter: drop-shadow(0 2px 10px rgba(0,0,0,.45)); }
 
 /* ── p5 · teclas (meio) ── */
-#p5 .marca { left: 64px; top: 64px; --w: 150px; }
+#p5 .marca { left: 50%; bottom: 72px; transform: translateX(-50%); --w: 150px; }
+#p5 .apoio { left: 0; right: 0; bottom: 196px; text-align: center; font-size: 64px; }
 
 /* ── p6 · macropad (meio) ── */
 #p6 { background: #dcdcd8; }
@@ -89,13 +90,13 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40p
 
 /* ── p7 · teclado (fundo) ── */
 #p7 { background: #fff; }
-#p7 .obj { left: 40px; top: 556px; width: 1000px; height: 600px; overflow: hidden; }
-#p7 .obj img { width: 760px; position: absolute; left: 0; top: -150px; }
+#p7 .obj { left: 40px; top: 500px; width: 1000px; height: 600px; overflow: hidden; }
+#p7 .obj img { width: 640px; position: absolute; left: 90px; top: -130px; mix-blend-mode: multiply; filter: brightness(1.05) contrast(1.04); }
 #p7 .obj::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: linear-gradient(rgba(255,255,255,0), #fff); }
 #p7 .marca { left: 150px; top: 100px; --w: 160px; }
-#p7 h1 { left: 146px; top: 214px; font-size: 92px; line-height: .96; }
-#p7 .fim { right: 96px; bottom: 96px; text-align: right; font-size: 100px; }
-#p7 .fim .pincel { font-size: 54px; margin-top: 6px; }
+#p7 h1 { left: 146px; top: 214px; font-size: 90px; line-height: .96; }
+#p7 .fim { right: 84px; bottom: 84px; text-align: right; font-size: 78px; }
+#p7 .fim .pincel { font-size: 46px; margin-top: 8px; }
 
 /* ── p8 · ele vendia (topo) ── */
 #p8 { background: #aeaaa8; }
@@ -129,7 +130,7 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40p
 <div class="slide" id="p3">
   <img class="abs cover" src="img/campo.jpg">
   <div class="abs t tit">Explicando<br><span class="l">IA na empresa</span><br>como se<br>fosse futebol</div>
-  <div class="abs nota">pra quem acha que é só contratar um centroavante</div>
+  <div class="abs nota">pra quem acha que contratar o Claude resolve tudo</div>
   <div class="abs marca clara"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
 </div>
 
@@ -154,6 +155,7 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40p
 <!-- p5 · meio -->
 <div class="slide" id="p5">
   <img class="abs cover" src="img/teclas.jpg">
+  <div class="abs apoio tit">A NEXA faz isso <span class="pincel" style="font-size:40px">pelo seu negócio</span></div>
   <div class="abs marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
 </div>
 
@@ -170,8 +172,8 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40p
 <div class="slide" id="p7">
   <div class="abs obj"><img src="img/teclado.jpg"></div>
   <div class="abs marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
-  <h1 class="abs tit">Nós construímos<br>o sistema da<br><span class="marcador">sua empresa</span></h1>
-  <div class="abs fim tit">Bora<br><span class="pincel">construir</span></div>
+  <h1 class="abs tit">Nós construímos<br>o sistema que a sua<br><span class="marcador">empresa precisa,</span></h1>
+  <div class="abs fim tit">Não o que ela<br><span class="pincel">não sabe usar</span></div>
 </div>
 
 <!-- p8 · topo -->

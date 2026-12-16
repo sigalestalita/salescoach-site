@@ -32,7 +32,7 @@ A NEXA integra o que você já usa e constrói o que falta, pra informação and
 
 Explicando IA na empresa como se fosse futebol ⚽
 
-Contratar uma ferramenta de IA e esperar resultado é como contratar um centroavante e esquecer o resto do time. Sem processo, dados e alguém pra armar a jogada, a bola não chega.
+Assinar o Claude (ou qualquer IA) e esperar resultado é como contratar um centroavante e esquecer o resto do time. Sem processo, dados e alguém pra armar a jogada, a bola não chega.
 
 Na NEXA a gente monta o time inteiro: diagnóstico do processo, dados organizados, a solução certa e o acompanhamento depois do apito.
 
@@ -53,17 +53,17 @@ Pega o seu papelzinho 👇
 
 #nexa #automacao #agentedeia #softwaresobmedida #integracao
 
-### p5 · Todo mundo quer IA, quase ninguém mapeia o processo (meio)
+### p5 · Toda empresa quer IA, mas nenhuma sabe como começar (meio)
 
-Todo mundo quer IA, quase ninguém mapeia o processo
+Toda empresa quer IA, mas nenhuma sabe como começar
 
-IA em cima de processo confuso só deixa a confusão mais rápida. O ganho de verdade vem quando alguém olha o caminho inteiro, tira o que sobra e só então automatiza.
+O mercado fala de IA o tempo todo, e a pergunta que fica é por onde começar sem gastar à toa. A resposta não é uma ferramenta: é olhar o processo, achar onde a IA resolve uma dor real e construir a solução em volta disso.
 
-É por aí que a NEXA começa.
+A NEXA faz isso pelo seu negócio: diagnóstico, solução sob medida e acompanhamento depois de colocar em uso.
 
 🔗 Agende uma conversa pelo link na bio.
 
-#nexa #ia #processos #automacao #transformacaodigital
+#nexa #ia #inteligenciaartificial #automacao #transformacaodigital
 
 ### p6 · IA não conserta processo torto (meio)
 
@@ -75,13 +75,11 @@ Antes de colocar IA em qualquer coisa, a NEXA mapeia o processo, redesenha o que
 
 #nexa #ia #processos #automacao #consultoriadeia
 
-### p7 · Nós construímos o sistema da sua empresa (fundo)
+### p7 · Nós construímos o sistema que a sua empresa precisa (fundo)
 
-Nós construímos o sistema da sua empresa
+Nós construímos o sistema que a sua empresa precisa, não o que ela não sabe usar
 
-Bora construir?
-
-Painel, portal, ERP, integração ou agente de IA: a NEXA entende como a sua empresa trabalha e constrói a solução do jeito dela, sem forçar o processo a caber num software pronto.
+Software pronto costuma vir cheio de tela que ninguém abre e sem aquilo que o seu time realmente faz todo dia. A NEXA entende como a sua empresa trabalha e constrói o sistema do jeito dela: CRM, ERP, integrações e IA em volta do seu processo.
 
 Primeiro passo: uma conversa de diagnóstico, sem custo.
 🔗 Link na bio.
