@@ -144,6 +144,14 @@ add(dict(id='talita-prompt', titulo='Talita no front: prompt', produto='nexa', e
          pasta=S + 'post-talita-prompt', telas=[S + 'post-talita-prompt/out/feed.jpg', S + 'post-talita-prompt/out/story.jpg'], medida='4:5 e 9:16',
          legenda=_arq('post-talita-prompt/legenda.md'), serie='Fábrica de soluções',
          nota='Releitura fiel: Talita parada no meio da multidão em movimento, P&B, com o bloco PROMPT e o texto da fábrica.'))
+add(dict(id='historias-fabrica', titulo='Carrossel história: a Carla e a planilha de segunda', produto='nexa', editoria='Conteúdo', formato='Carrossel',
+         pasta=S + 'carrossel-historias', telas=[S + 'carrossel-historias/out/fabrica-*.jpg'], medida='4:5 · 8 telas',
+         legenda=_sec('carrossel-historias/legenda.md', '## Fábrica · a Carla e a planilha de segunda'), serie='Fábrica de soluções',
+         nota='Formato post de texto com avatar da Talita. História ilustrativa, personagem fictícia.'))
+add(dict(id='historias-salescoach', titulo='Carrossel história: o Rafael e a venda que escapou', produto='sales-coach', editoria='Conteúdo', formato='Carrossel',
+         pasta=S + 'carrossel-historias', telas=[S + 'carrossel-historias/out/salescoach-*.jpg'], medida='4:5 · 8 telas',
+         legenda=_sec('carrossel-historias/legenda.md', '## Sales Coach · o Rafael e a venda que escapou'),
+         nota='Formato post de texto com avatar da Talita. História ilustrativa, personagem fictício.'))
 add(dict(id='2020-2026', titulo='2020 e 2026: as ferramentas que mudaram tudo', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'post-2020-2026', telas=[S + 'post-2020-2026/out/post.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-2020-2026/legenda.md', '## Instagram'), serie='Fábrica de soluções',
