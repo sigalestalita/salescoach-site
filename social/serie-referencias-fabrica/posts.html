@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NEXA · série fábrica (releituras)</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 200; src: url(fonts/inter-tight-200-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 200; src: url(fonts/inter-tight-200-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F; }
+@font-face { font-family: 'Inter Tight'; font-weight: 300; src: url(fonts/inter-tight-300-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(fonts/inter-tight-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 500; src: url(fonts/inter-tight-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(fonts/inter-tight-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 700; src: url(fonts/inter-tight-700-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Caveat'; font-weight: 600; src: url(fonts/caveat-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Caveat'; font-weight: 600; src: url(fonts/caveat-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F; }
+:root { --tinta: #10120e; --lima: #d4f969; --oliva: #587406; --osso: #f3f4ee; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: 'Inter Tight', sans-serif; color: var(--tinta); flex: none; }
+.abs { position: absolute; }
+.cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+svg.nexa path { fill: none; stroke-width: 12; stroke-linecap: round; }
+.grao { inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .55; }
+
+/* ── 1 · visitas (topo) ── */
+#p1 { background: #c9c9c7; }
+#p1 .foto { inset: 0; z-index: 0; }
+#p1 .foto img { width: 1080px; height: 1350px; object-fit: cover; object-position: center bottom; position: absolute; top: 0; }
+#p1 .foto::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(236,236,234,.85) 0%, rgba(236,236,234,.55) 40%, rgba(236,236,234,0) 58%); }
+#p1 .fantasma { left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 104px; font: 300 26px/1 'Inter Tight'; color: rgba(16,18,14,.28); z-index: 3; }
+#p1 .chip { left: 50%; top: 186px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 9px 18px 9px 12px; border-radius: 99px; background: #f7f7f5; border: 1px solid rgba(16,18,14,.14); font: 500 17px/1 'Inter Tight'; color: #3d4039; }
+#p1 .chip i { width: 28px; height: 28px; border-radius: 50%; background: var(--tinta); display: grid; place-items: center; }
+#p1 .chip i::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--lima); }
+#p1 h1 { left: 0; right: 0; top: 246px; text-align: center; letter-spacing: -.04em; line-height: .98; }
+#p1 h1 b { display: block; font: 600 116px/1 'Inter Tight'; letter-spacing: -.045em; }
+#p1 h1 span { display: block; font: 200 116px/1.04 'Inter Tight'; letter-spacing: -.04em; }
+#p1 .pilula { left: 50%; top: 498px; transform: translateX(-50%); background: var(--tinta); color: #fff; font: 600 36px/1 'Inter Tight'; letter-spacing: -.01em; padding: 18px 28px; border-radius: 20px; white-space: nowrap; }
+#p1 .leia { left: 0; right: 0; top: 598px; text-align: center; font: 500 19px/1 'Inter Tight'; letter-spacing: .14em; color: #3d4039; }
+#p1 .leia b { color: var(--oliva); font-weight: 600; }
+
+/* ── 2 · conectado em nada (topo) ── */
+#p2 .mar { left: 0; top: 0; width: 1080px; height: 724px; overflow: hidden; }
+#p2 .mar img { width: 1080px; height: 724px; object-fit: cover; object-position: center 70%; }
+#p2 .rua { left: 0; top: 724px; width: 1080px; height: 626px; overflow: hidden; }
+#p2 .rua img { width: 1080px; height: 720px; object-fit: cover; object-position: center top; margin-top: -10px; }
+#p2 .t { left: 150px; color: #fff; text-shadow: 0 6px 40px rgba(0,0,0,.25); }
+#p2 .t1 { top: 292px; font: 400 44px/1 'Inter Tight'; letter-spacing: -.02em; }
+#p2 .t1 b { font-weight: 700; }
+#p2 .t2 { top: 338px; font: 700 168px/.92 'Inter Tight'; letter-spacing: -.055em; }
+#p2 .rod { left: 140px; right: 140px; bottom: 44px; display: flex; justify-content: space-between; align-items: center; color: #fff; font: 600 21px/1 'Inter Tight'; letter-spacing: .12em; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
+#p2 .rod svg { height: 21px; width: auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
+
+/* ── 3 · futebol (meio) ── */
+#p3 .t { left: 0; right: 0; top: 380px; text-align: center; color: #fff; font: 700 98px/.98 'Inter Tight'; letter-spacing: -.045em; text-shadow: 0 8px 40px rgba(0,0,0,.25); }
+#p3 .t .l { color: var(--lima); }
+#p3 .nota { left: 236px; top: 762px; width: 290px; text-align: center; transform: rotate(-3deg); font: 600 38px/1.08 'Caveat'; color: #fff; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+#p3 .rod { left: 100px; right: 100px; bottom: 80px; display: flex; justify-content: space-between; align-items: center; color: #fff; font: 500 20px/1 'Inter Tight'; }
+#p3 .rod svg { height: 18px; }
+
+/* ── 4 · panfleto (fundo) ── */
+#p4 .papel { left: 110px; top: 420px; width: 800px; transform: rotate(-7deg); transform-origin: 30% 30%; filter: drop-shadow(0 26px 22px rgba(0,0,0,.45)); }
+#p4 .folha { position: relative; height: 420px; background: #f4f4f0; padding: 96px 80px 0 130px;
+  background-image: linear-gradient(135deg, rgba(0,0,0,.05) 0 30%, rgba(255,255,255,0) 30% 55%, rgba(0,0,0,.04) 55% 70%, rgba(255,255,255,0) 70%), radial-gradient(120% 80% at 20% 20%, #fbfbf8, #e9e9e3); }
+#p4 h2 { font: 700 84px/.98 'Inter Tight'; letter-spacing: -.045em; color: var(--tinta); }
+#p4 h2 i { font-style: normal; background: linear-gradient(transparent 62%, var(--lima) 62% 92%, transparent 92%); }
+#p4 .abas { display: flex; gap: 0; padding-left: 52px; }
+#p4 .aba { width: 112px; height: 300px; background: radial-gradient(120% 80% at 30% 10%, #f8f8f4, #e6e6df); border-left: 2px dashed rgba(16,18,14,.18); position: relative; }
+#p4 .aba:first-child { border-left: 0; }
+#p4 .aba span { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%) rotate(-90deg); transform-origin: center; width: 270px; height: 70px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; font: 700 27px/1.05 'Inter Tight'; letter-spacing: -.02em; color: var(--tinta); white-space: nowrap; translate: 0 -110px; }
+#p4 .aba.vazia { background: none; border-left-color: transparent; }
+#p4 .aba.vazia::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: #f0f0ea; clip-path: polygon(0 0,100% 0,100% 40%,88% 100%,76% 30%,64% 90%,52% 20%,40% 80%,28% 30%,16% 100%,0 40%); }
+#p4 .aba.cai { transform: rotate(4deg); transform-origin: top center; }
+#p4 .site { left: 0; right: 0; top: 1120px; text-align: center; color: #fff; font: 600 28px/1 'Inter Tight'; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+
+/* ── 5 · teclas (meio) ── */
+#p5 .canto { font: 600 19px/1 'Inter Tight'; color: var(--tinta); }
+
+/* ── 6 · macropad (meio) ── */
+#p6 { background: #dcdcd8; }
+#p6 .moldura { left: 26px; top: 26px; right: 26px; bottom: 26px; border-radius: 46px; overflow: hidden; background: radial-gradient(90% 70% at 50% 30%, #ececea, #d9d8d5); box-shadow: 0 0 0 1px rgba(16,18,14,.08), inset 0 0 0 1px rgba(255,255,255,.6); }
+#p6 .moldura img { position: absolute; left: 90px; bottom: -170px; width: 1000px; -webkit-mask-image: radial-gradient(60% 52% at 62% 62%, #000 55%, transparent 100%); mask-image: radial-gradient(60% 52% at 62% 62%, #000 55%, transparent 100%); }
+#p6 .moldura::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#ececea 0%, rgba(236,236,234,0) 46%); }
+#p6 .z { z-index: 2; }
+#p6 .copy { left: 54px; top: 54px; font: 500 24px/1 'Inter Tight'; color: #3d4039; }
+#p6 .marca { right: 64px; top: 58px; }
+#p6 .marca svg { height: 20px; }
+#p6 h1 { left: 0; right: 0; top: 228px; text-align: center; font: 600 112px/.98 'Inter Tight'; letter-spacing: -.055em; }
+#p6 h1 .g { background: linear-gradient(90deg, #2b2d28, #7a7c74); -webkit-background-clip: text; color: transparent; }
+#p6 h1 .o { color: var(--oliva); }
+#p6 .script { left: 0; right: 0; top: 462px; text-align: center; font: 600 62px/1 'Caveat'; color: var(--oliva); transform: rotate(-3deg); }
+#p6 .corpo { left: 0; right: 0; top: 590px; text-align: center; font: 400 36px/1.34 'Inter Tight'; color: #55574f; letter-spacing: -.01em; }
+#p6 .feito { left: 70px; bottom: 70px; display: flex; align-items: center; gap: 14px; }
+#p6 .feito i { width: 58px; height: 58px; border-radius: 50%; background: var(--tinta); display: grid; place-items: center; }
+#p6 .feito i::after { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--lima); }
+#p6 .feito small { display: block; font: 400 18px/1.2 'Inter Tight'; color: #6d7067; }
+#p6 .feito b { font: 500 26px/1.2 'Inter Tight'; color: #3d4039; }
+
+/* ── 7 · teclado (fundo) ── */
+#p7 { background: #fff; }
+#p7 .obj { left: 40px; top: 556px; width: 1000px; height: 600px; overflow: hidden; }
+#p7 .obj img { width: 760px; position: absolute; left: 0; top: -150px; }
+#p7 .obj::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: linear-gradient(rgba(255,255,255,0), #fff); }
+#p7 .marca { left: 150px; top: 128px; display: flex; align-items: center; gap: 14px; }
+#p7 .marca i { width: 52px; height: 52px; border-radius: 50%; background: var(--tinta); display: grid; place-items: center; }
+#p7 .marca i::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--lima); }
+#p7 .marca b { display: block; font: 600 24px/1.1 'Inter Tight'; }
+#p7 .marca small { font: italic 300 22px/1.1 'Inter Tight'; color: #55574f; }
+#p7 h1 { left: 150px; top: 214px; font: 700 86px/.92 'Inter Tight'; letter-spacing: -.055em; }
+#p7 h1 .o { color: var(--oliva); }
+#p7 .fim { right: 110px; bottom: 70px; text-align: right; font: 700 92px/.92 'Inter Tight'; letter-spacing: -.055em; }
+#p7 .fim .o { color: var(--oliva); }
+
+/* ── 8 · ele vendia (topo) ── */
+#p8 h1 { left: 0; right: 0; top: 150px; text-align: center; font: 600 56px/1.14 'Inter Tight'; letter-spacing: -.035em; color: var(--tinta); }
+#p8 h1 i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--lima); box-shadow: 0 0 0 2px var(--oliva); margin-left: 4px; vertical-align: 2px; }
+#p8 .marca { left: 50%; bottom: 58px; transform: translateX(-50%); text-align: center; }
+#p8 .marca svg { height: 26px; }
+#p8 .marca div { font: 600 11.5px/1 'Inter Tight'; letter-spacing: .32em; text-transform: uppercase; margin-top: 10px; color: var(--tinta); }
+</style>
+</head>
+<body>
+
+<!-- 1 · topo: operação bagunçada -->
+<div class="slide" id="p1">
+  <div class="abs foto"><img src="img/pilha.jpg"></div>
+  <div class="abs fantasma" style="top:96px"><span>Fábrica</span><span>processos?</span><span>NEXA</span></div>
+  <div class="abs fantasma" style="top:1254px"><span>Fábrica</span><span>processos?</span><span>NEXA</span></div>
+  <div class="abs chip"><i></i>nexatech.ia.br</div>
+  <h1 class="abs"><b>Você mostraria</b><span>a sua operação</span></h1>
+  <div class="abs pilula">pra um cliente?</div>
+  <div class="abs leia"><b>Leia</b> a legenda <b>↘</b></div>
+</div>
+
+<!-- 2 · topo: sistema pra tudo, integrado em nada -->
+<div class="slide" id="p2">
+  <div class="abs mar"><img src="img/mar.jpg"></div>
+  <div class="abs rua"><img src="img/andando.jpg"></div>
+  <div class="abs t t1"><b>sistema</b> pra tudo.</div>
+  <div class="abs t t2">integrado<br>em nada.</div>
+  <div class="abs rod"><svg class="nexa" viewBox="0 0 800 150"><path stroke="#fff" d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>FÁBRICA DE SOLUÇÕES</span></div>
+</div>
+
+<!-- 3 · meio: IA como futebol -->
+<div class="slide" id="p3">
+  <img class="abs cover" src="img/campo.jpg">
+  <div class="abs t">explicando<br><span class="l">IA na empresa</span><br>como se<br>fosse futebol</div>
+  <div class="abs nota">"pra quem acha que é só contratar um centroavante"</div>
+  <div class="abs rod"><svg class="nexa" viewBox="0 0 800 150"><path stroke="#fff" d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>fábrica de soluções</span></div>
+</div>
+
+<!-- 4 · fundo: o que a sua empresa está precisando? -->
+<div class="slide" id="p4">
+  <img class="abs cover" src="img/poste.jpg">
+  <div class="abs papel">
+    <div class="folha"><h2>O que a sua<br>empresa está<br><i>precisando?</i></h2></div>
+    <div class="abas">
+      <div class="aba"><span>Automação de<br>processos</span></div>
+      <div class="aba cai"><span>Agente de IA<br>no WhatsApp</span></div>
+      <div class="aba vazia"></div>
+      <div class="aba"><span>Sistema sob<br>medida</span></div>
+      <div class="aba"><span>Integração<br>CRM + ERP</span></div>
+      <div class="aba vazia"></div>
+      <div class="aba"><span>Consultoria<br>de IA</span></div>
+    </div>
+  </div>
+  <div class="abs site">nexatech.ia.br</div>
+</div>
+
+<!-- 5 · meio: todo mundo quer IA -->
+<div class="slide" id="p5">
+  <img class="abs cover" src="img/teclas.jpg">
+  <div class="abs canto" style="left:44px;top:56px">NEXA · fábrica de soluções</div>
+  <div class="abs canto" style="right:44px;top:56px">nexatech.ia.br</div>
+  <div class="abs canto" style="left:44px;bottom:56px">NEXA · fábrica de soluções</div>
+  <div class="abs canto" style="right:44px;bottom:56px">nexatech.ia.br</div>
+</div>
+
+<!-- 6 · meio: IA não conserta processo -->
+<div class="slide" id="p6">
+  <div class="abs moldura"><img src="img/macropad.jpg"></div>
+  <div class="abs z copy">© 2026</div>
+  <div class="abs z marca"><svg class="nexa" viewBox="0 0 800 150"><path stroke="#10120e" d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg></div>
+  <h1 class="abs z"><span class="g">IA não conserta</span><br><span class="o">processo torto,</span></h1>
+  <div class="abs z script">ela só acelera a bagunça.</div>
+  <p class="abs z corpo">Por isso a NEXA começa pelo<br>processo: mapeia, redesenha e só<br>depois coloca a IA pra trabalhar.</p>
+</div>
+
+<!-- 7 · fundo: nós construímos -->
+<div class="slide" id="p7">
+  <div class="abs obj"><img src="img/teclado.jpg"></div>
+  <div class="abs marca"><i></i><div><b>NEXA</b><small>fábrica de soluções</small></div></div>
+  <h1 class="abs">nós<br>construímos<br><span class="o">o sistema da</span><br><span class="o">sua empresa</span></h1>
+  <div class="abs fim">bora<br><span class="o">construir!</span></div>
+</div>
+
+<!-- 8 · topo: ele fazia tudo -->
+<div class="slide" id="p8">
+  <div class="abs" style="inset:0;background:linear-gradient(#aeaaa8 0%,#aaa6a3 82%,#958e87 89%,#948e86 100%)"></div><img class="abs" src="img/homem.jpg" style="left:64px;top:0;width:952px;height:1190px;object-fit:cover"><div class="abs" style="left:0;right:0;top:1150px;height:60px;background:linear-gradient(rgba(149,142,135,0),#958e87)"></div><div class="abs" style="left:0;top:0;width:90px;bottom:0;background:linear-gradient(90deg,#aeaaa8,rgba(174,170,168,0))"></div><div class="abs" style="right:0;top:0;width:90px;bottom:0;background:linear-gradient(270deg,#aeaaa8,rgba(174,170,168,0))"></div>
+  <h1 class="abs">Ele vendia. Também atendia.<br>Também copiava pedido pro ERP<i></i></h1>
+  <div class="abs marca"><svg class="nexa" viewBox="0 0 800 150"><path stroke="#10120e" d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><div>Fábrica de soluções</div></div>
+</div>
+
+<script>
+document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => i.onload = i.onerror = r)))).then(() => document.body.dataset.ok = 1);
+</script>
+</body>
+</html>

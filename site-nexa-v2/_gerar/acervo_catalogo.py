@@ -120,6 +120,10 @@ add(dict(id='planilha-sistema', titulo='A planilha da sua empresa já virou pilh
          pasta=S + 'post-planilha-sistema', telas=[S + 'post-planilha-sistema/out/post.jpg'], medida='3:4 · 1 tela',
          legenda=_sec('post-planilha-sistema/legenda.md', '## Instagram'), serie='Fábrica de soluções',
          nota='Releitura de um post trazido pronto: sem o degradê preto, título inteiro no topo e um dashboard de sistema, com dados fictícios, encaixado por perspectiva no notebook da foto. A legenda é uma sugestão.'))
+add(dict(id='serie-referencias-fabrica', titulo='Série fábrica: 8 releituras do topo ao fundo do funil', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'serie-referencias-fabrica', telas=[S + 'serie-referencias-fabrica/out/p*.jpg'], medida='4:5 · 8 posts avulsos',
+         legenda=_sec('serie-referencias-fabrica/legenda.md', '## Instagram'), serie='Fábrica de soluções',
+         nota='Oito posts avulsos, cada um no layout de uma referência (banquinho, mar e rua, escanteio, panfleto, teclas, macropad, teclado, homem no móvel). Imagens geradas no Higgsfield; textos em HTML. Legendas por post.'))
 add(dict(id='fabrica-aviso', titulo='Aviso: pare de fazer tudo na mão', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'post-fabrica-aviso', telas=[S + 'post-fabrica-aviso/out/post.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-fabrica-aviso/legenda.md', '## Instagram'), serie='Fábrica de soluções',
