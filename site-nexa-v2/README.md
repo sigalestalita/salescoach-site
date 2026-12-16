@@ -36,3 +36,9 @@ abre. Para restringir de verdade, proteja o caminho `/acervo/*` com o Cloudflare
 (Zero Trust → Access → Applications → Self-hosted, domínio `nexatech.ia.br`, caminho `acervo`,
 política com os e-mails do time). Na publicação, vale também o cabeçalho
 `X-Robots-Tag: noindex` para `/acervo/*` no `_headers`.
+
+## Página oculta da parceria Sales Rocket (`/parceria-sales-rocket/`)
+
+O deck "Sales Coach · Parceria Sales Rocket" em página web: os 17 slides em sequência, com as animações
+e o vídeo, sem as notas do apresentador. Não aparece no menu, tem `noindex` e só abre por quem tiver o link.
+Gerada por `_gerar/parceria_sales_rocket.py` a partir dos arquivos do deck (instruções no topo do script).
