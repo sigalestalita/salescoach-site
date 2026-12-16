@@ -13,7 +13,7 @@ Higgsfield (GPT Image 2.6, 2 créditos cada) e ficam em `img/` (JPEG). As imagen
 | p3 | escanteio de futebol | meio | Explicando IA na empresa como se fosse futebol |
 | p4 | panfleto de destacar no poste | fundo | O que a sua empresa está precisando? |
 | p5 | cubo de teclas 3×3 | meio | Toda empresa quer IA mas nenhuma sabe como começar / A NEXA faz isso pelo seu negócio |
-| p6 | macropad de 3 teclas | meio | IA não conserta processo torto / ela só acelera a bagunça |
+| p6 | pilha de papéis (mesma foto do p1) | meio | IA não conserta processo torto / ela só acelera a bagunça |
 | p7 | bloco de teclado "eu quero" | fundo | Nós construímos o sistema que a sua empresa precisa, não o que ela não sabe usar |
 | p8 | homem deitado no móvel | topo | Ele vendia, atendia e ainda copiava pedido pro ERP |
 
