@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NEXA · Talita no front (série escura)</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 300; src: url(../serie-referencias-fabrica/fonts/inter-tight-300-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(../serie-referencias-fabrica/fonts/inter-tight-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 500; src: url(../serie-referencias-fabrica/fonts/inter-tight-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(../serie-referencias-fabrica/fonts/inter-tight-800-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(../serie-referencias-fabrica/fonts/inter-tight-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F; }
+@font-face { font-family: 'Pincel'; src: url(../serie-referencias-fabrica/fonts/RockSalt.ttf) format('truetype'); }
+:root { --tinta: #10120e; --lima: #d4f969; --fundo: #0d0d0d; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; -webkit-font-smoothing: antialiased; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: 'Inter Tight', sans-serif; background: var(--fundo); color: #fff; flex: none; }
+.abs { position: absolute; }
+
+/* foto à direita, esfumada para o fundo */
+.foto { top: 0; height: 1350px; width: auto; }
+.sombra { inset: 0; background: linear-gradient(90deg, var(--fundo) 0%, rgba(13,13,13,.9) 32%, rgba(13,13,13,0) 58%), linear-gradient(0deg, rgba(13,13,13,.9) 0%, rgba(13,13,13,0) 24%); }
+
+/* topo: selo da Talita */
+.chip { left: 80px; top: 80px; display: inline-flex; align-items: center; gap: 12px; padding: 7px 20px 7px 7px; border: 1.5px solid rgba(255,255,255,.35); border-radius: 99px; font: 500 21px/1 'Inter Tight'; letter-spacing: -.01em; z-index: 3; }
+.chip i { width: 32px; height: 32px; border-radius: 50%; background-size: cover; background-position: center; }
+
+/* bloco de texto: rótulo → título em 2 pesos → pincel → apoio, com respiro fixo entre níveis */
+.bloco { left: 80px; top: 50%; transform: translateY(-50%); width: 600px; z-index: 3; }
+.rotulo { display: flex; align-items: center; gap: 12px; font: 600 19px/1 'Inter Tight'; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.62); margin-bottom: 34px; }
+.rotulo::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--lima); }
+h1 { font-size: 74px; line-height: 1.02; letter-spacing: -.045em; white-space: nowrap; }
+h1 .fino { display: block; font-weight: 300; color: rgba(255,255,255,.8); }
+h1 .forte { display: block; font-weight: 800; letter-spacing: -.058em; line-height: .96; margin-top: 6px; }
+h1 .l { color: var(--lima); }
+.pincel { position: relative; display: inline-block; margin: 36px 0 0 -6px; font: 400 31px/1.5 'Pincel'; letter-spacing: -.03em; padding: 0 .42em 0 .32em; transform: rotate(-2.5deg); -webkit-text-stroke: 1.1px var(--tinta); color: var(--tinta); z-index: 1; white-space: nowrap; }
+.pincel::before { content: ""; position: absolute; left: 0; right: 0; top: .26em; bottom: .2em; background: var(--lima); border-radius: 10px 16px 12px 18px; transform: skewX(-7deg); z-index: -1; }
+.apoio { margin-top: 30px; max-width: 440px; font: 400 25px/1.4 'Inter Tight'; letter-spacing: -.015em; color: rgba(255,255,255,.66); }
+
+.marca { left: 80px; bottom: 80px; display: inline-block; color: #fff; z-index: 3; }
+.marca svg { display: block; width: 150px; height: auto; }
+.marca svg path { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: round; }
+.marca span { display: inline-block; white-space: nowrap; font: 600 10.6px/1 'Inter Tight'; text-transform: uppercase; margin-top: 12.8px; }
+
+#e1 .foto { left: 210px; }
+#e2 .foto { left: 210px; }
+</style>
+</head>
+<body>
+
+<div class="slide" id="e1">
+  <img class="abs foto" src="img/b.jpg" alt="">
+  <div class="abs sombra"></div>
+  <div class="abs bloco">
+    <div class="rotulo">Sistemas e IA</div>
+    <h1><span class="fino">Eu ajudo empresas</span><span class="fino">a trabalhar menos</span><span class="forte l">e crescer mais</span></h1>
+    <div class="pincel">com sistema feito sob medida</div>
+    <p class="apoio">Automação, agentes de IA e integrações desenhados pro jeito que a sua operação já funciona</p>
+  </div>
+  <div class="abs marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
+</div>
+
+<div class="slide" id="e2">
+  <img class="abs foto" src="img/b.jpg" alt="">
+  <div class="abs sombra"></div>
+  <div class="abs bloco">
+    <div class="rotulo">Como a gente começa</div>
+    <h1><span class="fino">Antes de criar,</span><span class="fino">eu escuto</span><span class="forte">quem faz</span><span class="forte l">o trabalho</span></h1>
+    <div class="pincel">por isso o sistema já nasce usado</div>
+  </div>
+  <div class="abs marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
+</div>
+
+<script>
+document.fonts.ready.then(() => {
+  for (const m of document.querySelectorAll('.marca')) {
+    const svg = m.querySelector('svg'), tag = m.querySelector('span'), n = tag.textContent.length;
+    tag.style.letterSpacing = '0px';
+    const sobra = svg.getBoundingClientRect().width - tag.getBoundingClientRect().width;
+    tag.style.letterSpacing = (sobra / (n - 1)) + 'px';
+    tag.style.marginRight = (-sobra / (n - 1)) + 'px';
+  }
+  return Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => i.onload = i.onerror = r)));
+}).then(() => document.body.dataset.ok = 1);
+</script>
+</body>
+</html>

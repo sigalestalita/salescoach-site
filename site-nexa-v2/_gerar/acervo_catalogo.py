@@ -132,6 +132,14 @@ add(dict(id='talita-processo', titulo='Talita no front: se nem você entende o s
          pasta=S + 'post-talita-processo', telas=[S + 'post-talita-processo/out/post.jpg', S + 'post-talita-processo/out/neutro.jpg'], medida='4:5 · 2 versões',
          legenda=_arq('post-talita-processo/legenda.md'), serie='Fábrica de soluções',
          nota='Primeiro post da linha com a Talita no front, para humanizar o perfil. Retrato real dela em preto e branco (e versão neutra); texto em branco sobre a gola alta e marca-texto lima.'))
+add(dict(id='talita-primeira-coisa', titulo='Talita no front: a primeira coisa que eu peço', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'post-talita-opcoes', telas=[S + 'post-talita-opcoes/out/b.jpg', S + 'post-talita-opcoes/out/r.jpg', S + 'post-talita-opcoes/out/a.jpg', S + 'post-talita-opcoes/out/c.jpg'], medida='4:5 · 4 opções',
+         legenda=_arq('post-talita-opcoes/legenda.md'), serie='Fábrica de soluções',
+         nota='Fundo escuro em P&B com texto à esquerda e pincel lima (a escolhida), versão com foto real, e duas alternativas (estúdio e fluxograma).'))
+add(dict(id='talita-serie-escura', titulo='Talita no front: série escura (sistemas e IA)', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'post-talita-escuro', telas=[S + 'post-talita-escuro/out/e*.jpg'], medida='4:5 · 2 posts avulsos',
+         legenda=_arq('post-talita-escuro/legenda.md'), serie='Fábrica de soluções',
+         nota='Talita sempre em P&B, fundo escuro, texto à esquerda com rótulo, título em dois pesos e pincel lima. Tom positivo, vendendo sistemas e IA.'))
 add(dict(id='2020-2026', titulo='2020 e 2026: as ferramentas que mudaram tudo', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'post-2020-2026', telas=[S + 'post-2020-2026/out/post.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-2020-2026/legenda.md', '## Instagram'), serie='Fábrica de soluções',

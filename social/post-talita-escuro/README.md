@@ -1,0 +1,20 @@
+# Talita no front · série escura
+
+Linha de posts com a Talita no front para humanizar o perfil da NEXA, vendendo sistemas e IA com tom positivo (o que a gente constrói, sem confrontar o cliente).
+
+**Regra: quando a Talita aparecer, a foto é sempre em preto e branco.**
+
+Layout (a partir do post de que ela gostou): fundo quase preto, foto à direita esfumada, texto à esquerda com hierarquia fixa:
+1. sem selo de nome (pedido da Talita);
+2. rótulo pequeno em caixa alta com ponto lima;
+3. título em dois pesos (Inter Tight 300 nas linhas de contexto, 800 na frase-chave, a última em lima);
+4. pincel lima logo abaixo, como continuação;
+5. apoio curto em cinza (opcional);
+6. assinatura NEXA · Fábrica de soluções no rodapé.
+
+| Tela | Foto | Título |
+| --- | --- | --- |
+| `out/e1.jpg` | Gerada, mão no queixo (mesma do e2) | Eu ajudo empresas a trabalhar menos e crescer mais |
+| `out/e2.jpg` | Gerada, mão no queixo | Antes de criar, eu escuto quem faz o trabalho |
+
+Sempre usar fotos com expressão séria (mais reais e fiéis). Alternativa guardada: `img/bracos.jpg` (braços cruzados, rosto mais fiel). Fotos geradas no Higgsfield a partir de fotos reais da Talita. Render: `node render.cjs [escala] [ids...]`. Legendas em `legenda.md`.

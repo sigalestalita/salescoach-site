@@ -41,7 +41,8 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40p
 #b .foto { left: 210px; top: 0; width: 1080px; filter: contrast(1.05); }
 #b .sombra { inset: 0; background: linear-gradient(90deg, rgba(13,13,13,.92) 0%, rgba(13,13,13,.75) 30%, rgba(13,13,13,0) 55%), linear-gradient(0deg, rgba(13,13,13,.85) 0%, rgba(13,13,13,0) 26%); }
 #b .chip { left: 72px; top: 76px; border: 1.5px solid rgba(255,255,255,.45); color: #fff; }
-#b .chip i { background-image: url(img/b.jpg); background-position: 61% 28%; background-size: 650%; }
+#b .chip i, #r .chip i { background-image: url(img/av-b.jpg); }
+#r .chip i { background-image: url(img/av-real.jpg); }
 #b h1 { left: 72px; top: 250px; font-size: 86px; color: #fff; }
 #b h1 .fino { font-weight: 300; letter-spacing: -.05em; color: rgba(255,255,255,.78); }
 #b h1 .l { color: var(--lima); }
@@ -59,6 +60,17 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40p
 #c .pincel { margin-top: 22px; margin-left: -6px; font-size: 36px; }
 #c .marca { left: 72px; bottom: 72px; color: var(--tinta); }
 #c .base { left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(0deg, rgba(243,244,238,.85), rgba(243,244,238,0)); }
+
+/* ── R · mesmo layout do B com a foto real em P&B ── */
+#r { background: #0d0d0d; color: #fff; }
+#r .foto { left: 300px; top: 120px; width: 1040px; filter: grayscale(1) contrast(1.3) brightness(.78); -webkit-mask-image: radial-gradient(62% 56% at 62% 50%, #000 50%, transparent 100%); mask-image: radial-gradient(62% 56% at 62% 50%, #000 50%, transparent 100%); }
+#r .sombra { inset: 0; background: linear-gradient(90deg, rgba(13,13,13,1) 0%, rgba(13,13,13,.95) 30%, rgba(13,13,13,.25) 52%, rgba(13,13,13,.1) 75%, rgba(13,13,13,.45) 100%), linear-gradient(180deg, rgba(13,13,13,1) 0%, rgba(13,13,13,0) 22%), linear-gradient(0deg, rgba(13,13,13,.8) 0%, rgba(13,13,13,0) 24%); }
+#r .chip { left: 72px; top: 76px; border: 1.5px solid rgba(255,255,255,.45); color: #fff; }
+#r h1 { left: 72px; top: 250px; font-size: 86px; color: #fff; }
+#r h1 .fino { font-weight: 300; letter-spacing: -.05em; color: rgba(255,255,255,.78); }
+#r h1 .l { color: var(--lima); }
+#r .pincel { left: 66px; top: 812px; font-size: 36px; }
+#r .marca { left: 72px; bottom: 72px; color: #fff; }
 </style>
 </head>
 <body>
@@ -73,6 +85,15 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40p
 
 <div class="slide" id="b">
   <img class="abs foto" src="img/b.jpg" alt="">
+  <div class="abs sombra"></div>
+  <div class="abs chip"><i></i>Talita · NEXA</div>
+  <h1 class="abs tit"><span class="fino">A primeira<br>coisa que eu<br>peço não é</span><br>acesso ao<br><span class="l">sistema</span></h1>
+  <div class="abs pincel">é meia hora com o seu time</div>
+  <div class="abs marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
+</div>
+
+<div class="slide" id="r">
+  <img class="abs foto" src="img/real.jpg" alt="">
   <div class="abs sombra"></div>
   <div class="abs chip"><i></i>Talita · NEXA</div>
   <h1 class="abs tit"><span class="fino">A primeira<br>coisa que eu<br>peço não é</span><br>acesso ao<br><span class="l">sistema</span></h1>
