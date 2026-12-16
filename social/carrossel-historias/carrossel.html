@@ -15,6 +15,7 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 30px; padding: 30p
 .autor { display: flex; align-items: center; gap: 22px; margin-bottom: 44px; }
 .autor img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #d4f969; }
 .nome { font: 700 38px/1.1 'Inter Tight'; letter-spacing: -.02em; }
+.nome .cargo { font-weight: 400; color: #6b6e66; font-size: 32px; letter-spacing: -.01em; }
 .sub { font: 400 25px/1.2 'Inter Tight'; color: #6b6e66; margin-top: 6px; }
 .texto p { font: 400 44px/1.42 'Inter Tight'; letter-spacing: -.015em; }
 .texto p + p { margin-top: 4px; }
@@ -28,7 +29,7 @@ for (const [id, c] of Object.entries(window.CARROSSEIS)) {
   c.slides.forEach((linhas, i) => {
     const s = document.createElement('div');
     s.className = 'slide'; s.id = id + '-' + (i + 1);
-    s.innerHTML = `<div class="contador">${i + 1}/${c.slides.length}</div><div class="card"><div class="autor"><img src="img/avatar.jpg" alt=""><div><div class="nome">Talita Sigales</div><div class="sub">${c.sub}</div></div></div><div class="texto">${linhas.map((l) => `<p>${l}</p>`).join('')}</div></div>`;
+    s.innerHTML = `<div class="contador">${i + 1}/${c.slides.length}</div><div class="card"><div class="autor"><img src="img/avatar.jpg" alt=""><div><div class="nome">Talita Sigales <span class="cargo">• Sócia-fundadora</span></div><div class="sub">${c.sub}</div></div></div><div class="texto">${linhas.map((l) => `<p>${l}</p>`).join('')}</div></div>`;
     document.body.appendChild(s);
   });
 }

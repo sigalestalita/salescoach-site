@@ -1,7 +1,7 @@
 // Cada carrossel: autor + slides (cada slide é uma lista de linhas). Histórias ilustrativas, personagens fictícios.
 window.CARROSSEIS = {
   fabrica: {
-    sub: 'Sócia-fundadora',
+    sub: 'NEXA: Fábrica de Soluções com IA',
     slides: [
       ['Segunda, 8h40.', 'A Carla abre a mesma planilha de todo começo de semana.', 'São três horas copiando pedido do WhatsApp pro sistema.'],
       ['Ela não reclama.', 'Aprendeu que é assim que funciona.', 'E ninguém na empresa sabe quanto isso custa.'],
@@ -14,7 +14,7 @@ window.CARROSSEIS = {
     ]
   },
   salescoach: {
-    sub: 'Sócia-fundadora',
+    sub: 'NEXA: Fábrica de Soluções com IA',
     slides: [
       ['Quinta, 17h30.', 'O Rafael sai da quarta reunião do dia achando que foi bem.', 'O cliente disse que ia pensar.'],
       ['O gestor dele cuida de oito vendedores.', 'Não dá pra ouvir todas as calls.', 'Quando o feedback vem, chega semanas depois.'],
