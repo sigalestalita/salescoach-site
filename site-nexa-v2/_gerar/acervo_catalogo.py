@@ -120,6 +120,10 @@ add(dict(id='planilha-sistema', titulo='A planilha da sua empresa já virou pilh
          pasta=S + 'post-planilha-sistema', telas=[S + 'post-planilha-sistema/out/post.jpg'], medida='3:4 · 1 tela',
          legenda=_sec('post-planilha-sistema/legenda.md', '## Instagram'), serie='Fábrica de soluções',
          nota='Releitura de um post trazido pronto: sem o degradê preto, título inteiro no topo e um dashboard de sistema, com dados fictícios, encaixado por perspectiva no notebook da foto. A legenda é uma sugestão.'))
+add(dict(id='fabrica-aviso', titulo='Aviso: pare de fazer o trabalho do sistema', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'post-fabrica-aviso', telas=[S + 'post-fabrica-aviso/out/post.jpg'], medida='4:5 · 1 tela',
+         legenda=_sec('post-fabrica-aviso/legenda.md', '## Instagram'), serie='Fábrica de soluções',
+         nota='Releitura de uma referência de janela de aviso sobre monitor desfocado: botões "Copiar e colar de novo" e "Chamar a fábrica". Tudo em HTML, dados fictícios.'))
 add(dict(id='2020-2026', titulo='2020 e 2026: as ferramentas que mudaram tudo', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'post-2020-2026', telas=[S + 'post-2020-2026/out/post.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-2020-2026/legenda.md', '## Instagram'), serie='Fábrica de soluções',

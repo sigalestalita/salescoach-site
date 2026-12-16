@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Aviso: pare de ser a integração</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(fonts/inter-tight-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(fonts/inter-tight-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA; }
+@font-face { font-family: 'Inter Tight'; font-weight: 500; src: url(fonts/inter-tight-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(fonts/inter-tight-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 700; src: url(fonts/inter-tight-700-latin.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: url(fonts/JetBrainsMono-Medium.ttf) format('truetype'); }
+:root { --tinta: #10120e; --lima: #d4f969; --oliva: #587406; --osso: #f3f4ee; --cinza: #8c8e87; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #222; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: 'Inter Tight', sans-serif; color: var(--tinta);
+  background: radial-gradient(70% 45% at 50% 48%, rgba(212,249,105,.30), rgba(243,244,238,0) 70%), linear-gradient(180deg, #fbfbf8 0%, #eef0e8 100%); }
+.abs { position: absolute; }
+
+/* marca */
+.logo { left: 50%; top: 66px; width: 186px; transform: translateX(-50%); }
+.tag { left: 50%; top: 112px; transform: translateX(-50%); font: 600 12.5px/1 'Inter Tight'; text-transform: uppercase; white-space: nowrap; color: var(--tinta); }
+
+/* monitor ao fundo, desfocado */
+.cena { left: 0; top: 0; width: 1080px; height: 1350px; perspective: 1800px; }
+.monitor { position: absolute; left: 60px; top: 300px; width: 1080px; height: 700px; border-radius: 26px; background: #1a1c19; padding: 18px;
+  transform: rotateY(-20deg) rotateX(5deg) translateX(-30px); transform-origin: 30% 50%;
+  box-shadow: 0 70px 140px -40px rgba(16,18,14,.6), 0 0 0 2px #3a3d37 inset; filter: blur(3.2px) saturate(1.1); }
+.tela { width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.abas { height: 44px; background: #e9ebe4; display: flex; gap: 4px; padding: 8px 10px 0; overflow: hidden; }
+.abas i { flex: none; width: 74px; height: 36px; border-radius: 8px 8px 0 0; background: #f6f7f2; display: flex; align-items: center; gap: 6px; padding: 0 8px; font-style: normal; }
+.abas i b { width: 12px; height: 12px; border-radius: 3px; display: block; }
+.abas i s { height: 6px; flex: 1; border-radius: 3px; background: #c9ccc2; text-decoration: none; }
+.barra { height: 34px; background: #f6f7f2; border-bottom: 1px solid #dfe1d9; display: flex; align-items: center; padding: 0 14px; gap: 10px; }
+.barra s { height: 18px; flex: 1; max-width: 520px; border-radius: 9px; background: #e4e6de; text-decoration: none; }
+.corpo { flex: 1; display: grid; grid-template-columns: 170px 1fr 260px; }
+.lat { background: #f3f4ee; border-right: 1px solid #e2e4dc; padding: 16px 12px; display: flex; flex-direction: column; gap: 12px; }
+.lat s { height: 10px; border-radius: 5px; background: #d3d6cc; text-decoration: none; }
+.grade { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 30px; font: 500 12px/30px 'JetBrains Mono'; color: #6d7067; }
+.grade span { border-right: 1px solid #eceee7; border-bottom: 1px solid #eceee7; padding: 0 8px; white-space: nowrap; overflow: hidden; }
+.grade span.h { background: #f3f4ee; font-weight: 500; color: #3d4039; }
+.grade span.r { background: #fde8e6; color: #b3261e; }
+.grade span.a { background: #eef9cf; outline: 2px solid #9cc31b; }
+.chat { border-left: 1px solid #e2e4dc; background: #f7f8f3; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.chat div { height: 34px; border-radius: 12px; background: #fff; border: 1px solid #e2e4dc; width: 82%; }
+.chat div.v { align-self: flex-end; background: #dff3a8; border-color: #cfe78c; width: 70%; }
+
+/* janelas de aviso desfocadas, atrás */
+.janela { background: rgba(255,255,255,.96); border-radius: 22px; box-shadow: 0 40px 90px -30px rgba(16,18,14,.35), 0 0 0 1px rgba(16,18,14,.06); overflow: hidden; }
+.janela .topo { height: 62px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; background: #f6f7f2; border-bottom: 1px solid #e6e8e0; font: 500 26px/1 'Inter Tight'; color: #6d7067; }
+.luzes { display: flex; gap: 12px; } .luzes i { width: 20px; height: 20px; border-radius: 50%; display: block; }
+.luzes i:nth-child(1) { background: #ec5f55; } .luzes i:nth-child(2) { background: #f4bf4f; } .luzes i:nth-child(3) { background: #62c454; }
+.j1 { left: -90px; top: 186px; width: 430px; height: 250px; filter: blur(9px); opacity: .85; transform: rotate(-3deg); }
+.j2 { right: -120px; top: 420px; width: 400px; height: 380px; filter: blur(7px); opacity: .9; }
+.j3 { left: -60px; top: 960px; width: 360px; height: 210px; filter: blur(10px); opacity: .7; }
+.j1 p, .j2 p, .j3 p { padding: 26px 28px; font: 600 40px/1.1 'Inter Tight'; letter-spacing: -.03em; color: #3d4039; }
+.bts { display: flex; gap: 14px; padding: 0 28px; } .bts i { height: 46px; flex: 1; border-radius: 99px; display: block; }
+
+/* janela principal, nítida */
+.aviso { left: 166px; top: 452px; width: 748px; filter: none; box-shadow: 0 60px 120px -30px rgba(16,18,14,.45), 0 0 0 1px rgba(16,18,14,.08); }
+.aviso .topo { height: 82px; padding: 0 34px; font-size: 30px; letter-spacing: 0; }
+.aviso .topo span { display: flex; align-items: center; gap: 12px; color: #5d6058; }
+.aviso .topo span b { width: 30px; height: 30px; border-radius: 50%; background: var(--lima); color: var(--tinta); font: 700 20px/30px 'Inter Tight'; text-align: center; }
+.aviso h1 { padding: 44px 46px 0; font: 600 92px/1.0 'Inter Tight'; letter-spacing: -.035em; text-wrap: balance; }
+.aviso h1 em { font-style: normal; background: linear-gradient(transparent 58%, var(--lima) 58%, var(--lima) 92%, transparent 92%); }
+.aviso .bots { display: flex; justify-content: flex-end; gap: 16px; padding: 44px 46px 42px; }
+.bt { height: 74px; padding: 0 36px; border-radius: 99px; font: 600 28px/74px 'Inter Tight'; letter-spacing: 0; white-space: nowrap; }
+.bt.nao { background: #eceee7; color: #5d6058; }
+.bt.sim { background: var(--tinta); color: var(--lima); box-shadow: 0 14px 30px -12px rgba(16,18,14,.6); }
+
+/* cursor sobre o botão certo */
+.cursor { left: 812px; top: 930px; width: 50px; filter: drop-shadow(0 6px 10px rgba(16,18,14,.35)); }
+
+/* texto de apoio */
+.apoio { left: 120px; right: 120px; bottom: 104px; text-align: center; text-wrap: balance; font: 500 33px/1.4 'Inter Tight'; letter-spacing: -.005em; color: #3d4039; }
+.apoio b { color: var(--tinta); font-weight: 700; }
+.vinheta { inset: 0; background: radial-gradient(120% 100% at 50% 45%, transparent 60%, rgba(16,18,14,.10) 100%); }
+.grao { inset: 0; opacity: .5; mix-blend-mode: multiply; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="abs cena"><div class="monitor"><div class="tela">
+    <div class="abas" id="abas"></div>
+    <div class="barra"><s></s></div>
+    <div class="corpo">
+      <div class="lat"><s></s><s style="width:70%"></s><s style="width:85%"></s><s style="width:60%"></s><s style="width:78%"></s><s style="width:66%"></s></div>
+      <div class="grade" id="grade"></div>
+      <div class="chat"><div></div><div class="v"></div><div></div><div class="v"></div><div></div><div></div><div class="v"></div></div>
+    </div>
+  </div></div></div>
+
+  <div class="abs janela j1"><div class="topo">Aviso <span class="luzes"><i></i><i></i><i></i></span></div><p>Copiar e colar de novo?</p></div>
+  <div class="abs janela j2"><div class="topo">Aviso <span class="luzes"><i></i><i></i><i></i></span></div><p>A planilha travou. Outra vez.</p><div class="bts"><i style="background:#eceee7"></i><i style="background:#10120e"></i></div></div>
+  <div class="abs janela j3"><div class="topo">Aviso <span class="luzes"><i></i><i></i><i></i></span></div><p>Cliente sem resposta</p></div>
+
+  <div class="abs janela aviso">
+    <div class="topo"><span><b>!</b>Aviso</span><span class="luzes"><i></i><i></i><i></i></span></div>
+    <h1>Pare de fazer o trabalho <em>do sistema.</em></h1>
+    <div class="bots"><div class="bt nao">Copiar e colar de novo</div><div class="bt sim">Chamar a fábrica</div></div>
+  </div>
+  <svg class="abs cursor" viewBox="0 0 24 24"><path d="M4 2.5v17.2l4.6-4.4 3 6.6 3.1-1.4-3-6.5 6.4-.3z" fill="#fff" stroke="#10120e" stroke-width="1.4" stroke-linejoin="round"/></svg>
+
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA">
+  <div class="abs tag">Fábrica de soluções</div>
+
+  <p class="abs apoio">Copiar do CRM, colar no ERP, avisar no WhatsApp. A <b>NEXA</b> constrói o sistema que faz isso sozinho, do jeito que a sua empresa trabalha.</p>
+  <div class="abs vinheta"></div>
+  <svg class="abs grao" width="1080" height="1350"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .09 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+<script>
+(() => {
+  const cores = ['#ec5f55', '#4285f4', '#34a853', '#25d366', '#f4bf4f', '#7b5cd6', '#10120e', '#9cc31b'];
+  let h = ''; for (let i = 0; i < 22; i++) h += `<i><b style="background:${cores[(i * 5) % cores.length]}"></b><s></s></i>`;
+  document.getElementById('abas').innerHTML = h;
+  const cab = ['Pedido', 'Cliente', 'Valor', 'Status', 'ERP', 'Avisado?', 'Obs'];
+  const st = ['pendente', 'copiar', 'enviado', 'em aberto', 'atrasado', 'conferir'];
+  let g = cab.map((c) => `<span class="h">${c}</span>`).join('');
+  for (let r = 0; r < 17; r++) for (let c = 0; c < 7; c++) {
+    let t = '', cls = '';
+    if (c === 0) t = '#' + (4810 + r * 7); else if (c === 1) t = ['Acme', 'Lumen', 'Orbe', 'Vértice', 'Prisma', 'Norte'][r % 6]; else if (c === 2) t = 'R$ ' + (1200 + r * 347).toLocaleString('pt-BR');
+    else if (c === 3) t = st[(r * 3) % st.length]; else if (c === 4) t = r % 4 ? '—' : '#REF!'; else if (c === 5) t = r % 3 ? 'não' : 'sim'; else t = r % 5 ? '' : 'ver com o João';
+    if (c === 4 && !(r % 4)) cls = 'r'; if (r === 6 && c === 3) cls = 'a';
+    g += `<span class="${cls}">${t}</span>`;
+  }
+  document.getElementById('grade').innerHTML = g;
+})();
+document.fonts.ready.then(() => {
+  const tag = document.querySelector('.tag'), logo = document.querySelector('.logo');
+  const n = tag.textContent.length, alvo = logo.getBoundingClientRect().width;
+  tag.style.letterSpacing = '0px';
+  const sobra = alvo - tag.getBoundingClientRect().width;
+  tag.style.letterSpacing = (sobra / (n - 1)) + 'px';
+  tag.style.marginRight = (-sobra / (n - 1)) + 'px';
+  const i = document.querySelector('.logo'); (i.complete ? Promise.resolve() : new Promise(r => i.onload = i.onerror = r)).then(() => document.body.dataset.ok = 1);
+});
+</script>
+</body>
+</html>
