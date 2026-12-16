@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NEXA · Talita no front (processo)</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 300; src: url(../serie-referencias-fabrica/fonts/inter-tight-300-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(../serie-referencias-fabrica/fonts/inter-tight-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(../serie-referencias-fabrica/fonts/inter-tight-800-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Pincel'; src: url(../serie-referencias-fabrica/fonts/RockSalt.ttf) format('truetype'); }
+:root { --tinta: #10120e; --lima: #d4f969; --osso: #f3f4ee; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #333; padding: 40px; -webkit-font-smoothing: antialiased; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: 'Inter Tight', sans-serif; color: var(--tinta); background: #e6e3dc; }
+.abs { position: absolute; }
+.foto { inset: 0; z-index: 0; }
+.foto img { position: absolute; left: -46px; top: 6px; width: 1140px; height: auto; display: block; }
+
+.topo { left: 100px; right: 100px; top: 88px; display: flex; justify-content: space-between; font: 400 27px/1 'Inter Tight'; letter-spacing: -.02em; z-index: 2; }
+.arco { left: 290px; width: 440px; top: 236px; height: 168px; border: 1.5px solid rgba(16,18,14,.55); border-bottom: 0; border-radius: 34px 34px 0 0; z-index: 1; }
+
+.chip { left: 72px; top: 384px; display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border: 1.5px solid rgba(16,18,14,.55); border-radius: 99px; font: 400 18px/1 'Inter Tight'; letter-spacing: -.01em; background: rgba(243,244,238,.7); z-index: 2; }
+.chip i { width: 26px; height: 26px; border-radius: 50%; background: var(--tinta) url(img/avatar.jpg) center 18%/cover; }
+
+.esq { left: 72px; top: 438px; font: 300 46px/1.04 'Inter Tight'; letter-spacing: -.035em; z-index: 2; }
+.esq b { font-weight: 800; letter-spacing: -.05em; }
+.dir { right: 44px; top: 402px; text-align: left; font: 300 72px/.98 'Inter Tight'; letter-spacing: -.055em; z-index: 2; }
+.dir b { font-weight: 800; letter-spacing: -.058em; }
+.marcador { background: linear-gradient(transparent 16%, var(--lima) 16% 90%, transparent 90%); padding: 0 .06em; }
+
+.marca { left: 50%; bottom: 70px; transform: translateX(-50%); color: #fff; z-index: 2; display: inline-block; }
+.marca svg { display: block; width: 150px; height: auto; }
+.marca svg path { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: round; }
+.marca span { display: inline-block; white-space: nowrap; font: 600 10.6px/1 'Inter Tight'; text-transform: uppercase; margin-top: 12.8px; }
+</style>
+</head>
+<body>
+<div class="slide" id="post">
+  <div class="abs foto"><img src="img/talita.jpg" alt=""></div>
+  <div class="abs topo"><span>Fábrica</span><span>Processo</span><span>Talita</span></div>
+  <div class="abs arco"></div>
+  <div class="abs chip"><i></i>Talita · NEXA</div>
+  <div class="abs esq">Se nem você<br>entende o seu<br><b>processo,</b></div>
+  <div class="abs dir">por que<br>um <b>sistema</b><br><b class="marcador">entenderia?</b></div>
+  <div class="abs marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
+</div>
+<script>
+document.fonts.ready.then(() => {
+  for (const m of document.querySelectorAll('.marca')) {
+    const svg = m.querySelector('svg'), tag = m.querySelector('span'), n = tag.textContent.length;
+    tag.style.letterSpacing = '0px';
+    const sobra = svg.getBoundingClientRect().width - tag.getBoundingClientRect().width;
+    tag.style.letterSpacing = (sobra / (n - 1)) + 'px';
+    tag.style.marginRight = (-sobra / (n - 1)) + 'px';
+  }
+  return Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => i.onload = i.onerror = r)));
+}).then(() => document.body.dataset.ok = 1);
+</script>
+</body>
+</html>
