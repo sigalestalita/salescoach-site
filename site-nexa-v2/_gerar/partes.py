@@ -3,10 +3,9 @@ NEXA_D = "M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 1
 STAR = '<svg viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5 11 12 12-7 1-11.4 5.6-12 12-.6-6.4-5-11-12-12C7 11 11.4 6.4 12 0z"/></svg>'
 SETA = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>'
 GRADE = '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>'
-WA = "https://wa.me/5551981736796?text=Ol%C3%A1%2C%20Dandara%21%20Vim%20pelo%20site%20da%20NEXA%20e%20quero%20entender%20como%20voc%C3%AAs%20podem%20ajudar%20a%20minha%20empresa.%20Podemos%20conversar%3F"
+WA = "https://wa.me/5551926361637?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20NEXA%20e%20quero%20entender%20como%20voc%C3%AAs%20podem%20ajudar%20a%20minha%20empresa.%20Podemos%20conversar%3F"
 # Muda a cada publicação de CSS/JS: os assets têm cache de 1 dia.
 V = "20261013"
-MAIL = "mailto:dandara@nexatech.ia.br?subject=Quero%20conversar%20com%20a%20NEXA"
 
 def head(titulo, desc, base):
     return f'''<!doctype html>
@@ -71,10 +70,10 @@ def contato(base, titulo='Qual desafio do seu negócio vira o <span class="tom">
         <p class="conv-nota"><i>*</i> obrigatórios. Ao enviar, você concorda com a <a href="/privacidade/">política de privacidade</a>.</p></div>
       <p class="lead-msg" aria-live="polite"></p>
     </form>
-    <div class="conv-ok" role="status"><span class="kick lime">Recebido</span><b>Obrigado!</b><p>A Dandara, executiva comercial da NEXA, vai te chamar no WhatsApp em até 1 dia útil.</p><a class="pill" href="{WA}" target="_blank" rel="noopener">Falar agora no WhatsApp {SETA}</a></div>
+    <div class="conv-ok" role="status"><span class="kick lime">Recebido</span><b>Obrigado!</b><p>A equipe da NEXA vai te chamar no WhatsApp em até 1 dia útil.</p><a class="pill" href="{WA}" target="_blank" rel="noopener">Falar agora no WhatsApp {SETA}</a></div>
     <aside class="conv-lado"><span class="kick">Prefere falar direto?</span>
-      <a href="{WA}" target="_blank" rel="noopener"><b>WhatsApp</b><span>+55 51 98173-6796</span></a>
-      <a href="{MAIL}"><b>E-mail</b><span>dandara@nexatech.ia.br</span></a></aside>
+      <a href="{WA}" target="_blank" rel="noopener"><b>WhatsApp</b><span>+55 51 92636-1637</span></a>
+      </aside>
   </div>
 </div></section>'''
 
@@ -83,7 +82,7 @@ def rodape(base):
   <div class="cols">
     <div><span class="kick">Produtos</span><a href="{base}sales-coach/index.html">Sales Coach</a><a href="{base}atlas/index.html">Atlas Clima</a><a href="{base}atlas/index.html#atlas-360">Atlas 360</a><a href="/sales-coach/privacidade/">Privacidade do Sales Coach</a></div>
     <div><span class="kick">NEXA</span><a href="{base}index.html#fabrica">Fábrica de soluções</a><a href="{base}index.html#metodo">Como criamos</a><a href="{base}index.html#contato">Contato</a></div>
-    <div><span class="kick">Redes</span><a href="https://instagram.com/nexatech_ia" target="_blank" rel="noopener">Instagram · @nexatech_ia</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div><span class="kick">Redes</span><a href="https://instagram.com/ai.nexatech" target="_blank" rel="noopener">Instagram · @ai.nexatech</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
   <svg class="gigante" viewBox="0 0 800 150"><path d="{NEXA_D}"/></svg>
   <div class="fim"><span>© 2026 NEXA</span><span>Inteligência que vira solução</span></div>
