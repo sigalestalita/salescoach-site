@@ -20,5 +20,7 @@ Layout (a partir do post de que ela gostou): fundo quase preto, foto à direita 
 | `out/e2.jpg` | Gerada, mão no queixo | Antes de criar, eu escuto quem faz o trabalho |
 | `out/e3.jpg` | Gerada, mão no queixo, **fundo claro** | Eu transformo tarefa repetida em sistema |
 | `out/e4.jpg` | Gerada, mão no queixo, outro ângulo | A tecnologia certa faz o seu time render mais |
+| `out/e5.jpg` | Gerada, parada no meio da multidão em movimento | No meio de tanta ferramenta de IA, a certa é a sua |
+| `out/e6.jpg` | Gerada, papéis voando, **fundo claro** | Menos papel, menos planilha, mais sistema |
 
 Sempre usar fotos com expressão séria (mais reais e fiéis). Alternativa guardada: `img/bracos.jpg` (braços cruzados, rosto mais fiel). Fotos geradas no Higgsfield a partir de fotos reais da Talita. Render: `node render.cjs [escala] [ids...]`. Legendas em `legenda.md`.

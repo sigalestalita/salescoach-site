@@ -28,4 +28,18 @@ Sistemas e agentes de IA sob medida, construídos pela fábrica da NEXA pro jeit
 
 Me chama no direct e a gente desenha junto
 
+## e5 · No meio de tanta ferramenta de IA, a certa é a sua
+Todo dia aparece uma ferramenta nova de IA prometendo resolver tudo
+
+Na NEXA a gente faz o caminho contrário: entende a sua operação e constrói o sistema e os agentes de IA que fazem sentido pra ela
+
+Me chama no direct e a gente descobre junto qual é a sua
+
+## e6 · Menos papel, menos planilha, mais sistema
+Cada papel e cada planilha manual é tempo do seu time indo embora
+
+A fábrica da NEXA transforma esse operacional em sistema e automação com IA, sob medida, pra deixar as pessoas livres pro que importa
+
+Qual papelada você queria ver sumir primeiro?
+
 #nexa #fabricadesolucoes #inteligenciaartificial #automacao #sistemassobmedida

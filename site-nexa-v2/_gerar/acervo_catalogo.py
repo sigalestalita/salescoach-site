@@ -137,9 +137,13 @@ add(dict(id='talita-primeira-coisa', titulo='Talita no front: a primeira coisa q
          legenda=_arq('post-talita-opcoes/legenda.md'), serie='Fábrica de soluções',
          nota='Fundo escuro em P&B com texto à esquerda e pincel lima (a escolhida), versão com foto real, e duas alternativas (estúdio e fluxograma).'))
 add(dict(id='talita-serie-escura', titulo='Talita no front: série escura (sistemas e IA)', produto='nexa', editoria='Conteúdo', formato='Post',
-         pasta=S + 'post-talita-escuro', telas=[S + 'post-talita-escuro/out/e*.jpg'], medida='4:5 · 4 posts avulsos',
+         pasta=S + 'post-talita-escuro', telas=[S + 'post-talita-escuro/out/e*.jpg'], medida='4:5 · 6 posts avulsos',
          legenda=_arq('post-talita-escuro/legenda.md'), serie='Fábrica de soluções',
          nota='Talita sempre em P&B, fundo escuro, texto à esquerda com rótulo, título em dois pesos e pincel lima. Tom positivo, vendendo sistemas e IA.'))
+add(dict(id='talita-prompt', titulo='Talita no front: prompt', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'post-talita-prompt', telas=[S + 'post-talita-prompt/out/feed.jpg', S + 'post-talita-prompt/out/story.jpg'], medida='4:5 e 9:16',
+         legenda=_arq('post-talita-prompt/legenda.md'), serie='Fábrica de soluções',
+         nota='Releitura fiel: Talita parada no meio da multidão em movimento, P&B, com o bloco PROMPT e o texto da fábrica.'))
 add(dict(id='2020-2026', titulo='2020 e 2026: as ferramentas que mudaram tudo', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'post-2020-2026', telas=[S + 'post-2020-2026/out/post.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-2020-2026/legenda.md', '## Instagram'), serie='Fábrica de soluções',
