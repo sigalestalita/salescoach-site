@@ -16,9 +16,9 @@ A NEXA é uma fábrica de soluções: entra no seu processo, entende onde ele tr
 
 #nexa #processos #gestao #automacao #softwaresobmedida
 
-### p2 · Sistema pra tudo. Integrado em nada. (topo)
+### p2 · Sistema pra tudo, integrado em nada (topo)
 
-Sistema pra tudo. Integrado em nada.
+Sistema pra tudo, integrado em nada
 
 CRM de um lado, ERP do outro, planilha no meio e o WhatsApp onde a venda acontece de verdade. Cada ferramenta funciona sozinha, e quem liga uma à outra é o seu time, na mão.
 
@@ -53,9 +53,9 @@ Pega o seu papelzinho 👇
 
 #nexa #automacao #agentedeia #softwaresobmedida #integracao
 
-### p5 · Todo mundo quer IA. Quase ninguém mapeia o processo. (meio)
+### p5 · Todo mundo quer IA, quase ninguém mapeia o processo (meio)
 
-Todo mundo quer IA. Quase ninguém mapeia o processo.
+Todo mundo quer IA, quase ninguém mapeia o processo
 
 IA em cima de processo confuso só deixa a confusão mais rápida. O ganho de verdade vem quando alguém olha o caminho inteiro, tira o que sobra e só então automatiza.
 
@@ -67,7 +67,7 @@ IA em cima de processo confuso só deixa a confusão mais rápida. O ganho de ve
 
 ### p6 · IA não conserta processo torto (meio)
 
-IA não conserta processo torto, ela só acelera a bagunça.
+IA não conserta processo torto, ela só acelera a bagunça
 
 Antes de colocar IA em qualquer coisa, a NEXA mapeia o processo, redesenha o que não faz sentido e só depois coloca a tecnologia pra trabalhar. É isso que separa uma automação que dura de uma que vira mais um problema.
 
@@ -77,7 +77,9 @@ Antes de colocar IA em qualquer coisa, a NEXA mapeia o processo, redesenha o que
 
 ### p7 · Nós construímos o sistema da sua empresa (fundo)
 
-Nós construímos o sistema da sua empresa. Bora construir?
+Nós construímos o sistema da sua empresa
+
+Bora construir?
 
 Painel, portal, ERP, integração ou agente de IA: a NEXA entende como a sua empresa trabalha e constrói a solução do jeito dela, sem forçar o processo a caber num software pronto.
 
@@ -86,9 +88,9 @@ Primeiro passo: uma conversa de diagnóstico, sem custo.
 
 #nexa #softwaresobmedida #sistemas #automacao #fabricadesolucoes
 
-### p8 · Ele vendia. Também atendia. Também copiava pedido pro ERP. (topo)
+### p8 · Ele vendia, atendia e ainda copiava pedido pro ERP (topo)
 
-Ele vendia. Também atendia. Também copiava pedido pro ERP.
+Ele vendia, atendia e ainda copiava pedido pro ERP
 
 Quando o seu melhor vendedor passa metade do dia fazendo trabalho de sistema, você paga caro por digitação.
 
