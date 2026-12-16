@@ -9,7 +9,7 @@ Higgsfield (GPT Image 2.6, 2 créditos cada) e ficam em `img/` (JPEG). As imagen
 | Post | Referência | Funil | Título |
 | --- | --- | --- | --- |
 | p1 | pilha de roupas no banquinho | topo | Você mostraria a sua operação pra um cliente? |
-| p2 | cabeça no mar / corpo na rua | topo | Sistema pra tudo / Integrado em nada |
+| p2 | (nova abordagem) blocos de sistemas com plugues incompatíveis | topo | Sistema pra tudo / Integrado em nada |
 | p3 | escanteio de futebol | meio | Explicando IA na empresa como se fosse futebol |
 | p4 | panfleto de destacar no poste | fundo | O que a sua empresa está precisando? |
 | p5 | cubo de teclas 3×3 | meio | Toda empresa quer IA mas nenhuma sabe como começar / A NEXA faz isso pelo seu negócio |
@@ -25,10 +25,9 @@ Higgsfield (GPT Image 2.6, 2 créditos cada) e ficam em `img/` (JPEG). As imagen
   o gramado.
 - No p7 as teclas fazem sentido para a fábrica: CRM, ERP, IA, "eu quero" (lima), Enter e "seu processo" no espaço,
   com linhas-guia finas em volta, como as de projeto da referência.
-- No p2, como na referência: faixa de céu e horizonte no topo (um recorte da própria foto do mar), a cabeça no mar
-  logo acima do corte, alinhada ao pescoço do corpo na rua e na mesma escala, e passando na frente do "nada"
-  (segunda camada da foto do mar, recortada em elipse). As duas fotos (`img/mar2.jpg`, `img/andando2.jpg`) foram
-  geradas de novo para bater com a referência: cabeça pequena e baixa no quadro, corpo inteiro visto de longe.
+- O p2 começou como releitura da referência da cabeça no mar e do corpo na rua, mas a montagem não chegou ao nível
+  do original e a Talita pediu outra abordagem: quatro blocos 3D (CRM, ERP, Planilha, WhatsApp), cada um com um
+  cabo de plugue diferente (USB-C, HDMI, paralela, rede), nenhum encaixando no outro (`img/blocos.jpg`).
 - Pessoas, empresas e números são fictícios.
 
 `node render.cjs 2` → `out/p1.jpg` … `out/p8.jpg` (2160×2700). `node render.cjs 1 p3` renderiza só um.
