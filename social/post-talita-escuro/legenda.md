@@ -14,4 +14,18 @@ Todo projeto da fábrica começa do mesmo jeito: uma conversa com quem vive a op
 
 Bora conversar sobre o seu?
 
+## e3 · Eu transformo tarefa repetida em sistema
+Planilha que alguém atualiza na mão, mensagem que alguém copia pro ERP, relatório que alguém monta toda segunda
+
+Na fábrica da NEXA a gente pega essas tarefas e transforma em sistema que roda sozinho, conectando o que a sua empresa já usa
+
+Qual tarefa você tiraria da rotina do seu time primeiro?
+
+## e4 · A tecnologia certa faz o seu time render mais
+Não é sobre trabalhar mais horas, é sobre tirar do caminho o que não precisa de gente
+
+Sistemas e agentes de IA sob medida, construídos pela fábrica da NEXA pro jeito que a sua operação funciona
+
+Me chama no direct e a gente desenha junto
+
 #nexa #fabricadesolucoes #inteligenciaartificial #automacao #sistemassobmedida

@@ -137,7 +137,7 @@ add(dict(id='talita-primeira-coisa', titulo='Talita no front: a primeira coisa q
          legenda=_arq('post-talita-opcoes/legenda.md'), serie='Fábrica de soluções',
          nota='Fundo escuro em P&B com texto à esquerda e pincel lima (a escolhida), versão com foto real, e duas alternativas (estúdio e fluxograma).'))
 add(dict(id='talita-serie-escura', titulo='Talita no front: série escura (sistemas e IA)', produto='nexa', editoria='Conteúdo', formato='Post',
-         pasta=S + 'post-talita-escuro', telas=[S + 'post-talita-escuro/out/e*.jpg'], medida='4:5 · 2 posts avulsos',
+         pasta=S + 'post-talita-escuro', telas=[S + 'post-talita-escuro/out/e*.jpg'], medida='4:5 · 4 posts avulsos',
          legenda=_arq('post-talita-escuro/legenda.md'), serie='Fábrica de soluções',
          nota='Talita sempre em P&B, fundo escuro, texto à esquerda com rótulo, título em dois pesos e pincel lima. Tom positivo, vendendo sistemas e IA.'))
 add(dict(id='2020-2026', titulo='2020 e 2026: as ferramentas que mudaram tudo', produto='nexa', editoria='Conteúdo', formato='Post',

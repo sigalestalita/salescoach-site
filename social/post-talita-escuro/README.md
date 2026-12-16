@@ -4,6 +4,8 @@ Linha de posts com a Talita no front para humanizar o perfil da NEXA, vendendo s
 
 **Regra: quando a Talita aparecer, a foto é sempre em preto e branco.**
 
+Na versão clara (`.clara`), o fundo é osso, o texto é tinta e a frase manuscrita ganha um traço lima por baixo.
+
 Layout (a partir do post de que ela gostou): fundo quase preto, foto à direita esfumada, texto à esquerda com hierarquia fixa:
 1. sem selo de nome (pedido da Talita);
 2. rótulo pequeno em caixa alta com ponto lima;
@@ -16,5 +18,7 @@ Layout (a partir do post de que ela gostou): fundo quase preto, foto à direita 
 | --- | --- | --- |
 | `out/e1.jpg` | Gerada, mão no queixo (mesma do e2) | Eu ajudo empresas a trabalhar menos e crescer mais |
 | `out/e2.jpg` | Gerada, mão no queixo | Antes de criar, eu escuto quem faz o trabalho |
+| `out/e3.jpg` | Gerada, mão no queixo, **fundo claro** | Eu transformo tarefa repetida em sistema |
+| `out/e4.jpg` | Gerada, mão no queixo, outro ângulo | A tecnologia certa faz o seu time render mais |
 
 Sempre usar fotos com expressão séria (mais reais e fiéis). Alternativa guardada: `img/bracos.jpg` (braços cruzados, rosto mais fiel). Fotos geradas no Higgsfield a partir de fotos reais da Talita. Render: `node render.cjs [escala] [ids...]`. Legendas em `legenda.md`.
