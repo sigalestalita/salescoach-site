@@ -25,6 +25,10 @@ Higgsfield (GPT Image 2.6, 2 créditos cada) e ficam em `img/` (JPEG). As imagen
   o gramado.
 - No p7 as teclas fazem sentido para a fábrica: CRM, ERP, IA, "eu quero" (lima), Enter e "seu processo" no espaço,
   com linhas-guia finas em volta, como as de projeto da referência.
+- No p2, como na referência: faixa de céu e horizonte no topo (um recorte da própria foto do mar), a cabeça no mar
+  logo acima do corte, alinhada ao pescoço do corpo na rua e na mesma escala, e passando na frente do "nada"
+  (segunda camada da foto do mar, recortada em elipse). As duas fotos (`img/mar2.jpg`, `img/andando2.jpg`) foram
+  geradas de novo para bater com a referência: cabeça pequena e baixa no quadro, corpo inteiro visto de longe.
 - Pessoas, empresas e números são fictícios.
 
 `node render.cjs 2` → `out/p1.jpg` … `out/p8.jpg` (2160×2700). `node render.cjs 1 p3` renderiza só um.

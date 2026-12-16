@@ -43,14 +43,18 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40p
 #p1 .pincel { left: 50%; top: 470px; transform: translateX(-50%) rotate(-2.5deg); font-size: 58px; }
 
 /* ── p2 · integrado em nada (topo) ── */
-#p2 .mar { left: 0; top: 0; width: 1080px; height: 724px; overflow: hidden; }
-#p2 .mar img { width: 1080px; height: 724px; object-fit: cover; object-position: center 70%; }
-#p2 .rua { left: 0; top: 724px; width: 1080px; height: 626px; overflow: hidden; }
-#p2 .rua img { width: 1080px; height: 720px; object-fit: cover; object-position: center top; margin-top: -10px; }
-#p2 .t { left: 132px; color: #fff; text-shadow: 0 6px 40px rgba(0,0,0,.25); }
-#p2 .t1 { top: 268px; font: 500 46px/1 'Inter Tight'; letter-spacing: -.03em; }
+#p2 .mar { left: 0; top: 0; width: 1080px; height: 722px; overflow: hidden; }
+#p2 .mar img, #p2 .cab img { position: absolute; width: 2458px; left: -674px; top: -809px; }
+#p2 .ceu { left: 0; top: 0; width: 1080px; height: 130px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent 100%); mask-image: linear-gradient(#000 55%, transparent 100%); }
+#p2 .ceu img { position: absolute; width: 1100px; left: -10px; top: 0; }
+#p2 .cab { left: 0; top: 0; width: 1080px; height: 722px; overflow: hidden; z-index: 2;
+  -webkit-mask-image: radial-gradient(47px 64px at 540px 594px, #000 90%, transparent 100%); mask-image: radial-gradient(47px 64px at 540px 594px, #000 90%, transparent 100%); }
+#p2 .rua { left: 0; top: 722px; width: 1080px; height: 628px; overflow: hidden; }
+#p2 .rua img { position: absolute; width: 1143px; left: -29px; top: -2px; }
+#p2 .t { left: 150px; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.15); z-index: 1; }
+#p2 .t1 { top: 300px; font: 500 38px/1 'Inter Tight'; letter-spacing: -.03em; }
 #p2 .t1 b { font-weight: 800; }
-#p2 .t2 { top: 322px; font-size: 178px; line-height: .9; color: #fff; }
+#p2 .t2 { top: 342px; font-size: 150px; line-height: .92; color: #fff; }
 #p2 .marca { left: 132px; bottom: 64px; --w: 168px; filter: drop-shadow(0 2px 8px rgba(0,0,0,.35)); }
 
 /* ── p3 · futebol (meio) ── */
@@ -75,7 +79,8 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40p
 
 /* ── p5 · teclas (meio) ── */
 #p5 .marca { left: 50%; bottom: 72px; transform: translateX(-50%); --w: 150px; }
-#p5 .apoio { left: 0; right: 0; bottom: 196px; text-align: center; font-size: 64px; }
+#p5 .apoio { left: 0; right: 0; bottom: 196px; display: flex; justify-content: center; align-items: center; gap: 14px; font-size: 64px; }
+#p5 .apoio .pincel { font-size: 40px; transform: rotate(-2.5deg) translateY(2px); }
 
 /* ── p6 · macropad (meio) ── */
 #p6 { background: #dcdcd8; }
@@ -119,10 +124,12 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40p
 
 <!-- p2 · topo -->
 <div class="slide" id="p2">
-  <div class="abs mar"><img src="img/mar.jpg"></div>
-  <div class="abs rua"><img src="img/andando.jpg"></div>
+  <div class="abs mar"><img src="img/mar2.jpg"></div>
+  <div class="abs ceu"><img src="img/mar2.jpg"></div>
+  <div class="abs rua"><img src="img/andando2.jpg"></div>
   <div class="abs t t1"><b>Sistema</b> pra tudo</div>
   <div class="abs t t2 tit">Integrado<br>em nada</div>
+  <div class="abs cab"><img src="img/mar2.jpg"></div>
   <div class="abs marca clara"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
 </div>
 
@@ -155,7 +162,7 @@ body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40p
 <!-- p5 · meio -->
 <div class="slide" id="p5">
   <img class="abs cover" src="img/teclas.jpg">
-  <div class="abs apoio tit">A NEXA faz isso <span class="pincel" style="font-size:40px">pelo seu negócio</span></div>
+  <div class="abs apoio tit"><span>A NEXA faz isso</span><span class="pincel">pelo seu negócio</span></div>
   <div class="abs marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
 </div>
 
