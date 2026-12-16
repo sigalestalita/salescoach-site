@@ -16,9 +16,9 @@ Layout (a partir do post de que ela gostou): fundo quase preto, foto à direita 
 
 | Tela | Foto | Título |
 | --- | --- | --- |
-| `out/e1.jpg` | Gerada, mão no queixo (mesma do e2) | Eu ajudo empresas a trabalhar menos e crescer mais |
+| `out/e1.jpg` | Gerada, mão no queixo (mesma do e2) | No meio de tanta ferramenta de IA, a certa é a sua (mesmo texto do e5) |
 | `out/e2.jpg` | Gerada, mão no queixo | Antes de criar, eu escuto quem faz o trabalho |
-| `out/e3.jpg` | Gerada, mão no queixo, **fundo claro** | Eu transformo tarefa repetida em sistema |
+| `out/e3.jpg` | Gerada, mão no queixo, **fundo claro** | No meio de tanta ferramenta de IA, a certa é a sua (mesmo texto do e5) |
 | `out/e4.jpg` | Gerada, mão no queixo, outro ângulo | A tecnologia certa faz o seu time render mais |
 | `out/e5.jpg` | Gerada, parada no meio da multidão em movimento | No meio de tanta ferramenta de IA, a certa é a sua |
 | `out/e6.jpg` | Gerada, papéis voando, **fundo claro** | Menos papel, menos planilha, mais sistema |
