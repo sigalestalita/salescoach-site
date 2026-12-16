@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NEXA · Talita no front (opções)</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 300; src: url(../serie-referencias-fabrica/fonts/inter-tight-300-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(../serie-referencias-fabrica/fonts/inter-tight-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(../serie-referencias-fabrica/fonts/inter-tight-800-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(../serie-referencias-fabrica/fonts/inter-tight-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F; }
+@font-face { font-family: 'Pincel'; src: url(../serie-referencias-fabrica/fonts/RockSalt.ttf) format('truetype'); }
+:root { --tinta: #10120e; --lima: #d4f969; --osso: #f3f4ee; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #333; display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; -webkit-font-smoothing: antialiased; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: 'Inter Tight', sans-serif; color: var(--tinta); flex: none; }
+.abs { position: absolute; }
+.tit { font-weight: 800; letter-spacing: -.058em; line-height: .98; }
+.pincel { position: relative; display: inline-block; font-family: 'Pincel'; font-weight: 400; letter-spacing: -.03em; line-height: 1.5; padding: 0 .42em 0 .32em; transform: rotate(-2.5deg); -webkit-text-stroke: 1.2px var(--tinta); color: var(--tinta); z-index: 1; white-space: nowrap; }
+.pincel::before { content: ""; position: absolute; left: 0; right: 0; top: .26em; bottom: .2em; background: var(--lima); border-radius: 10px 16px 12px 18px; transform: skewX(-7deg); z-index: -1; }
+.marca { display: inline-block; z-index: 3; }
+.marca svg { display: block; width: var(--w, 150px); height: auto; }
+.marca svg path { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: round; }
+.marca span { display: inline-block; white-space: nowrap; font: 600 calc(var(--w, 150px) * .071)/1 'Inter Tight'; text-transform: uppercase; margin-top: calc(var(--w, 150px) * .085); }
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px 7px 7px; border-radius: 99px; font: 500 20px/1 'Inter Tight'; letter-spacing: -.01em; z-index: 3; }
+.chip i { width: 30px; height: 30px; border-radius: 50%; background-size: cover; }
+
+/* ── A · estúdio, braços cruzados ── */
+#a { background: #e9e3db; }
+#a .foto { left: 0; top: 130px; width: 1080px; }
+#a .foto::after { content: ''; }
+#a .marca { left: 72px; top: 70px; }
+#a .chip { right: 72px; top: 76px; border: 1.5px solid rgba(16,18,14,.5); }
+#a .chip i { background-image: url(img/a.jpg); background-position: 50% 27%; background-size: 700%; }
+#a h1 { left: 0; right: 0; top: 196px; text-align: center; font-size: 104px; }
+#a h1 .fino { font-weight: 300; letter-spacing: -.05em; }
+#a .pincel { left: 50%; top: 318px; transform: translateX(-50%) rotate(-2.5deg); font-size: 44px; }
+
+/* ── B · preto e branco ── */
+#b { background: #0d0d0d; color: #fff; }
+#b .foto { left: 210px; top: 0; width: 1080px; filter: contrast(1.05); }
+#b .sombra { inset: 0; background: linear-gradient(90deg, rgba(13,13,13,.92) 0%, rgba(13,13,13,.75) 30%, rgba(13,13,13,0) 55%), linear-gradient(0deg, rgba(13,13,13,.85) 0%, rgba(13,13,13,0) 26%); }
+#b .chip { left: 72px; top: 76px; border: 1.5px solid rgba(255,255,255,.45); color: #fff; }
+#b .chip i { background-image: url(img/b.jpg); background-position: 61% 28%; background-size: 650%; }
+#b h1 { left: 72px; top: 250px; font-size: 86px; color: #fff; }
+#b h1 .fino { font-weight: 300; letter-spacing: -.05em; color: rgba(255,255,255,.78); }
+#b h1 .l { color: var(--lima); }
+#b .pincel { left: 66px; top: 812px; font-size: 36px; }
+#b .marca { left: 72px; bottom: 72px; color: #fff; }
+
+/* ── C · fluxograma ── */
+#c { background: #dfe3e4; }
+#c .foto { left: 0; top: 0; width: 1080px; }
+#c .card { left: 56px; top: 56px; width: 600px; padding: 44px 46px 48px; background: var(--osso); border-radius: 30px; box-shadow: 0 24px 60px rgba(16,18,14,.18); }
+#c .chip { position: static; border: 1.5px solid rgba(16,18,14,.4); margin-bottom: 34px; }
+#c .chip i { background-image: url(img/c.jpg); background-position: 83% 14%; background-size: 700%; }
+#c h1 { font-size: 78px; }
+#c h1 .fino { font-weight: 300; letter-spacing: -.05em; }
+#c .pincel { margin-top: 22px; margin-left: -6px; font-size: 36px; }
+#c .marca { left: 72px; bottom: 72px; color: var(--tinta); }
+#c .base { left: 0; right: 0; bottom: 0; height: 300px; background: linear-gradient(0deg, rgba(243,244,238,.85), rgba(243,244,238,0)); }
+</style>
+</head>
+<body>
+
+<div class="slide" id="a">
+  <img class="abs foto" src="img/a.jpg" alt="">
+  <div class="abs marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
+  <div class="abs chip"><i></i>Talita · NEXA</div>
+  <h1 class="abs tit"><span class="fino">Eu não vendo</span> sistema</h1>
+  <div class="abs pincel">eu tiro a sua operação do improviso</div>
+</div>
+
+<div class="slide" id="b">
+  <img class="abs foto" src="img/b.jpg" alt="">
+  <div class="abs sombra"></div>
+  <div class="abs chip"><i></i>Talita · NEXA</div>
+  <h1 class="abs tit"><span class="fino">A primeira<br>coisa que eu<br>peço não é</span><br>acesso ao<br><span class="l">sistema</span></h1>
+  <div class="abs pincel">é meia hora com o seu time</div>
+  <div class="abs marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
+</div>
+
+<div class="slide" id="c">
+  <img class="abs foto" src="img/c.jpg" alt="">
+  <div class="abs base"></div>
+  <div class="abs card">
+    <div class="abs chip"><i></i>Talita · NEXA</div>
+    <h1 class="tit"><span class="fino">Todo sistema<br>que a gente entrega</span><br>começa assim</h1>
+    <div class="pincel">num quadro, não no código</div>
+  </div>
+  <div class="abs marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
+</div>
+
+<script>
+document.fonts.ready.then(() => {
+  for (const m of document.querySelectorAll('.marca')) {
+    const svg = m.querySelector('svg'), tag = m.querySelector('span'), n = tag.textContent.length;
+    tag.style.letterSpacing = '0px';
+    const sobra = svg.getBoundingClientRect().width - tag.getBoundingClientRect().width;
+    tag.style.letterSpacing = (sobra / (n - 1)) + 'px';
+    tag.style.marginRight = (-sobra / (n - 1)) + 'px';
+  }
+  return Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => i.onload = i.onerror = r)));
+}).then(() => document.body.dataset.ok = 1);
+</script>
+</body>
+</html>

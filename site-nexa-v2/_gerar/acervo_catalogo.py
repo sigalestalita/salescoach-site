@@ -129,9 +129,9 @@ add(dict(id='fabrica-aviso', titulo='Aviso: pare de fazer tudo na mão', produto
          legenda=_sec('post-fabrica-aviso/legenda.md', '## Instagram'), serie='Fábrica de soluções',
          nota='Releitura fiel de uma referência: janela de aviso nítida sobre monitor desfocado, fundo escuro com brilho lima, botões "Fazer depois" e "Automatizar". Tudo em HTML, dados fictícios.'))
 add(dict(id='talita-processo', titulo='Talita no front: se nem você entende o seu processo', produto='nexa', editoria='Conteúdo', formato='Post',
-         pasta=S + 'post-talita-processo', telas=[S + 'post-talita-processo/out/post.jpg'], medida='4:5 · 1 tela',
+         pasta=S + 'post-talita-processo', telas=[S + 'post-talita-processo/out/post.jpg', S + 'post-talita-processo/out/neutro.jpg'], medida='4:5 · 2 versões',
          legenda=_arq('post-talita-processo/legenda.md'), serie='Fábrica de soluções',
-         nota='Primeiro post da linha com a Talita no front, para humanizar o perfil. Foto gerada no Higgsfield a partir de fotos reais dela; layout editorial de retrato com texto dos dois lados do rosto.'))
+         nota='Primeiro post da linha com a Talita no front, para humanizar o perfil. Retrato real dela em preto e branco (e versão neutra); texto em branco sobre a gola alta e marca-texto lima.'))
 add(dict(id='2020-2026', titulo='2020 e 2026: as ferramentas que mudaram tudo', produto='nexa', editoria='Conteúdo', formato='Post',
          pasta=S + 'post-2020-2026', telas=[S + 'post-2020-2026/out/post.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-2020-2026/legenda.md', '## Instagram'), serie='Fábrica de soluções',
