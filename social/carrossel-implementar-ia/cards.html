@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NEXA · Carrossel Implementar IA</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 300; src: url(../serie-referencias-fabrica/fonts/inter-tight-300-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 300; src: url(../serie-referencias-fabrica/fonts/inter-tight-300-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F; }
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(../serie-referencias-fabrica/fonts/inter-tight-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(../serie-referencias-fabrica/fonts/inter-tight-800-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(../serie-referencias-fabrica/fonts/inter-tight-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F; }
+@font-face { font-family: 'Pincel'; src: url(../serie-referencias-fabrica/fonts/RockSalt.ttf) format('truetype'); }
+:root { --tinta: #10120e; --lima: #d4f969; --osso: #f3f4ee; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #333; display: flex; flex-wrap: wrap; gap: 30px; padding: 30px; -webkit-font-smoothing: antialiased; }
+.card { position: relative; width: 1080px; height: 1440px; overflow: hidden; background: var(--tinta); color: var(--osso); font-family: 'Inter Tight', sans-serif; flex: none; }
+.abs { position: absolute; }
+/* moldura fina e cruzinhas, como fio condutor */
+.card::before { content: ''; position: absolute; left: 64px; right: 64px; top: 0; bottom: 0; border-left: 1px solid rgba(243,244,238,.07); border-right: 1px solid rgba(243,244,238,.07); pointer-events: none; z-index: 3; }
+.cruz { width: 22px; height: 22px; z-index: 2; }
+.cruz::before, .cruz::after { content: ''; position: absolute; background: rgba(243,244,238,.32); }
+.cruz::before { left: 10px; top: 0; width: 1.5px; height: 22px; }
+.cruz::after { top: 10px; left: 0; height: 1.5px; width: 22px; }
+.l { color: var(--lima); }
+h1, h2 { font-weight: 800; letter-spacing: -.058em; line-height: .98; }
+.ctx { font-weight: 300; letter-spacing: -.02em; line-height: 1.3; color: rgba(243,244,238,.78); }
+.ctx b { font-weight: 600; color: var(--osso); }
+.marca { left: 112px; bottom: 88px; display: inline-block; z-index: 4; color: var(--osso); }
+.marca svg { display: block; width: var(--w, 150px); height: auto; }
+.marca svg path { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: round; }
+.marca span { display: inline-block; white-space: nowrap; font: 600 calc(var(--w, 150px) * .071)/1 'Inter Tight'; text-transform: uppercase; margin-top: calc(var(--w, 150px) * .085); }
+.seta { width: 64px; height: 24px; }
+
+/* 01 capa: esfera lima */
+.c1 .brilho { left: 540px; top: 860px; width: 1400px; height: 1400px; margin: -700px; border-radius: 50%; background: radial-gradient(closest-side, rgba(212,249,105,.30), rgba(212,249,105,.08) 45%, rgba(212,249,105,0)); }
+.c1 .esfera { left: 380px; top: 700px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #2a3313 0%, #1a1f0d 55%, #10120e 100%); box-shadow: 0 0 0 2px rgba(212,249,105,.9), 0 0 60px 8px rgba(212,249,105,.55), 0 0 180px 40px rgba(212,249,105,.22), inset 0 -30px 80px rgba(212,249,105,.35), inset 0 20px 60px rgba(0,0,0,.6); }
+.c1 .orbita { left: 540px; top: 860px; border: 1px solid rgba(243,244,238,.12); border-radius: 50%; transform: translate(-50%,-50%) rotate(-14deg); }
+.c1 h1 { left: 112px; top: 200px; width: 860px; font-size: 104px; }
+.c1 .lado { left: 580px; top: 1110px; width: 420px; font-size: 44px; }
+.c1 .lado .seta { margin-top: 26px; display: block; }
+
+/* 02 atendimento: órbita de conversas */
+.c2 h2, .c3 h2, .c4 h2, .c6 h2 { left: 112px; width: 856px; text-align: center; }
+.c2 h2 { top: 190px; font-size: 110px; }
+.c2 .ctx { left: 112px; width: 856px; text-align: center; top: 340px; font-size: 40px; }
+.c2 .arco { left: 540px; border: 1.5px solid rgba(243,244,238,.13); border-radius: 50%; transform: translateX(-50%); }
+.c2 .nucleo { left: 400px; top: 1000px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #2b2f27, #141612 70%); box-shadow: 0 0 0 1.5px rgba(243,244,238,.14), 0 30px 80px rgba(0,0,0,.7), 0 0 120px rgba(212,249,105,.12); display: flex; align-items: center; justify-content: center; }
+.c2 .nucleo b { font: 800 120px/1 'Inter Tight'; letter-spacing: -.06em; color: var(--lima); }
+.bolha { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #30352b, #151713 75%); box-shadow: 0 0 0 1.5px rgba(243,244,238,.16), 0 16px 40px rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; }
+.bolha svg { width: 44%; height: 44%; }
+.bolha svg path { fill: none; stroke: var(--lima); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+
+/* 03 frase central com feixe de luz */
+.c3 .feixe { left: 360px; top: -200px; width: 520px; height: 1200px; background: linear-gradient(180deg, rgba(212,249,105,.16), rgba(212,249,105,0) 75%); transform: rotate(18deg); filter: blur(40px); }
+.c3 h2 { top: 500px; font-size: 104px; }
+.c3 .ctx { left: 112px; width: 856px; text-align: center; top: 900px; font-size: 44px; }
+
+/* 04 relatório antes da reunião: celular */
+.c4 h2 { top: 170px; font-size: 96px; }
+.c4 .ctx { left: 112px; width: 856px; text-align: center; top: 300px; font-size: 40px; }
+.c4 .ctx + .ctx { top: 470px; }
+.c4 .cel { left: 300px; top: 690px; width: 480px; height: 900px; border-radius: 76px; background: linear-gradient(180deg, #1c1f19, #121410); box-shadow: 0 0 0 3px #3a3e36, 0 0 0 10px #191b17, 0 0 0 11.5px #45493f, 0 40px 120px rgba(0,0,0,.8); }
+.c4 .ilha { left: 190px; top: 26px; width: 100px; height: 30px; border-radius: 20px; background: #050604; }
+.c4 .pill { left: 50%; transform: translateX(-50%); top: 110px; padding: 14px 26px; border-radius: 99px; background: rgba(243,244,238,.06); border: 1px solid rgba(243,244,238,.12); font: 400 24px/1 'Inter Tight'; color: rgba(243,244,238,.8); white-space: nowrap; display: flex; gap: 12px; align-items: center; }
+.c4 .pill i { width: 10px; height: 10px; border-radius: 50%; background: var(--lima); box-shadow: 0 0 12px var(--lima); }
+.c4 .disco { left: 80px; top: 210px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #2c331a, #151810 70%); box-shadow: 0 0 0 2px rgba(212,249,105,.55), 0 0 0 22px rgba(212,249,105,.05), 0 0 0 23px rgba(212,249,105,.14), 0 0 90px rgba(212,249,105,.2); display: flex; align-items: center; justify-content: center; gap: 10px; }
+.c4 .disco s { display: block; width: 10px; border-radius: 6px; background: var(--lima); }
+
+/* 05 menos reunião: órbita de pessoas (pontos abstratos) */
+.c5 .elipse { left: 540px; top: 520px; width: 860px; height: 300px; border: 1.5px solid rgba(243,244,238,.14); border-radius: 50%; transform: translate(-50%,-50%) rotate(-12deg); }
+.c5 .centro { left: 440px; top: 420px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #2d3229, #131511 75%); box-shadow: 0 0 0 1.5px rgba(243,244,238,.16), 0 24px 70px rgba(0,0,0,.7), 0 0 100px rgba(212,249,105,.15); display: flex; align-items: center; justify-content: center; }
+.c5 .centro svg { width: 92px; height: 92px; }
+.c5 .centro svg path { fill: none; stroke: var(--lima); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pessoa { border-radius: 50%; background: radial-gradient(circle at 50% 34%, rgba(243,244,238,.5) 0 18%, transparent 19%), radial-gradient(ellipse 44% 30% at 50% 92%, rgba(243,244,238,.38) 0 98%, transparent 100%), radial-gradient(circle at 35% 30%, #2e322a, #161814 75%); box-shadow: 0 0 0 1.5px rgba(243,244,238,.16), 0 10px 26px rgba(0,0,0,.6); }
+.pessoa.on { box-shadow: 0 0 0 2px var(--lima), 0 0 30px rgba(212,249,105,.4); }
+.c5 h2 { left: 112px; top: 840px; width: 856px; font-size: 86px; }
+.c5 .ctx { left: 112px; top: 1120px; width: 820px; font-size: 40px; }
+
+/* 06 fechamento: painel de vidro */
+.c6 .faixa { width: 300px; height: 2200px; top: -400px; background: linear-gradient(90deg, rgba(243,244,238,0), rgba(243,244,238,.06), rgba(243,244,238,0)); transform: rotate(24deg); border-left: 1px solid rgba(243,244,238,.08); }
+.c6 .painel { left: 132px; top: 380px; width: 816px; padding: 72px 64px 80px; border-radius: 44px; background: rgba(243,244,238,.045); border: 1.5px solid rgba(243,244,238,.12); backdrop-filter: blur(14px); box-shadow: 0 40px 120px rgba(0,0,0,.55); text-align: center; z-index: 2; }
+.c6 .painel h2 { position: static; width: auto; font-size: 64px; }
+.c6 .chips { display: flex; flex-direction: column; align-items: center; gap: 18px; margin: 44px 0 56px; }
+.c6 .chips span { padding: 18px 34px; border-radius: 99px; border: 1.5px solid rgba(243,244,238,.2); font: 400 32px/1 'Inter Tight'; color: rgba(243,244,238,.85); }
+.c6 .chips span.on { border-color: var(--lima); color: var(--lima); }
+.c6 .painel p { font: 300 52px/1.15 'Inter Tight'; letter-spacing: -.03em; }
+.c6 .painel p strong { display: block; margin-top: 18px; font-weight: 800; letter-spacing: -.05em; font-size: 76px; color: var(--lima); }
+.c6 .marca { left: 50%; transform: translateX(-50%); bottom: 96px; --w: 220px; }
+</style>
+</head>
+<body>
+<script>
+var LOGO = '<svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span>';
+var SETA = '<svg class="seta" viewBox="0 0 64 24"><path d="M2 12H60M50 2l10 10-10 10" fill="none" stroke="#d4f969" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var CHAT = '<svg viewBox="0 0 24 24"><path d="M12 3.5c4.97 0 9 3.36 9 7.5s-4.03 7.5-9 7.5c-1.1 0-2.15-.16-3.12-.46L4 20l1.4-3.9C3.92 14.8 3 13 3 11c0-4.14 4.03-7.5 9-7.5Z"/></svg>';
+function cruzes(l) { return l.map(function (p) { return '<i class="abs cruz" style="left:' + p[0] + 'px;top:' + p[1] + 'px"></i>'; }).join(''); }
+function card(id, cls, html) { var d = document.createElement('div'); d.className = 'card ' + cls; d.id = 'c' + id; d.innerHTML = html; document.body.appendChild(d); }
+
+card('01', 'c1', '<div class="abs brilho"></div>'
+  + '<div class="abs orbita" style="width:760px;height:420px"></div><div class="abs orbita" style="width:980px;height:560px;border-color:rgba(243,244,238,.07)"></div>'
+  + '<div class="abs esfera"></div>' + cruzes([[150,640],[880,560],[236,1080],[900,960]])
+  + '<h1 class="abs">Enquanto sua empresa ainda <span class="l">estuda</span> IA</h1>'
+  + '<p class="abs ctx lado">outra já tirou o trabalho repetitivo da mesa do time' + SETA + '</p>'
+  + '<div class="abs marca">' + LOGO + '</div>');
+
+var bolhas = [[200,1060,96],[330,880,120],[640,850,84],[790,1010,110],[160,1230,70],[870,1220,76]];
+card('02', 'c2', '<div class="abs arco" style="top:760px;width:860px;height:860px"></div><div class="abs arco" style="top:900px;width:620px;height:620px;border-color:rgba(243,244,238,.08)"></div>'
+  + bolhas.map(function (b) { return '<div class="abs bolha" style="left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + b[2] + 'px;height:' + b[2] + 'px">' + CHAT + '</div>'; }).join('')
+  + '<div class="abs nucleo"><b>IA</b></div>' + cruzes([[150,150],[900,170],[150,620],[910,660]])
+  + '<h2 class="abs">Atendimento</h2>'
+  + '<p class="abs ctx">A IA responde no WhatsApp na hora, <b class="l">até de madrugada</b>, e resolve as dúvidas que se repetem.<br><br>Para o time fica o que exige conversa de verdade.</p>');
+
+card('03', 'c3', '<div class="abs feixe"></div>' + cruzes([[230,330],[800,260],[200,1120],[850,1180]])
+  + '<h2 class="abs">Você não tem problema de pessoas</h2>'
+  + '<p class="abs ctx">Tem processo que as pessoas estão tentando <span class="l">resolver na mão</span></p>'
+  + '<div class="abs marca" style="left:50%;transform:translateX(-50%)">' + LOGO + '</div>');
+
+var ondas = [26,48,82,120,150,120,90,60,104,136,96,58,34];
+card('04', 'c4', cruzes([[130,560],[920,620],[140,1200],[930,1100]])
+  + '<h2 class="abs">Relatório <span class="l">→</span> pronto</h2>'
+  + '<p class="abs ctx">O lead chega qualificado ao vendedor.<br><span class="l">O resumo chega antes da reunião começar.</span></p>'
+  + '<p class="abs ctx">Isso não é futuro.<br>Já está acontecendo.</p>'
+  + '<div class="abs cel"><i class="abs ilha"></i><div class="abs pill"><i></i>Reunião · resumo pronto</div>'
+  + '<div class="abs disco">' + ondas.map(function (h) { return '<s style="height:' + (h * .9) + 'px"></s>'; }).join('') + '</div></div>');
+
+var pessoas = [[150,560,72,0],[250,450,88,1],[380,380,64,0],[660,345,70,0],[790,360,92,1],[880,470,66,0],[760,610,80,0],[560,640,74,1],[330,640,68,0],[120,410,54,0]];
+card('05', 'c5', '<div class="abs elipse"></div>'
+  + pessoas.map(function (p) { return '<div class="abs pessoa' + (p[3] ? ' on' : '') + '" style="left:' + p[0] + 'px;top:' + p[1] + 'px;width:' + p[2] + 'px;height:' + p[2] + 'px"></div>'; }).join('')
+  + '<div class="abs centro"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' + cruzes([[930,180],[150,820],[920,860]])
+  + '<h2 class="abs">Menos reunião para perguntar <span class="l">“como está?”</span></h2>'
+  + '<p class="abs ctx">Quando a informação vive no sistema, a resposta chega antes da pergunta ser feita.</p>'
+  + '<div class="abs marca">' + LOGO + '</div>');
+
+card('06', 'c6', '<div class="abs faixa" style="left:80px"></div><div class="abs faixa" style="left:560px"></div><div class="abs faixa" style="left:900px"></div>'
+  + '<div class="abs painel"><h2>Duas categorias de empresa</h2><div class="chips"><span class="on">As que já colocaram IA no processo</span><span>As que ainda estão estudando</span></div>'
+  + '<p>A diferença não é tamanho<strong>É decisão</strong></p></div>'
+  + '<div class="abs marca">' + LOGO + '</div>');
+
+document.fonts.ready.then(function () {
+  document.querySelectorAll('.marca').forEach(function (m) {
+    var svg = m.querySelector('svg'), t = m.querySelector('span'), n = t.textContent.length;
+    t.style.letterSpacing = '0px';
+    var s = svg.getBoundingClientRect().width - t.getBoundingClientRect().width;
+    t.style.letterSpacing = (s / (n - 1)) + 'px'; t.style.marginRight = (-s / (n - 1)) + 'px';
+  });
+  document.body.dataset.ok = 1;
+});
+</script>
+</body>
+</html>

@@ -152,6 +152,9 @@ add(dict(id='historias-salescoach', titulo='Carrossel história: o Rafael e a ve
          pasta=S + 'carrossel-historias', telas=[S + 'carrossel-historias/out/salescoach-*.jpg'], medida='4:5 · 8 telas',
          legenda=_sec('carrossel-historias/legenda.md', '## Sales Coach · o Rafael e a venda que escapou'),
          nota='Formato post de texto com avatar da Talita. História ilustrativa, personagem fictício.'))
+add(dict(id='implementar-ia', titulo='Implementar IA: a diferença é decisão', produto='nexa', editoria='Conteúdo', formato='Carrossel',
+         pasta=S + 'carrossel-implementar-ia', telas=[S + 'carrossel-implementar-ia/out/*.jpg'], medida='3:4 · 6 cards',
+         legenda=_arq('carrossel-implementar-ia/legenda.md')))
 add(dict(id='skydive', titulo='OpenAI Skydive: vai matar o teclado e o mouse?', produto='nexa', editoria='Notícias', formato='Carrossel',
          pasta=S + 'carrossel-skydive', telas=[S + 'carrossel-skydive/out/*.jpg'], medida='3:4 · 11 cards (6 em vídeo)',
          legenda=_arq('carrossel-skydive/legenda.md'), serie='IA sem tecniquês',
