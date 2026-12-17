@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NEXA · Talita · prompt</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(../serie-referencias-fabrica/fonts/inter-tight-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 500; src: url(../serie-referencias-fabrica/fonts/inter-tight-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2) format('woff2'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #333; display: flex; gap: 40px; padding: 40px; align-items: flex-start; -webkit-font-smoothing: antialiased; }
+.slide { position: relative; width: 1080px; overflow: hidden; background: #111; color: #fff; font-family: 'Inter Tight', sans-serif; flex: none; }
+#story { height: 1920px; }
+#feed { height: 1350px; }
+.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#feed .foto { object-position: center 32%; }
+.vela { position: absolute; inset: 0; background: radial-gradient(80% 60% at 50% 40%, rgba(0,0,0,0) 50%, rgba(0,0,0,.35) 100%), linear-gradient(0deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 40%); }
+.texto { position: absolute; left: 350px; width: 420px; text-shadow: 0 1px 10px rgba(0,0,0,.65); }
+.texto::before { content: ''; position: absolute; left: -90px; right: -90px; top: -70px; bottom: -70px; background: radial-gradient(closest-side, rgba(0,0,0,.62), rgba(0,0,0,0)); z-index: -1; }
+#story .texto { top: 1300px; }
+#feed .texto { top: 850px; }
+.cab { font: 500 40px/1 'Inter Tight'; letter-spacing: .01em; margin-bottom: 14px; color: #d4f969; }
+.texto p { font: 400 24px/1.34 'Inter Tight'; letter-spacing: -.005em; color: rgba(255,255,255,.86); }
+.marca { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); color: #fff; display: inline-block; opacity: .9; }
+#feed .marca { bottom: 56px; }
+.marca svg { display: block; width: 120px; height: auto; }
+.marca svg path { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: round; }
+.marca span { display: inline-block; white-space: nowrap; font: 600 8.5px/1 'Inter Tight'; text-transform: uppercase; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="slide" id="story"><img class="foto" src="img/talita.jpg" alt=""><div class="vela"></div><div class="texto"><div class="cab">PROMPT:</div><p>Eu transformo tarefa repetitiva, aluguel de ferramenta cara ou sem uso em sistemas sob medida. Do atendimento com IA no WhatsApp ao CRM desenvolvido para as dores reais da sua empresa.</p></div><div class="marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div></div>
+<div class="slide" id="feed"><img class="foto" src="img/talita.jpg" alt=""><div class="vela"></div><div class="texto"><div class="cab">PROMPT:</div><p>Eu transformo tarefa repetitiva, aluguel de ferramenta cara ou sem uso em sistemas sob medida. Do atendimento com IA no WhatsApp ao CRM desenvolvido para as dores reais da sua empresa.</p></div><div class="marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div></div>
+<script>
+document.fonts.ready.then(() => {
+  for (const m of document.querySelectorAll('.marca')) {
+    const svg = m.querySelector('svg'), tag = m.querySelector('span'), n = tag.textContent.length;
+    tag.style.letterSpacing = '0px';
+    const sobra = svg.getBoundingClientRect().width - tag.getBoundingClientRect().width;
+    tag.style.letterSpacing = (sobra / (n - 1)) + 'px';
+    tag.style.marginRight = (-sobra / (n - 1)) + 'px';
+  }
+  return Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => i.onload = i.onerror = r)));
+}).then(() => document.body.dataset.ok = 1);
+</script>
+</body>
+</html>

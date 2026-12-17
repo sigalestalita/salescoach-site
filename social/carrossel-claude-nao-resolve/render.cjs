@@ -1,0 +1,15 @@
+// node render.cjs [escala]  →  out/card-01.jpg … card-07.jpg (2160×2700 em 2x)
+const { chromium } = require('playwright');
+const path = require('path');
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: +(process.argv[2] || 2) });
+  p.on('pageerror', (e) => console.log('erro', e.message));
+  await p.goto('file://' + path.join(__dirname, 'carrossel.html'));
+  await p.waitForFunction(() => document.body.dataset.ok);
+  await p.waitForTimeout(400);
+  for (let s = 1; s <= 7; s++) {
+    await (await p.$('#s' + s)).screenshot({ path: path.join(__dirname, 'out', `card-0${s}.jpg`), type: 'jpeg', quality: 93 });
+  }
+  await b.close();
+})();
