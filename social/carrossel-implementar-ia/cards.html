@@ -11,99 +11,99 @@
 @font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(../serie-referencias-fabrica/fonts/inter-tight-800-latin.woff2) format('woff2'); }
 @font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(../serie-referencias-fabrica/fonts/inter-tight-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F; }
 @font-face { font-family: 'Pincel'; src: url(../serie-referencias-fabrica/fonts/RockSalt.ttf) format('truetype'); }
-:root { --tinta: #10120e; --lima: #d4f969; --osso: #f3f4ee; --cinza: #8a8d84; }
+:root { --tinta: #10120e; --lima: #d4f969; --osso: #f3f4ee; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { background: #333; display: flex; flex-wrap: wrap; gap: 30px; padding: 30px; -webkit-font-smoothing: antialiased; }
-.card { position: relative; width: 1080px; height: 1440px; overflow: hidden; background: linear-gradient(170deg, #f6f6f3 0%, #ebebe7 45%, #d9dad5 100%); color: var(--tinta); font-family: 'Inter Tight', sans-serif; flex: none; }
+.card { position: relative; width: 1080px; height: 1440px; overflow: hidden; background: linear-gradient(172deg, #f7f7f4 0%, #ececE8 50%, #dcddd8 100%); color: var(--tinta); font-family: 'Inter Tight', sans-serif; flex: none; }
 .abs { position: absolute; }
-h1, h2 { font-weight: 800; letter-spacing: -.058em; line-height: .98; }
+.forte { font-weight: 800; letter-spacing: -.06em; line-height: .96; }
+.leve { font-weight: 300; letter-spacing: -.045em; line-height: 1.02; color: rgba(16,18,14,.5); }
 .ctx { font-weight: 300; letter-spacing: -.02em; line-height: 1.32; color: rgba(16,18,14,.62); }
-.ctx b { font-weight: 600; color: var(--tinta); }
-mark { background: linear-gradient(transparent 58%, var(--lima) 58%, var(--lima) 94%, transparent 94%); color: inherit; padding: 0 .04em; }
+mark { background: linear-gradient(transparent 60%, var(--lima) 60%, var(--lima) 93%, transparent 93%); color: inherit; padding: 0 .03em; }
+.tag { left: 96px; top: 96px; display: flex; align-items: center; gap: 14px; font: 600 22px/1 'Inter Tight'; letter-spacing: .2em; text-transform: uppercase; color: rgba(16,18,14,.55); }
+.tag::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--lima); box-shadow: 0 0 0 1.5px var(--tinta); }
 .marca { left: 96px; bottom: 88px; display: inline-block; color: var(--tinta); }
 .marca svg { display: block; width: var(--w, 150px); height: auto; }
 .marca svg path { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: round; }
 .marca span { display: inline-block; white-space: nowrap; font: 600 calc(var(--w, 150px) * .071)/1 'Inter Tight'; text-transform: uppercase; margin-top: calc(var(--w, 150px) * .085); }
-.pag { right: 96px; bottom: 96px; font: 400 22px/1 'Inter Tight'; letter-spacing: .2em; color: rgba(16,18,14,.4); }
-.linha { left: 96px; right: 96px; height: 1px; background: rgba(16,18,14,.14); }
-svg.ico path, svg.ico circle, svg.ico rect { fill: none; stroke: var(--tinta); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-.c1 h1 { left: 96px; top: 180px; width: 880px; font-size: 112px; }
-.c1 .circ { left: 560px; top: 700px; width: 420px; height: 420px; border: 1.5px solid rgba(16,18,14,.22); border-radius: 50%; }
-.c1 .circ.b { left: 640px; top: 780px; width: 260px; height: 260px; border-color: rgba(16,18,14,.12); }
-.c1 .ponto { left: 917px; top: 806px; width: 34px; height: 34px; border-radius: 50%; background: var(--lima); box-shadow: 0 0 0 1.5px var(--tinta); }
-.c1 .ctx { left: 96px; top: 760px; width: 430px; font-size: 44px; }
-.c1 .ctx svg { display: block; margin-top: 30px; width: 70px; }
+/* 01 */
+.c1 .t { left: 96px; top: 150px; width: 900px; font-size: 128px; }
+.c1 .t2 { left: 96px; top: 690px; width: 900px; font-size: 128px; }
+.c1 .seta { right: 96px; bottom: 100px; width: 120px; }
 
-.c2 h2, .c4 h2 { left: 96px; top: 180px; width: 888px; font-size: 104px; }
-.c2 .ctx, .c4 .ctx { left: 96px; top: 320px; width: 820px; font-size: 42px; }
-.c2 .bolhas { left: 96px; top: 760px; width: 888px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-.c2 .bolhas div { height: 150px; border: 1.5px solid rgba(16,18,14,.2); border-radius: 30px 30px 30px 6px; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0 30px; background: rgba(255,255,255,.45); }
-.c2 .bolhas div i { display: block; height: 10px; border-radius: 6px; background: rgba(16,18,14,.14); }
-.c2 .bolhas div i + i { width: 60%; }
-.c2 .bolhas div.on { background: var(--tinta); border-color: var(--tinta); border-radius: 30px 30px 6px 30px; }
-.c2 .bolhas div.on i { background: var(--lima); }
-.c2 .hora { left: 96px; top: 950px; font: 400 26px/1 'Inter Tight'; letter-spacing: .18em; text-transform: uppercase; color: rgba(16,18,14,.45); }
+/* 02 conversa real */
+.msg { max-width: 640px; padding: 30px 36px 22px; font: 400 36px/1.3 'Inter Tight'; letter-spacing: -.02em; border-radius: 34px; }
+.msg small { display: block; text-align: right; margin-top: 10px; font: 400 20px/1 'Inter Tight'; letter-spacing: .04em; opacity: .55; }
+.msg.cli { left: 96px; background: #fff; border-bottom-left-radius: 8px; }
+.msg.ia { right: 96px; background: var(--tinta); color: var(--osso); border-bottom-right-radius: 8px; }
+.msg.ia small { color: var(--lima); opacity: .9; }
+.c2 .t { left: 96px; top: 900px; width: 900px; font-size: 92px; }
+.c2 .ctx { left: 96px; top: 1110px; width: 760px; font-size: 36px; }
 
-.c3 h2 { left: 96px; top: 470px; width: 888px; font-size: 112px; }
-.c3 .ctx { left: 96px; top: 860px; width: 760px; font-size: 46px; }
+/* 03 */
+.c3 .t { left: 96px; top: 230px; width: 900px; font-size: 148px; }
+.c3 .t2 { left: 96px; top: 820px; width: 880px; font-size: 76px; }
 
-.c4 .ctx + .ctx { top: 500px; }
-.c4 .doc { left: 96px; top: 720px; width: 888px; padding: 48px 52px; border-radius: 32px; background: rgba(255,255,255,.6); border: 1.5px solid rgba(16,18,14,.12); }
-.c4 .doc header { display: flex; justify-content: space-between; align-items: center; font: 600 30px/1 'Inter Tight'; letter-spacing: -.02em; }
-.c4 .doc header em { font-style: normal; font: 600 22px/1 'Inter Tight'; padding: 12px 20px; border-radius: 99px; background: var(--lima); letter-spacing: .02em; }
-.c4 .doc i { display: block; height: 12px; border-radius: 6px; background: rgba(16,18,14,.1); margin-top: 26px; }
-.c4 .doc i:nth-of-type(1) { margin-top: 44px; }
-.c4 .doc i:nth-of-type(2) { width: 86%; } .c4 .doc i:nth-of-type(3) { width: 64%; } .c4 .doc i:nth-of-type(4) { width: 78%; }
+/* 04 nota de resumo */
+.c4 .nota { left: 96px; top: 200px; width: 888px; padding: 52px 56px 56px; background: #fff; border-radius: 28px; }
+.c4 .nota .topo { display: flex; justify-content: space-between; align-items: center; font: 400 22px/1 'Inter Tight'; letter-spacing: .16em; text-transform: uppercase; color: rgba(16,18,14,.45); }
+.c4 .nota .topo em { font-style: normal; letter-spacing: .04em; text-transform: none; font: 600 22px/1 'Inter Tight'; color: var(--tinta); background: var(--lima); padding: 11px 18px; border-radius: 99px; }
+.c4 .nota h3 { margin-top: 34px; font: 600 44px/1.1 'Inter Tight'; letter-spacing: -.035em; }
+.c4 .nota ul { list-style: none; margin-top: 30px; }
+.c4 .nota li { font: 400 33px/1.3 'Inter Tight'; letter-spacing: -.02em; color: rgba(16,18,14,.72); padding: 16px 0; border-top: 1px solid rgba(16,18,14,.1); }
+.c4 .nota li b { font-weight: 600; color: var(--tinta); }
+.c4 .t { left: 96px; top: 940px; width: 900px; font-size: 92px; }
+.c4 .ctx { left: 96px; top: 1150px; width: 760px; font-size: 36px; }
 
-.c5 .grade { left: 96px; top: 200px; width: 888px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 26px 0; justify-items: center; }
-.c5 .grade b { width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid rgba(16,18,14,.22); }
-.c5 .grade b.x { border-style: dashed; opacity: .5; }
-.c5 .grade b.on { background: var(--lima); border-color: var(--tinta); }
-.c5 h2 { left: 96px; top: 640px; width: 888px; font-size: 96px; }
-.c5 .ctx { left: 96px; top: 940px; width: 800px; font-size: 42px; }
+/* 05 agenda */
+.c5 .ag { left: 96px; width: 888px; display: flex; align-items: baseline; gap: 40px; padding: 34px 0; border-top: 1.5px solid rgba(16,18,14,.14); font: 400 38px/1.2 'Inter Tight'; letter-spacing: -.02em; }
+.c5 .ag span { width: 150px; flex: none; font: 400 26px/1 'Inter Tight'; letter-spacing: .06em; color: rgba(16,18,14,.45); }
+.c5 .ag s { text-decoration: none; position: relative; color: rgba(16,18,14,.4); }
+.c5 .ag s::after { content: ''; position: absolute; left: -6px; right: -6px; top: 52%; height: 7px; background: var(--lima); border-radius: 4px; transform: rotate(-1.5deg); }
+.c5 .ag.ok { border-bottom: 1.5px solid rgba(16,18,14,.14); }
+.c5 .ag.ok b { font-weight: 600; }
+.c5 .t { left: 96px; top: 780px; width: 900px; font-size: 96px; }
+.c5 .ctx { left: 96px; top: 1080px; width: 780px; font-size: 36px; }
 
-.c6 h2 { left: 96px; top: 180px; width: 888px; font-size: 96px; }
-.c6 .op { left: 96px; width: 888px; display: flex; align-items: center; gap: 28px; font: 400 40px/1.2 'Inter Tight'; letter-spacing: -.02em; padding: 34px 0; border-top: 1.5px solid rgba(16,18,14,.14); }
-.c6 .op b { width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1.5px solid var(--tinta); }
-.c6 .op.on b { background: var(--lima); }
-.c6 .fim { left: 96px; top: 860px; width: 888px; }
-.c6 .fim p { font: 300 56px/1.15 'Inter Tight'; letter-spacing: -.03em; color: rgba(16,18,14,.62); }
-.c6 .fim strong { display: block; margin-top: 10px; font: 800 132px/1 'Inter Tight'; letter-spacing: -.06em; color: var(--tinta); }
+/* 06 */
+.c6 .leve { left: 96px; top: 180px; width: 900px; font-size: 84px; }
+.c6 .t { left: 96px; top: 820px; width: 900px; font-size: 210px; line-height: .9; }
+.c6 .ctx { left: 96px; top: 1090px; width: 700px; font-size: 34px; }
 </style>
 </head>
 <body>
 <script>
 var LOGO = '<svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span>';
-var SETA = '<svg viewBox="0 0 64 24"><path d="M2 12H60M50 2l10 10-10 10" fill="none" stroke="#10120e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var SETA = '<svg class="abs seta" viewBox="0 0 120 30"><path d="M2 15H116M102 2l14 13-14 13" fill="none" stroke="#10120e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function card(id, cls, html) { var d = document.createElement('div'); d.className = 'card ' + cls; d.id = 'c' + id; d.innerHTML = html + '<div class="abs marca">' + LOGO + '</div>'; document.body.appendChild(d); }
 
-card('01', 'c1', '<h1 class="abs">Enquanto sua empresa ainda <mark>estuda</mark> IA</h1>'
-  + '<div class="abs circ"></div><div class="abs circ b"></div><div class="abs ponto"></div>'
-  + '<p class="abs ctx">outra já tirou o trabalho repetitivo da mesa do time' + SETA + '</p>');
+card('01', 'c1', '<p class="abs forte t">Enquanto sua empresa ainda <mark>estuda</mark> IA,</p>'
+  + '<p class="abs leve t2">outra já tirou o trabalho repetitivo da mesa do time</p>' + SETA);
 
-card('02', 'c2', '<h2 class="abs">Atendimento</h2>'
-  + '<p class="abs ctx">A IA responde no WhatsApp na hora, <b>até de madrugada</b>, e resolve as dúvidas que se repetem. Para o time fica o que exige conversa de verdade.</p>'
-  + '<div class="abs bolhas"><div><i></i><i></i></div><div class="on"><i></i><i></i></div><div><i></i><i></i></div><div class="on"><i></i><i></i></div></div>'
-  + '<p class="abs hora">02:14 · respondido em segundos</p>');
+card('02', 'c2', '<p class="abs tag">Atendimento</p>'
+  + '<div class="abs msg cli" style="top:220px">Oi! Vocês atendem no sábado? Queria marcar um horário<small>02:14</small></div>'
+  + '<div class="abs msg ia" style="top:470px">Atendemos sim, das 9h às 13h. Tenho 10h ou 11h30 livres. Qual fica melhor pra você?<small>02:14 ✓✓</small></div>'
+  + '<p class="abs forte t">Respondido às 2 da manhã</p>'
+  + '<p class="abs ctx">A IA resolve o que se repete. Para o time fica o que exige conversa de verdade.</p>');
 
-card('03', 'c3', '<h2 class="abs">Você não tem problema de pessoas</h2>'
-  + '<p class="abs ctx">Tem processo que as pessoas estão tentando <b>resolver na mão</b></p>');
+card('03', 'c3', '<p class="abs forte t">Você não tem problema de pessoas</p>'
+  + '<p class="abs leve t2">Tem processo que as pessoas estão tentando resolver <mark style="color:var(--tinta)">na mão</mark></p>');
 
-card('04', 'c4', '<h2 class="abs">Relatório pronto</h2>'
-  + '<p class="abs ctx">O lead chega qualificado ao vendedor. <b>O resumo chega antes da reunião começar.</b></p>'
-  + '<div class="abs doc"><header>Resumo da reunião<em>Pronto</em></header><i></i><i></i><i></i><i></i></div>'
-  + '<p class="abs ctx" style="top:1150px">Isso não é futuro. Já está acontecendo.</p>');
+card('04', 'c4', '<div class="abs nota"><div class="topo">Resumo da reunião<em>Lead qualificado</em></div>'
+  + '<h3>Distribuidora · 14h</h3><ul><li><b>Dor:</b> pedidos chegam por WhatsApp e são digitados à mão</li><li><b>Decide:</b> sócio e gerente comercial</li><li><b>Próximo passo:</b> proposta até sexta</li></ul></div>'
+  + '<p class="abs forte t">Pronto antes da reunião começar</p>'
+  + '<p class="abs ctx">O vendedor entra sabendo com quem fala e o que importa. Isso não é futuro. Já está acontecendo.</p>');
 
-var g = ''; for (var k = 0; k < 24; k++) g += '<b class="' + ([2,9,13,20].indexOf(k) >= 0 ? 'on' : ([4,6,11,15,17,22].indexOf(k) >= 0 ? 'x' : '')) + '"></b>';
-card('05', 'c5', '<div class="abs grade">' + g + '</div>'
-  + '<h2 class="abs">Menos reunião para perguntar <mark>“como está?”</mark></h2>'
-  + '<p class="abs ctx">Quando a informação vive no sistema, a resposta chega antes da pergunta ser feita.</p>');
+card('05', 'c5', '<p class="abs tag">Gestão</p>'
+  + '<div class="abs ag" style="top:220px"><span>SEG 9:00</span><s>Reunião de status da operação</s></div>'
+  + '<div class="abs ag" style="top:340px"><span>QUA 9:00</span><s>Alinhamento: “como está?”</s></div>'
+  + '<div class="abs ag ok" style="top:460px"><span>AGORA</span><b>Painel atualizado sozinho</b></div>'
+  + '<p class="abs forte t">Menos reunião para perguntar “como está?”</p>'
+  + '<p class="abs ctx">Quando a informação vive no sistema, a resposta chega antes da pergunta.</p>');
 
-card('06', 'c6', '<h2 class="abs">Duas categorias de empresa</h2>'
-  + '<div class="abs op on" style="top:440px"><b></b>As que já colocaram IA no processo</div>'
-  + '<div class="abs op" style="top:560px;border-bottom:1.5px solid rgba(16,18,14,.14)"><b></b>As que ainda estão estudando</div>'
-  + '<div class="abs fim"><p>A diferença não é tamanho</p><strong><mark>É decisão</mark></strong></div>');
+card('06', 'c6', '<p class="abs leve">Entre quem já implementou e quem ainda está estudando, a diferença não é tamanho</p>'
+  + '<p class="abs forte t"><mark>É decisão</mark></p>');
 
 document.fonts.ready.then(function () {
   document.querySelectorAll('.marca').forEach(function (m) {
