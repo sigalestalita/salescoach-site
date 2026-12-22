@@ -1,20 +1,20 @@
-01-dor fold 1583521214690-73421a1829a9 Wesley Tingey
-01-claro lap2 1449247709967-d4461a6a6103 Bench Accounting
-02-dor rec1 1673874855449-e8620ddfa867 soap so
-02-claro coin1 1534951009808-766178b47a4f Ibrahim Rifath
-03-dor hg1 1518281361980-b26bfd556770 Nathan Dumlao
-03-claro meg2 1602189156324-4c5c6c2c02b3 Patrick Fore
-04-dor nb1 1455390582262-044cdead277a Aaron Burden
-04-claro lap1 1471897488648-5eae4ac6686b Sarah Dorweiler
-05-dor dice1 1608231883522-2efb1897a608 Alois Komenda
-05-claro gr1 1762427354251-f008b64dbc32 Cht Gsml
-06-dor cr1 1580753402232-8635eb91a327 Richard Dykes
-06-claro tm1 1517048676732-d65bc937f952 Dylan Gillis
-07-dor tel3 1534536281715-e28d76689b4d Pawel Czerwinski
-07-claro cw1 1435686858161-59da32dfd4b4 davide ragusa
-08-dor ch2 1773897693681-4276735c0725 Brendan Ng
-08-claro plane 1589828994425-cee7c6e8dbf8 Matt Ridley
-09-dor mz1 1519242220831-09410926fbff Maksym Kaharlytskyi
-09-claro rob 1531746790731-6c087fecd65a Franck V.
-10-dor lock1 1614797091730-e2a6121aaa60 Mick Haupt
-10-claro key1 1584985429926-08867327d3a6 Everyday basics
+01-esq lap2 1449247709967-d4461a6a6103 Bench Accounting
+01-dir fold 1583521214690-73421a1829a9 Wesley Tingey
+02-esq pay1 1706827183359-6b015aaad56c Helcim Payments
+02-dir bil2 1758522487140-f6d76156d7d3 Vitaly Gariev
+03-esq ad1 1724862936518-ae7fcfc052c1 Berke Citak
+03-dir wai4 1659937445438-cf03ff5a58a4 Amirali Parsa
+04-esq das2 1608222351212-18fe0ec7b13b path digital
+04-dir cad1 1607544836446-70a0f7e0ad95 Peter Jones
+05-esq gr1 1762427354251-f008b64dbc32 Cht Gsml
+05-dir shr1 1659356581728-d8631a98e08d Fotos
+06-esq hap4 1690378820474-b468b8ee64d3 Lyubomyr Reverchuk
+06-dir ovw2 1679508057051-8ac2bc94b05a Daniil Onischenko
+07-esq cw2 1506755594592-349d12a7c52a Rob Curran
+07-dir fone 1581309558346-f325181f9df6 Giorgio Trovato
+08-esq flu4 1743385779347-1549dabf1320 Kelly Sikkema
+08-dir fer3 1594927974337-cca01748ec4b Pieter De Malsche
+09-esq gpt2 1738152878203-ee54be4e34e4 Nik
+09-dir con4 1726649339367-c2577a28881b Sebastian Herrmann
+10-esq con1 1513258496099-48168024aec0 Wes Hicks
+10-dir hap3 1758691737467-fe12934ddc58 Vitaly Gariev
