@@ -9,4 +9,6 @@ Carrosséis em formato de post de texto: avatar da Talita em P&B, "Talita Sigale
 
 **As histórias são ilustrativas, com personagens fictícios.** Não usar como case real. Para trocar por casos reais de clientes, edite `historias.js` (cada slide é uma lista de linhas) e rode `node render.cjs`.
 
+**Versão premium:** `fundo-vidro.py` + `premium.html` + `node premium.cjs [id]` → `out-premium/` (`a` em vidro, `b` claro editorial). Em escolha.
+
 Render: `node render.cjs [escala] [ids...]`, gera `out/<carrossel>-<n>.jpg` (1080×1350).
