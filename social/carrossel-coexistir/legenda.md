@@ -1,11 +1,11 @@
-Dá pra amar a empresa que você construiu e, ao mesmo tempo, querer fugir da planilha dela.
+Dá pra faturar bem e não saber quanto sobrou no fim do mês.
 
-Dá pra pagar cinco ferramentas e fechar o mês no caderninho. Dá pra ter um time ótimo e tudo parar quando uma pessoa sai de férias.
+Dá pra investir em anúncio e deixar o lead esperando até o dia seguinte. Pagar um CRM caro e o vendedor continuar no caderninho. Ter relatório pra tudo e, na hora de decidir, ir no achismo mesmo.
 
-A gente escuta isso toda semana aqui na NEXA, quase sempre com uma risadinha sem graça no final. E ninguém está fazendo nada errado. A empresa cresceu, o jeito de trabalhar foi sendo remendado no caminho e uma hora aperta.
+Nada disso quer dizer que a empresa vai mal. Quase sempre é o contrário: ela cresceu, e o jeito de trabalhar foi sendo remendado no caminho.
 
-O nosso trabalho começa nessa conversa. A gente entende onde está o aperto e resolve com tecnologia e IA, do tamanho que a sua empresa precisa.
+É aí que a NEXA entra. A gente senta com você, entende onde o dinheiro e o tempo estão escapando e resolve com tecnologia e IA, do tamanho que a sua empresa precisa.
 
-Qual dessas é a sua? Pode confessar aqui nos comentários 👇
+Qual dessas acontece aí? Pode confessar nos comentários 👇
 
-#NEXA #FabricaDeSolucoes #InteligenciaArtificial #Tecnologia #Gestao #Empreendedorismo #Processos
+#NEXA #FabricaDeSolucoes #InteligenciaArtificial #Gestao #Vendas #Empreendedorismo #Processos

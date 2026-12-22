@@ -153,7 +153,7 @@ add(dict(id='historias-salescoach', titulo='Carrossel história: o Rafael e a ve
          legenda=_sec('carrossel-historias/legenda.md', '## Sales Coach · o Rafael e a venda que escapou'),
          nota='Formato post de texto com avatar da Talita. História ilustrativa, personagem fictício.'))
 add(dict(id='podem-coexistir', titulo='Sim, essas coisas podem coexistir', produto='nexa', editoria='Conteúdo', formato='Carrossel',
-         pasta=S + 'carrossel-coexistir', telas=[S + 'carrossel-coexistir/out/*.jpg'], medida='3:4 · 7 cards',
+         pasta=S + 'carrossel-coexistir', telas=[S + 'carrossel-coexistir/out/*.jpg'], medida='3:4 · 10 cards',
          legenda=_arq('carrossel-coexistir/legenda.md')))
 add(dict(id='implementar-ia', titulo='Implementar IA: a diferença é decisão', produto='nexa', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-implementar-ia', telas=[S + 'carrossel-implementar-ia/out-colagem/*.jpg'], medida='3:4 · 6 cards',

@@ -14,19 +14,21 @@
 .no .miolo{position:absolute;left:540px;right:calc(1080px - var(--x1));top:var(--y0);height:calc(var(--y1) - var(--y0));background:rgba(10,11,8,.50)}
 .solto{color:var(--tinta);background:var(--osso);clip-path:polygon(540px 0,1080px 0,1080px 1440px,540px 1440px,540px var(--y1),var(--x0) var(--y1),var(--x0) var(--y0),540px var(--y0),540px var(--y1),var(--x1) var(--y1),var(--x1) var(--y0),540px var(--y0))}
 .solto .bg{background-image:url(midia/solto.jpg)}
-.par p{position:absolute;top:var(--y0);height:calc(var(--y1) - var(--y0));width:378px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 55px/1.0 IT;letter-spacing:-.045em;word-spacing:.04em;padding:0 12px 4px;white-space:pre-line}
+.par p{position:absolute;top:var(--y0);height:calc(var(--y1) - var(--y0));width:378px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 57px/1.0 IT;letter-spacing:-.045em;word-spacing:.04em;padding:0 12px 4px;white-space:pre-line}
 .par p.a{left:var(--x0)}.par p.b{left:540px}
-h1{position:absolute;left:0;right:0;top:calc((var(--y0) + var(--y1))/2 - 334px - 3px);text-align:center;font:800 176px/167px IT;letter-spacing:-.055em;word-spacing:.03em;white-space:pre-line}
-.no h1{text-shadow:0 6px 40px rgba(10,11,8,.55)}.no .par p{text-shadow:0 2px 18px rgba(10,11,8,.8)}
-.marca{position:absolute;left:50%;transform:translateX(-50%);bottom:76px;width:var(--w,210px)}
+h1{position:absolute;left:0;right:0;top:0;height:1440px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 164px/.95 IT;letter-spacing:-.055em;word-spacing:.03em;white-space:pre-line;color:var(--osso);padding-bottom:12px}
+.bloco{position:absolute;left:var(--x0);right:calc(1080px - var(--x1));top:var(--y0);height:calc(var(--y1) - var(--y0));background:var(--tinta)}
+.capa{--x0:90px;--x1:990px;--y0:352px;--y1:1088px}
+.no h1{position:absolute;left:0;right:0;top:0;height:1440px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 164px/.95 IT;letter-spacing:-.055em;word-spacing:.03em;white-space:pre-line;color:var(--osso);padding-bottom:12px}
+.bloco{position:absolute;left:var(--x0);right:calc(1080px - var(--x1));top:var(--y0);height:calc(var(--y1) - var(--y0));background:var(--tinta)}
+.capa{--x0:90px;--x1:990px;--y0:352px;--y1:1088px}.no .par p{text-shadow:0 2px 18px rgba(10,11,8,.8)}
+.marca{position:absolute;left:64px;bottom:68px;width:var(--w,176px)}
 .marca svg{display:block;width:100%}.marca path{fill:none;stroke:currentColor;stroke-width:12;stroke-linecap:round}
-.marca span{display:inline-block;white-space:nowrap;font:600 calc(var(--w,210px)*.071)/1 IT;text-transform:uppercase;margin-top:calc(var(--w,210px)*.085)}
-.fim .veu::after{content:'';position:absolute;left:0;right:0;bottom:0;height:480px;background:linear-gradient(180deg,rgba(10,11,8,0),rgba(10,11,8,.62) 45%)}
-.fim .marca{--w:430px;bottom:150px}
+.marca span{display:inline-block;white-space:nowrap;font:600 calc(var(--w,176px)*.071)/1 IT;text-transform:uppercase;margin-top:calc(var(--w,176px)*.085)}
 </style></head><body><script>
 var L='<div class="marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>';
-var T=[["Sim, essas\ncoisas\npodem\ncoexistir"],["Amar\na sua\nempresa","e querer\nfugir da\nplanilha\ndela"],["Pagar cinco\nferramentas","e resolver\ntudo no\ncaderninho"],["Jurar que\no processo\né simples","e só uma\npessoa\nsaber fazer"],["Ter um\nWhatsApp\nque não para","e o cliente\nsem resposta\ndesde ontem"],["Querer usar\nIA na\nempresa","e não fazer\nideia de por\nonde começar"],["Ter um\nproblema\nsó seu","e existir\numa solução\npra ele"]];
-T.forEach(function(t,i){var c=document.createElement('div');c.className='card'+(i==6?' fim':'');c.id='c'+(i+1);var x=(t.length==1?'<h1>'+t[0]+'</h1>':'<div class="par"><p class="a">'+t[0]+'</p><p class="b">'+t[1]+'</p></div>')+L;
-c.innerHTML='<div class="mundo no"><div class="bg"></div><div class="veu"></div><div class="miolo"></div>'+x+'</div><div class="mundo solto"><div class="bg"></div>'+x+'</div>';document.body.appendChild(c)});
+var T=[["Sim, essas\ncoisas\npodem\ncoexistir"],["Faturar\nbem","e não saber\nquanto\nsobrou"],["Investir\nem anúncio","e demorar\nhoras pra\nresponder\no lead"],["Pagar um\nCRM caro","e o vendedor\nanotar no\ncaderninho"],["Ter relatório\npra tudo","e decidir\nno achismo"],["Contratar\nmais gente","e o retrabalho\ncrescer\njunto"],["Ter milhares\nde clientes\nna base","e nunca\nmais falar\ncom eles"],["Jurar que\no processo\né simples","e travar tudo\nnas férias de\numa pessoa"],["Querer IA\nna empresa","e não saber\npor onde\ncomeçar"],["Ter um\nproblema\nsó seu","e existir\numa solução\npra ele"]];
+T.forEach(function(t,i){var c=document.createElement('div');c.className='card'+(i==0?' capa':'');c.id='c'+(i+1);var x=(t.length==1?'<h1>'+t[0]+'</h1>':'<div class="par"><p class="a">'+t[0]+'</p><p class="b">'+t[1]+'</p></div>');
+c.innerHTML='<div class="mundo no"><div class="bg"></div><div class="veu"></div><div class="miolo"></div>'+(i?x:'')+L+'</div><div class="mundo solto"><div class="bg"></div>'+(i?x:'')+'</div>'+(i?'':'<div class="bloco"></div>'+x);document.body.appendChild(c)});
 document.fonts.ready.then(function(){document.querySelectorAll('.marca').forEach(function(m){var s=m.querySelector('span'),n=s.textContent.length,g=(m.clientWidth-s.getBoundingClientRect().width)/(n-1);s.style.letterSpacing=g+'px'});document.body.dataset.ok=1});
 </script></body></html>
