@@ -1,6 +1,6 @@
 Dá pra faturar bem e não saber quanto sobrou no fim do mês.
 
-Dá pra investir em anúncio e deixar o lead esperando até o dia seguinte. Pagar um CRM caro e o vendedor continuar no caderninho. Ter relatório pra tudo e, na hora de decidir, ir no achismo mesmo.
+Dá pra investir em anúncio e deixar o lead esperando até o dia seguinte. Pagar um CRM caro e o financeiro ainda controlar tudo em planilha. Ter relatório pra tudo e, na hora de decidir, ir no achismo mesmo.
 
 Nada disso quer dizer que a empresa vai mal. Quase sempre é o contrário: ela cresceu, e o jeito de trabalhar foi sendo remendado no caminho.
 

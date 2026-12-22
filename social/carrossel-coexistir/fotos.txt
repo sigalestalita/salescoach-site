@@ -4,7 +4,6 @@
 02-dir rec1 1673874855449-e8620ddfa867 soap so
 03-esq ad1 1724862936518-ae7fcfc052c1 Berke Citak
 04-esq das2 1608222351212-18fe0ec7b13b path digital
-04-dir cad3 1761120036701-6de25e54fd7f Lucas T Photography
 05-esq gr1 1762427354251-f008b64dbc32 Cht Gsml
 05-dir shr1 1659356581728-d8631a98e08d Fotos
 06-esq hap4 1690378820474-b468b8ee64d3 Lyubomyr Reverchuk
