@@ -1,8 +1,9 @@
 # Carrossel "Sim, tudo isso coexiste na mesma empresa" (NEXA)
 
 Releitura de uma trend de contrastes: duas metades opostas com o miolo invertido. 10 cards em 1080×1440.
-No lugar das fotos da referência, a corda do filme "Desata": emaranhado em grafite (problema) e corda solta em lima (solução).
-Título da capa em osso com "empresa" na manuscrita (Rock Salt) em lima; logo em uma cor só; cada frase fica inteira no seu lado.
+Em cada card, o lado escuro traz uma foto da dor e o claro a foto da parte que parece ir bem, tudo em preto e branco.
+Título da capa em osso com "empresa" na manuscrita (Rock Salt) em lima; logo pequeno, em uma cor só.
 
-- `fundos.py`: renderiza os fundos (`python fundos.py no|solto ESC AMOSTRAS`, usa `../video-desata`; salva PNG, convertido para JPG em `midia/`).
+- `fotos.txt`: lado do card, apelido, id e autor de cada foto (Unsplash, licença livre). Baixar de `https://images.unsplash.com/photo-ID?w=2200&q=88&fm=jpg` como `NN-lado.jpg`.
+- `fotos.py PASTA`: recorta e trata as fotos em `midia/`.
 - `cards.html` + `node render.cjs` → `out/01.jpg` a `10.jpg`. Legenda em `legenda.md`.
