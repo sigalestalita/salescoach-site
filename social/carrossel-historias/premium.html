@@ -4,26 +4,18 @@
 @font-face{font-family:IT;font-weight:800;src:url(../serie-referencias-fabrica/fonts/inter-tight-800-latin.woff2)}
 @font-face{font-family:Pincel;src:url(../serie-referencias-fabrica/fonts/RockSalt.ttf)}
 *{margin:0;box-sizing:border-box}.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:IT;-webkit-font-smoothing:antialiased;margin-bottom:20px}
-.autor{display:flex;align-items:center;gap:20px}.autor img{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 3px #d4f969}
-.autor b{display:block;font:600 31px/1.15 IT;letter-spacing:-.02em}.autor span{display:block;font:400 23px/1.2 IT;margin-top:5px}
-.t p:first-child{text-wrap:balance}.t p+p{text-wrap:pretty}
-/* a: vidro */
-.a{color:#f3f4ee;background-size:100% 100%}.a .autor{position:absolute;left:136px;top:285px}.a .autor span{color:#b9bbb3}
-.a .t{position:absolute;left:136px;width:808px;bottom:285px}.a .t p{font:400 41px/1.36 IT;letter-spacing:-.018em;color:#d9dbd3}.a .t p+p{margin-top:20px}
-.a .t p:first-child{font:600 66px/1.05 IT;letter-spacing:-.045em;color:#f3f4ee;margin-bottom:36px}
-.a .t p.mao{font:400 50px/1.5 Pincel;color:#d4f969;margin-top:26px;transform:rotate(-3deg);transform-origin:left}
-/* b: editorial claro */
-.b{color:#10120e;background:#f3f4ee}.b .autor{position:absolute;left:80px;top:80px}.b .autor span{color:#6b6d68}
-.b .t{position:absolute;left:80px;right:80px;top:300px;bottom:90px;display:flex;flex-direction:column}
-.b .t p{font:400 41px/1.36 IT;letter-spacing:-.018em;width:700px;margin-left:auto}
-.b .t p:first-child{font:800 112px/.95 IT;letter-spacing:-.055em;width:auto;margin:0 0 auto}.b .t p+p+p{margin-top:20px}
-.b .t p:nth-child(2){border-top:2px solid #10120e;padding-top:34px}.b .t p.mao{font:400 50px/1.5 Pincel}
-.t p:first-child{word-spacing:.05em}#a1 .t p:first-child{font-size:112px;line-height:.98;letter-spacing:-.05em}#b1 .t p:first-child{font-size:122px;white-space:nowrap}
+.caixa{position:absolute;left:70px;width:940px;top:50%;transform:translateY(-50%);padding:62px 66px 66px}
+.autor{display:flex;align-items:center;gap:22px;margin-bottom:34px}.autor img{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 3px #d4f969}
+.autor b{display:block;font:800 37px/1.15 IT;letter-spacing:-.025em}.autor i{font:400 31px/1 IT;letter-spacing:-.015em;opacity:.68}.autor span{display:block;font:400 25px/1.2 IT;margin-top:5px}
+.t p{font:400 47px/1.34 IT;letter-spacing:-.02em;text-wrap:pretty}.t p+p{margin-top:18px}
+.t p.mao{font:400 50px/1.4 Pincel;margin-top:22px;transform:rotate(-3deg);transform-origin:left}
+.a{color:#f3f4ee;background:#10120e 0 0/100% 100%}.a .autor span{color:#b9bbb3}.a .mao{color:#d4f969}
+.b{color:#10120e;background:#f3f4ee 0 0/100% 100%}.b .autor span{color:#5f615c}
 </style><script src="historias.js"></script></head><body><script>
 var id=new URLSearchParams(location.search).get('id')||'natal';
 ['a','b'].forEach(function(v){CARROSSEIS[id].slides.forEach(function(l,i){
   var d=document.createElement('div');d.className='s '+v;d.id=v+(i+1);
-  if(v=='a')d.style.backgroundImage='url(midia/vidro-'+(i+1)+'.jpg)';
-  d.innerHTML='<div class="autor"><img src="img/avatar.jpg"><div><b>Talita Sigales</b><span>Sócia-fundadora da NEXA, Fábrica de Soluções com IA</span></div></div><div class="t">'+l.map(function(x){return x=='Feliz Natal.'?'<p class="mao">Feliz Natal</p>':'<p>'+x.replace('24 de dezembro, ','24 de dezembro,<br>').replace('24 de','24&nbsp;de')+'</p>'}).join('')+'</div>';
+  d.style.backgroundImage='url(midia/'+id+'-'+v+'-'+(i+1)+'.jpg)';
+  d.innerHTML='<div class="caixa"><div class="autor"><img src="img/avatar.jpg"><div><b>Talita Sigales <i>· Sócia-fundadora</i></b><span>NEXA: Fábrica de Soluções com IA</span></div></div><div class="t">'+l.map(function(x){return x=='Feliz Natal.'?'<p class="mao">Feliz Natal</p>':'<p>'+x+'</p>'}).join('')+'</div></div>';
   document.body.appendChild(d)})});
 </script></body></html>
