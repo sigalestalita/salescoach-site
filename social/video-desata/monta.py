@@ -1,10 +1,10 @@
 """Quadros + avanço de câmera + grão + trilha. python monta.py ESC saida.mp4"""
-import sys,subprocess,numpy as np; from PIL import Image,ImageFilter; import filme as F
+import sys,subprocess,numpy as np; from PIL import Image,ImageFilter; import filme as F; from scipy.ndimage import gaussian_filter
 esc,sai=sys.argv[1:3]; r=np.random.default_rng(9)
 g=[]
 for _ in range(10):
-    x=np.asarray(Image.fromarray(r.normal(0,1,(1920,1080)).astype('f')).filter(ImageFilter.GaussianBlur(.7))); g.append((x/x.std()*2.1).astype('f')[...,None])
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','-','-i',f'{F.D}/som.wav','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','slow','-crf','16','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-t','28',sai],stdin=subprocess.PIPE)
+    x=gaussian_filter(r.normal(0,1,(1920,1080)),.7); g.append((x/x.std()*2.1).astype('f')[...,None])
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','-','-i',f'{F.D}/som.wav','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','slow','-crf','20','-maxrate','14M','-bufsize','20M','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-t','28',sai],stdin=subprocess.PIPE)
 c=(None,None)
 for f in range(F.FIM):
     k=F.chave(f)

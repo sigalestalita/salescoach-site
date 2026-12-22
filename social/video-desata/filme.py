@@ -76,7 +76,7 @@ def plano(f):
         L.append((T,.075,a))
     if not L: L=[]
     return True,('f2' if t>=48 else None),L,CAM()
-TIL=(1.53,2.42)
+TIL=(1.67,2.61)
 def chave(f):
     """Quadros iguais compartilham a mesma imagem (o leve avanço da câmera entra na montagem)."""
     if f<240: return f//2*2
