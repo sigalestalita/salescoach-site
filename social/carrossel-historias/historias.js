@@ -26,6 +26,19 @@ window.CARROSSEIS = {
       ['O comercial volta a vender. O financeiro aposenta a planilha paralela.', 'Se aí também tem alguém preenchendo tudo na unha, me chama no direct.']
     ]
   },
+  natal: {
+    sub: 'NEXA: Fábrica de Soluções com IA',
+    slides: [
+      ['24 de dezembro, 16h.', 'Todo mundo já foi pra casa se arrumar pra ceia.', 'O Marcelo ainda tá preenchendo na unha as vendas de dezembro.'],
+      ['CRM, planilha, mensagem pro financeiro.', '“Eu bati a meta. Por que ainda tô digitando?”', 'Na pressa, preenche metade. O resto fica pra janeiro.'],
+      ['Aí os dados bagunçam bem no fechamento do ano.', 'O mesmo cliente escrito de três jeitos.', 'Valor sem o desconto. Venda fechada que ainda aparece em negociação.'],
+      ['O financeiro já não confia no que vem do comercial.', 'Fecha o ano numa planilha própria, em paralelo.', 'E passa a semana entre o Natal e o Ano Novo conferindo linha por linha.'],
+      ['Em janeiro, o diretor pergunta quanto a empresa vendeu no ano.', 'O CRM diz uma coisa. O ERP diz outra. A planilha, uma terceira.', 'E é daí que vai sair a meta do ano novo.'],
+      ['Cobrar mais disciplina do Marcelo não resolve.', 'Trocar de CRM também não.', 'A informação precisa entrar uma vez só e chegar pronta em quem usa.'],
+      ['É isso que a gente constrói na NEXA.', 'O Marcelo manda um áudio contando a venda. A IA preenche o CRM e pede o que faltou.', 'O pedido entra no ERP e o financeiro já recebe tudo certo.'],
+      ['No próximo dia 24, o Marcelo chega cedo na ceia. E o ano já tá fechado.', 'Se aí também tem alguém preenchendo tudo na unha, me chama no direct.', 'Feliz Natal.']
+    ]
+  },
   salescoach: {
     sub: 'NEXA: Fábrica de Soluções com IA',
     slides: [

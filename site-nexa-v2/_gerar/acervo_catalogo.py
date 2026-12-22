@@ -152,6 +152,10 @@ add(dict(id='historias-sistemas', titulo='Carrossel história: o Marcelo e a pla
          pasta=S + 'carrossel-historias', telas=[S + 'carrossel-historias/out/sistemas-*.jpg'], medida='4:5 · 8 telas',
          legenda=_sec('carrossel-historias/legenda.md', '## Fábrica · o Marcelo e a planilha na unha'), serie='Fábrica de soluções',
          nota='Comercial preenche tudo à mão, financeiro com planilha paralela. Formato post de texto com avatar da Talita. História ilustrativa, personagem fictício.'))
+add(dict(id='historias-natal', titulo='Carrossel história: o Marcelo e o fechamento do ano', produto='nexa', editoria='Conteúdo', formato='Carrossel',
+         pasta=S + 'carrossel-historias', telas=[S + 'carrossel-historias/out/natal-*.jpg'], medida='4:5 · 8 telas',
+         legenda=_sec('carrossel-historias/legenda.md', '## Fábrica · o Marcelo e o fechamento do ano (24/12)'), serie='Fábrica de soluções',
+         nota='Para publicar em 24/12. História ilustrativa, personagem fictício.'))
 add(dict(id='historias-salescoach', titulo='Carrossel história: o Rafael e a venda que escapou', produto='sales-coach', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-historias', telas=[S + 'carrossel-historias/out/salescoach-*.jpg'], medida='4:5 · 8 telas',
          legenda=_sec('carrossel-historias/legenda.md', '## Sales Coach · o Rafael e a venda que escapou'),
