@@ -148,6 +148,10 @@ add(dict(id='historias-fabrica', titulo='Carrossel história: a Carla e a planil
          pasta=S + 'carrossel-historias', telas=[S + 'carrossel-historias/out/fabrica-*.jpg'], medida='4:5 · 8 telas',
          legenda=_sec('carrossel-historias/legenda.md', '## Fábrica · a Carla e a planilha de segunda'), serie='Fábrica de soluções',
          nota='Formato post de texto com avatar da Talita. História ilustrativa, personagem fictícia.'))
+add(dict(id='historias-sistemas', titulo='Carrossel história: o Marcelo e a planilha na unha', produto='nexa', editoria='Conteúdo', formato='Carrossel',
+         pasta=S + 'carrossel-historias', telas=[S + 'carrossel-historias/out/sistemas-*.jpg'], medida='4:5 · 8 telas',
+         legenda=_sec('carrossel-historias/legenda.md', '## Fábrica · o Marcelo e a planilha na unha'), serie='Fábrica de soluções',
+         nota='Comercial preenche tudo à mão, financeiro com planilha paralela. Formato post de texto com avatar da Talita. História ilustrativa, personagem fictício.'))
 add(dict(id='historias-salescoach', titulo='Carrossel história: o Rafael e a venda que escapou', produto='sales-coach', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-historias', telas=[S + 'carrossel-historias/out/salescoach-*.jpg'], medida='4:5 · 8 telas',
          legenda=_sec('carrossel-historias/legenda.md', '## Sales Coach · o Rafael e a venda que escapou'),

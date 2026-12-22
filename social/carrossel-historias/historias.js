@@ -13,6 +13,19 @@ window.CARROSSEIS = {
       ['Se na sua empresa também tem uma Carla, me chama no direct.', 'A gente começa pela conversa.']
     ]
   },
+  sistemas: {
+    sub: 'NEXA: Fábrica de Soluções com IA',
+    slides: [
+      ['Sexta, 17h.', 'O Marcelo fechou três vendas na semana.', 'Agora tem que preencher tudo na unha: o CRM, a planilha e a mensagem pro financeiro.'],
+      ['Ele reclama, e com razão.', '“Eu sou vendedor ou digitador?”', 'Na pressa, preenche metade. O resto fica pra segunda.'],
+      ['Aí os dados começam a bagunçar.', 'O mesmo cliente escrito de três jeitos.', 'Valor sem o desconto. Venda fechada que ainda aparece em negociação.'],
+      ['O financeiro parou de confiar no que vem do comercial.', 'Criou uma planilha própria, em paralelo.', 'Hoje é nela que a empresa confere tudo.'],
+      ['No fim do mês, o diretor pergunta quanto vendeu.', 'O CRM diz uma coisa. O ERP diz outra. A planilha do financeiro, uma terceira.'],
+      ['Cobrar mais disciplina do Marcelo não resolve.', 'Trocar de CRM também não.', 'A informação precisa entrar uma vez só e chegar pronta em quem usa.'],
+      ['É isso que a gente constrói na NEXA.', 'O Marcelo manda um áudio contando a venda. A IA preenche o CRM e pede o que faltou.', 'O pedido entra no ERP e o financeiro já recebe tudo certo.'],
+      ['O comercial volta a vender. O financeiro aposenta a planilha paralela.', 'Se aí também tem alguém preenchendo tudo na unha, me chama no direct.']
+    ]
+  },
   salescoach: {
     sub: 'NEXA: Fábrica de Soluções com IA',
     slides: [
