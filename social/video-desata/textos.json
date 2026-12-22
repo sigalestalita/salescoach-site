@@ -1,0 +1,181 @@
+{
+ "abre": {
+  "cor": "#f3f4ee",
+  "linhas": [
+   {
+    "s": "Toda empresa\ntem um nó",
+    "y": 1110,
+    "t": 140
+   }
+  ]
+ },
+ "b1": {
+  "cor": "#f3f4ee",
+  "linhas": [
+   {
+    "s": "O pedido que\nse perde no\nWhatsApp",
+    "y": 1090,
+    "t": 118
+   }
+  ]
+ },
+ "b2": {
+  "cor": "#f3f4ee",
+  "linhas": [
+   {
+    "s": "A planilha que\nsó uma pessoa\nentende",
+    "y": 1090,
+    "t": 118
+   }
+  ]
+ },
+ "b3": {
+  "cor": "#f3f4ee",
+  "linhas": [
+   {
+    "s": "O relatório\nque leva a\nsemana toda",
+    "y": 1090,
+    "t": 118
+   }
+  ]
+ },
+ "c1": {
+  "cor": "#f3f4ee",
+  "linhas": [
+   {
+    "s": "A gente\ndesata",
+    "y": 560,
+    "t": 252,
+    "e": 0.9
+   }
+  ]
+ },
+ "c2": {
+  "cor": "#10120e",
+  "linhas": [
+   {
+    "s": "A gente\ndesata",
+    "y": 560,
+    "t": 252,
+    "e": 0.9
+   },
+   {
+    "s": "com tecnologia e IA",
+    "y": 1210,
+    "t": 88,
+    "p": 400,
+    "k": -0.04
+   }
+  ]
+ },
+ "d1": {
+  "cor": "#10120e",
+  "linhas": [
+   {
+    "s": "Pedido\nrespondido\nna hora",
+    "y": 1090,
+    "t": 118
+   }
+  ]
+ },
+ "d2": {
+  "cor": "#10120e",
+  "linhas": [
+   {
+    "s": "A equipe\ninteira\nenxerga",
+    "y": 1090,
+    "t": 118
+   }
+  ]
+ },
+ "d3": {
+  "cor": "#10120e",
+  "linhas": [
+   {
+    "s": "Relatório pronto\nantes da\nreunião",
+    "y": 1090,
+    "t": 118
+   }
+  ]
+ },
+ "e1": {
+  "cor": "#10120e",
+  "linhas": [
+   {
+    "s": "soluçao",
+    "y": 620,
+    "t": 262,
+    "k": -0.06
+   }
+  ]
+ },
+ "e2": {
+  "cor": "#10120e",
+  "linhas": [
+   {
+    "s": "soluçao",
+    "y": 620,
+    "t": 262,
+    "k": -0.06
+   },
+   {
+    "s": "do latim solvere:",
+    "y": 960,
+    "t": 76,
+    "p": 300,
+    "k": -0.03,
+    "x": 92
+   }
+  ]
+ },
+ "e3": {
+  "cor": "#10120e",
+  "linhas": [
+   {
+    "s": "soluçao",
+    "y": 620,
+    "t": 262,
+    "k": -0.06
+   },
+   {
+    "s": "do latim solvere:",
+    "y": 960,
+    "t": 76,
+    "p": 300,
+    "k": -0.03,
+    "x": 92
+   },
+   {
+    "s": "desatar",
+    "y": 1050,
+    "t": 150,
+    "x": 88
+   }
+  ]
+ },
+ "f2": {
+  "cor": "#f3f4ee",
+  "linhas": [
+   {
+    "s": "FÁBRICA DE SOLUÇÕES",
+    "y": 1005,
+    "t": 56,
+    "p": 600,
+    "x": 100,
+    "w": 880,
+    "cabe": 880
+   }
+  ]
+ },
+ "c1b": {
+  "cor": "#10120e",
+  "linhas": [
+   {
+    "s": "A gente\ndesata",
+    "y": 560,
+    "t": 252,
+    "e": 0.9
+   }
+  ]
+ }
+}
