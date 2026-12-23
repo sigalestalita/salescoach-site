@@ -1,6 +1,6 @@
 # Legendas · Talita no front (novas cenas)
 
-## banco · Eu começo pela planilha que só uma pessoa entende
+## mesa · Eu começo pela planilha que só uma pessoa entende
 Quase toda empresa tem uma. Foi crescendo com o tempo, ganhou aba, fórmula e cor, e hoje só uma pessoa sabe mexer
 
 Quando essa pessoa sai de férias, a operação vai junto
