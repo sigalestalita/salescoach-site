@@ -4,14 +4,16 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 
 | Tela | Foto | Frase |
 | --- | --- | --- |
-| `out/mesa.jpg` | Foto de referência inteira, com mesa, papéis e parede criados em volta | Seu melhor vendedor tá preenchendo planilha |
-| `out/bracos.jpg` | Mesma foto de partida, braços cruzados | Antes de contratar mais gente, fala comigo |
+| `out/mesa.jpg` | Foto de referência inteira, com mesa, papéis e parede criados em volta | Toda empresa tem um nó + "qual é o seu?" |
+| `out/bracos.jpg` | Mesma foto de partida, braços cruzados | Me mostra o nó que eu desato + "com tecnologia e IA" |
 
 ## Visual
 
 - Identidade NEXA: preto puxado para a tinta (#10120e), texto osso, P&B contrastado, grão, e a palavra-chave em pincel sobre marca-texto lima.
 - **A frase é a protagonista** (pedido da Talita): degradê tinta por cima da foto, para a pessoa recuar e surgir do escuro.
-- Frase curta, em três linhas, que provoca o dono do negócio (venda parada, folha, retrabalho). Reprovadas por serem explicativas: "Você paga vários sistemas e ainda decide pela planilha" e "Quanto custa por mês o que o seu time copia e cola?".
+- **Storytelling do filme "Desata"** (`../video-desata`, pedido da Talita): toda empresa tem um nó, e a NEXA desata. A corda lima do próprio filme (`img/corda-no.png`, `img/corda-reta.png`) entra com nó na primeira peça e esticada na segunda, na mesma altura, para as pontas se encontrarem no carrossel.
+- Próximas peças: um nó concreto por vez (pedido perdido no WhatsApp, planilha que só uma pessoa entende, relatório que leva a semana toda) e o mesmo nó desatado.
+- Frases soltas de dor foram reprovadas (sistemas e planilha, copia e cola, melhor vendedor, antes de contratar).
 
 ## Regra: o rosto não se mexe
 
