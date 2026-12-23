@@ -4,13 +4,15 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 
 | Tela | Foto | Frase |
 | --- | --- | --- |
-| `out/bracos.jpg` | Mesma foto de partida, braços cruzados | Toda empresa tem um problema que já virou rotina / eu resolvo com tecnologia e IA |
+| `out/rotina.jpg` | Mesma foto de partida, braços cruzados, recortada sobre parede cinza | Toda empresa tem um problema que virou rotina / eu resolvo com tecnologia e IA |
 
 ## Visual
 
-- Identidade NEXA: preto puxado para a tinta (#10120e), texto osso, P&B contrastado, grão, e a palavra-chave em pincel sobre marca-texto lima.
-- **A frase é a protagonista** (pedido da Talita): degradê tinta por cima da foto, para a pessoa recuar e surgir do escuro.
-- **Storytelling** (pedido da Talita): o conceito do filme "Desata", sem corda e sem a palavra "nó". A empresa tem um problema e se acostumou com ele; a NEXA resolve com tecnologia e IA. É **um post só**: problema no título, solução na faixa lima. `img/mesa.jpg` fica como foto de partida para outras poses.
+- **O texto faz parte da cena** (a Talita reprovou título solto no canto e faixa por cima): a frase fica na parede, atrás dela, recebe a mesma luz da persiana, e a cabeça cruza a última linha.
+- Parede cinza neutra em degradê (sem esverdeado), P&B, grão, luz de persiana suave que se desfaz nas bordas. Pessoa menor e um pouco mais escura que o texto.
+- Lima só na frase manuscrita, pequena, ao lado do rosto, como fala dela. Sem faixa.
+
+- **Storytelling** (pedido da Talita): o conceito do filme "Desata", sem corda e sem a palavra "nó". A empresa tem um problema e se acostumou com ele; a NEXA resolve com tecnologia e IA. É **um post só**: problema no título, solução na frase manuscrita lima. `img/mesa.jpg` fica como foto de partida para outras poses.
 - Reprovados: corda e nó como imagem, e frases soltas de dor (sistemas e planilha, copia e cola, melhor vendedor, antes de contratar).
 
 ## Regra: o rosto não se mexe

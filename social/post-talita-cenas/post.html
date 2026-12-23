@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>NEXA · Talita no front</title><style>
+@font-face{font-family:'Inter Tight';font-weight:500;src:url(../serie-referencias-fabrica/fonts/inter-tight-500-latin.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2)}
+@font-face{font-family:'Pincel';src:url(../serie-referencias-fabrica/fonts/RockSalt.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#333;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Inter Tight';color:#f3f4ee;isolation:isolate;
+ background:radial-gradient(1050px 1000px at 66% 34%,#a3a3a1 0%,#868684 34%,#5b5b5a 68%,#343434 100%)}
+.slide>*{position:absolute}
+/* a frase está na parede: recebe a mesma luz e fica atrás da pessoa */
+h1{left:0;width:1080px;top:72px;text-align:center;font-weight:600;font-size:136px;line-height:.95;letter-spacing:-.055em;white-space:nowrap}
+/* persiana: um recorte de janela que se desfaz nas bordas */
+.persiana{inset:-420px;transform:rotate(-21deg);mix-blend-mode:multiply;filter:blur(13px);
+ background:repeating-linear-gradient(180deg,rgba(14,14,14,.6) 0 46px,rgba(14,14,14,0) 74px 128px,rgba(14,14,14,.6) 156px);
+ -webkit-mask-image:radial-gradient(760px 620px at 63% 43%,#000 30%,rgba(0,0,0,.25) 72%,transparent 100%)}
+.persiana.frente{opacity:.42}
+.clarao{inset:0;background:linear-gradient(118deg,rgba(243,244,238,0) 38%,rgba(243,244,238,.16) 60%,rgba(243,244,238,0) 86%);mix-blend-mode:screen}
+.pessoa{width:900px;left:92px;top:236px}
+.sombra{filter:brightness(0) blur(26px);opacity:.5;transform:translate(-34px,20px)}
+.eu{filter:grayscale(1) contrast(1.06) brightness(.88)}
+.base{inset:0;background:linear-gradient(180deg,rgba(16,18,14,0) 62%,rgba(16,18,14,.4) 86%,rgba(16,18,14,.9) 100%)}
+.grao{inset:0;mix-blend-mode:overlay;opacity:.38;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='540' height='540'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='540' height='540' filter='url(%23g)'/%3E%3C/svg%3E")}
+.voz{font-family:'Pincel';color:#d4f969;font-size:35px;line-height:1.55;letter-spacing:-.02em;-webkit-text-stroke:.7px #d4f969;transform:rotate(-4deg);left:62px;top:578px;white-space:nowrap}
+.marca{right:60px;bottom:56px}.marca svg{display:block;width:150px}
+.marca path{fill:none;stroke:currentColor;stroke-width:12;stroke-linecap:round}
+.marca span{display:inline-block;white-space:nowrap;font:600 10.6px/1 'Inter Tight';margin-top:13px}
+</style></head><body>
+<div class="slide" id="rotina">
+<div class="persiana"></div>
+<h1>Toda empresa<br>tem um problema<br>que virou rotina</h1>
+<div class="persiana frente"></div><div class="clarao"></div>
+<img class="pessoa sombra" src="img/bracos-recorte.png" alt=""><img class="pessoa eu" src="img/bracos-recorte.png" alt="">
+<div class="base"></div><div class="grao"></div>
+<p class="voz">eu resolvo<br>com tecnologia<br>e ia</p>
+<div class="marca"><svg viewBox="0 0 800 151"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>FÁBRICA DE SOLUÇÕES</span></div></div>
+<script>document.fonts.ready.then(()=>{document.querySelectorAll('.marca').forEach(m=>{const s=m.querySelector('span'),w=m.querySelector('svg').getBoundingClientRect().width,n=s.textContent.length;const d=(w-s.getBoundingClientRect().width)/(n-1);s.style.letterSpacing=d+'px';s.style.marginRight=-d+'px'});document.body.dataset.ok=1})</script></body></html>

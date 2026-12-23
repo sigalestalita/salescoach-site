@@ -5,7 +5,7 @@ const path = require('path');
   const escala = +(process.argv[2] || 2), ids = process.argv.slice(3);
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 1500 }, deviceScaleFactor: escala });
-  await p.goto('file://' + path.join(__dirname, 'posts.html'));
+  await p.goto('file://' + path.join(__dirname, 'post.html'));
   await p.waitForFunction(() => document.body.dataset.ok, null, { timeout: 30000 });
   await p.waitForTimeout(300);
   for (const s of await p.$$('.slide')) {

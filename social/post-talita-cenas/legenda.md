@@ -1,6 +1,6 @@
-# Legenda · Toda empresa tem um problema que já virou rotina
+# Legenda · Toda empresa tem um problema que virou rotina
 
-Toda empresa tem um problema que já virou rotina
+Toda empresa tem um problema que virou rotina
 
 É o pedido que chega no WhatsApp e alguém precisa lembrar de lançar. É a planilha que só uma pessoa entende. É o relatório que toma a semana e chega depois que a decisão já foi tomada
 
