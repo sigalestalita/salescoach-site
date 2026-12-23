@@ -11,8 +11,8 @@ for i, c in enumerate(J['cortes']):
         k = ent('-ss', str(c['e']), '-t', str(d), '-i', f"{M}/{c['v']}.mp4")
         f.append(f"[{k}:v]fps=24,scale=1080:1920,setsar=1,setpts=PTS-STARTPTS,format=yuv420p,tpad=stop_mode=clone:stop_duration=1,trim=duration={d}[v{i}]")
         # voz: tira o grave da sala, nivela e emenda as bordas
-        f.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=80,apad,atrim=duration={d},asetpts=PTS-STARTPTS,volume={c.get('g', 8)}dB,afade=in:d=0.06,afade=out:st={d-.1}:d=0.1[a{i}]")
-        for l in c.get('l', []): leg.append((l[0], t + l[1] - c['e'], t + l[2] - c['e']))
+        f.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=80,apad,atrim=duration={d},asetpts=PTS-STARTPTS,volume={-90 if c.get('mudo') else c.get('g', 8)}dB,afade=in:d=0.06,afade=out:st={d-.1}:d=0.1[a{i}]")
+        if 'r' in c: leg.append((c['r'][0], t + c['r'][1] - c['e'], t + d - .02))
     else:
         p = ent('-loop', '1', '-r', '24', '-t', str(d), '-i', f"{M}/tx/{c['c']}.png")
         s = '' if c.get('fim') else f",fade=out:st={d-.2}:d=0.2:alpha=1"
@@ -23,11 +23,14 @@ n = len(J['cortes']); f.append(''.join(f'[v{i}][a{i}]' for i in range(n)) + f'co
 for j, (q, i, o) in enumerate(leg):
     w = o - i + .15
     k = ent('-loop', '1', '-r', '24', '-t', f'{w:.3f}', '-i', f'{M}/tx/{q}.png')
-    f.append(f"[{k}:v]format=rgba,fade=in:d=0.12:alpha=1,fade=out:st={w-.17:.3f}:d=0.15:alpha=1,setpts=PTS+{i:.3f}/TB[l{j}];[x{j}][l{j}]overlay=eof_action=pass[x{j+1}]")
-f.append(f'[x{len(leg)}]noise=alls=3:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]')
+    f.append(f"[{k}:v]format=rgba,fade=in:d=0.3:alpha=1,trim=duration={o-i:.3f},setpts=PTS+{i:.3f}/TB[l{j}];[x{j}][l{j}]overlay=eof_action=pass[x{j+1}]")
+k = ent('-f', 'concat', '-safe', '0', '-i', f'{M}/tx/falas.txt')
+f.append(f'[{k}:v]fps=24,format=rgba[fl];[x{len(leg)}][fl]overlay=eof_action=pass[xf]')
+f.append(f'[xf]noise=alls=3:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]')
 for j, o in enumerate(J.get('sobre', [])):  # fala que continua sobre outro plano
-    k = ent('-ss', str(o['e']), '-t', str(o['d']), '-i', f"{M}/{o['v']}.mp4")
-    f.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=80,volume=8dB,afade=in:d=0.08,afade=out:st={o['d']-.12}:d=0.12,adelay={int(o['em']*1000)}:all=1[s{j}]")
+    k = ent('-ss', str(o['e']), '-t', str(o['d']), '-i', f"{M}/{o['a']}")
+    sala = 'lowpass=f=7800,aecho=0.95:0.9:23|41:0.14|0.08,alimiter=limit=0.35,' if o.get('sala') else ''
+    f.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=80,volume={o['g']}dB,{sala}afade=in:d=0.08,afade=out:st={o['d']-.12}:d=0.12,adelay={int(o['em']*1000)}:all=1[s{j}]")
 f.append('[voz]' + ''.join(f'[s{j}]' for j in range(len(J['sobre']))) + f"amix={1+len(J['sobre'])}:normalize=0:duration=first[voz2]")
 m = ent('-i', f'{M}/musica.mp3'); R = J['musica']['trechos']; q = 0
 f.append(f"[{m}:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit={len(R)}" + ''.join(f'[m{j}]' for j in range(len(R))))
