@@ -41,3 +41,19 @@ Na NEXA eu olho pra rotina da sua empresa, separo o que precisa de gente do que 
 O que aí na sua empresa ainda é feito à mão e não precisava ser?
 
 #nexa #fabricadesolucoes #gestao #inteligenciaartificial #automacao
+
+# Legenda · Sua empresa está na mão de uma pessoa
+
+Sua empresa está na mão de uma pessoa
+
+Pensa em quem abre a planilha que ninguém mais entende. Em quem sabe o preço que foi combinado com aquele cliente. Em quem lembra de lançar o pedido que chegou no WhatsApp
+
+Enquanto essa pessoa tá lá, tudo funciona. Quando ela tira férias, fica doente ou recebe outra proposta, a operação para junto
+
+E ela também não ganha com isso, porque não consegue nem desligar o celular no domingo
+
+É um dos primeiros riscos que eu procuro quando começo um projeto na NEXA. A gente tira esse conhecimento da cabeça de uma pessoa e coloca numa solução que o time inteiro usa, com tecnologia e IA fazendo a parte repetida
+
+Quem é essa pessoa aí na sua empresa?
+
+#nexa #fabricadesolucoes #gestao #inteligenciaartificial #automacao

@@ -13,6 +13,10 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 | `out/j-time-bom.jpg` | Mesma cena | Seu time é bom demais pra fazer isso na mão / deixa isso com a IA |
 | `out/k-ate-o-dia.jpg` | Mesma cena | Na mão dá certo até o dia que não dá / eu prefiro chegar antes desse dia |
 | `out/l-tem-alguem.jpg` | Mesma cena | Tem alguém aí fazendo na mão o que a IA faz / aposto que tem |
+| `out/m-uma-pessoa.jpg` | Mesma cena | Sua empresa está na mão de uma pessoa / e se ela sair? |
+| `out/n-mao-pra-crescer.jpg` | Mesma cena | Quem faz tudo na mão não tem mão pra crescer / eu solto as suas |
+| `out/o-tira-a-mao.jpg` | Mesma cena | Tira a mão dessa planilha / deixa que eu resolvo |
+| `out/p-cafe.jpg` | Mesma cena | Meu café é passado na mão seu pedido não / esse a IA já lança |
 
 ## Visual
 
