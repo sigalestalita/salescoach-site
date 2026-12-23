@@ -37,6 +37,11 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 | `out/ah-concorrente.jpg` | Mesma cena | Seu concorrente já foi pra casa e você não / ele usa ia |
 | `out/ai-trabalhar-mais.jpg` | Mesma cena | Trabalhar mais não salva empresa nenhuma / põe a ia pra trabalhar |
 | `out/aj-sem-caixa.jpg` | Mesma cena | Empresa que cresce também fica sem caixa / a ia vê antes |
+| `out/ak-mundo-a.jpg` | Mesma cena | Não prometo resolver o mundo com IA (frase da Talita) / começo pela sua empresa |
+| `out/ak-mundo-b.jpg` | Mesma cena | Não prometo resolver o mundo com IA (frase da Talita) / só o seu problema |
+| `out/ak-mundo-c.jpg` | Mesma cena | Não prometo resolver o mundo com IA (frase da Talita) / só o que tira o seu sono |
+| `out/ak-mundo-d.jpg` | Mesma cena | Não prometo resolver o mundo com IA (frase da Talita) / mas a sua planilha, sim |
+| `out/ak-mundo-e.jpg` | Mesma cena | Não prometo resolver o mundo com IA (frase da Talita) / que tal começar pelo seu caixa? |
 
 Tom pedido em 23/12: menos voltado a venda, mais conversa com o empresário e dono de PME. As opções W em diante seguem esse tom. A dor do dono vai no título e a solução da NEXA (tecnologia e IA) vai sempre no manuscrito.
 

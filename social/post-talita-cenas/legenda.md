@@ -123,3 +123,17 @@ Contratar mais gente nem sempre resolve, porque muita dessa tarefa nem precisava
 Qual tarefa você faz hoje que não deveria ser sua?
 
 #nexa #fabricadesolucoes #empresario #pme #inteligenciaartificial
+
+# Legenda · Não prometo resolver o mundo com IA
+
+Não prometo resolver o mundo com IA
+
+Tem muita promessa grande por aí, e eu entendo quem já cansou de ouvir
+
+O que eu faço é bem menor do que isso. Eu sento com o dono, olho como a empresa funciona de verdade e procuro o que está tomando tempo e dinheiro todo dia. Às vezes é a planilha que alguém preenche até tarde, às vezes é o caixa que ninguém consegue enxergar
+
+Aí a NEXA cria a solução para aquele problema, com tecnologia e com IA quando a IA ajuda de fato. Quando não ajuda, eu falo
+
+Se você pudesse resolver uma coisa só na sua empresa, por onde começaria?
+
+#nexa #fabricadesolucoes #empresario #pme #inteligenciaartificial
