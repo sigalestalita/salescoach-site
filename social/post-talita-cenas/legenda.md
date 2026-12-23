@@ -137,3 +137,19 @@ Aí a NEXA cria a solução para aquele problema, com tecnologia e com IA quando
 Se você pudesse resolver uma coisa só na sua empresa, por onde começaria?
 
 #nexa #fabricadesolucoes #empresario #pme #inteligenciaartificial
+
+# Legenda com CTA · Não prometo resolver o mundo com IA
+
+Não prometo resolver o mundo com IA, mas começo pela sua empresa
+
+Tem muita promessa grande por aí, e eu entendo quem já cansou de ouvir
+
+O que eu faço é bem menor do que isso. Eu converso com o dono, olho como a empresa funciona de verdade e procuro o que está tomando tempo e dinheiro todo dia. Às vezes é a planilha que alguém preenche até tarde, às vezes é o caixa que ninguém consegue enxergar
+
+Aí a NEXA cria a solução para aquele problema, com tecnologia e com IA quando a IA ajuda de fato. Quando não ajuda, eu falo
+
+Tudo começa com um diagnóstico: uma conversa para entender a sua rotina e ver por onde vale a pena começar
+
+Comenta diagnóstico aqui embaixo e eu te chamo no direct
+
+#nexa #fabricadesolucoes #empresario #pme #inteligenciaartificial
