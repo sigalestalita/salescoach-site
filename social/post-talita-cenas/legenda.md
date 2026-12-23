@@ -150,6 +150,6 @@ Aí a NEXA cria a solução para aquele problema, com tecnologia e com IA quando
 
 Tudo começa com um diagnóstico: uma conversa para entender a sua rotina e ver por onde vale a pena começar
 
-Comenta diagnóstico aqui embaixo e eu te chamo no direct
+Comenta diagnóstico ou nos manda uma mensagem que a gente começa
 
 #nexa #fabricadesolucoes #empresario #pme #inteligenciaartificial
