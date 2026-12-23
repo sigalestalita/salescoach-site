@@ -45,7 +45,7 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 
 Tom pedido em 23/12: menos voltado a venda, mais conversa com o empresário e dono de PME. As opções W em diante seguem esse tom. A dor do dono vai no título e a solução da NEXA (tecnologia e IA) vai sempre no manuscrito.
 
-Post final com CTA de diagnóstico (fundo de concreto, escolhido pela Talita): `out/cta-mao.jpg` (manuscrito, abaixo do sorriso) e `out/cta-rodape.jpg` (rodapé, frase da Talita: "Comenta diagnóstico ou nos manda uma mensagem que a gente começa").
+Post final com CTA de diagnóstico (fundo de concreto, escolhido pela Talita): `out/cta-mao.jpg` (manuscrito, abaixo do sorriso) e `out/cta-rodape.jpg` = `out/final-diagnostico.jpg`, escolhido (rodapé alinhado ao logo no topo e na base, frase da Talita: "Comenta diagnóstico ou nos manda uma mensagem que a gente começa").
 
 Fundos do post final: `out/cena-reboco.jpg` (parede de reboco, luz de janela suave) e `out/cena-concreto.jpg` (concreto mais escuro). A cena inteira é refeita na mesma luz e o rosto e a mão voltam pixel a pixel de `img/rotina.jpg`. Reprovado pela Talita ("ficou bem artificial"): sombra de janela ou folhas e textura desenhadas por cálculo atrás da foto.
 
