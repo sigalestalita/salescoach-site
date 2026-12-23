@@ -1,5 +1,5 @@
 """python3 monta.py MATERIAL saida.mp4   (1080x1920, 24 fps; plano em plano.json)
-A trilha tem um ataque a cada 6 s: a virada cai em 18 s e o logo no acorde final."""
+A trilha tem um ataque a cada 6 s: os trechos da trilha põem a virada e o logo nos ataques."""
 import sys, json, os, subprocess
 M, SAI = sys.argv[1:3]; J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plano.json')))
 a, f, t, V, A = [], [], 0, [], []; leg = []
@@ -21,12 +21,21 @@ for i, c in enumerate(J['cortes']):
     t += d
 n = len(J['cortes']); f.append(''.join(f'[v{i}][a{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=1[x0][voz]')
 for j, (q, i, o) in enumerate(leg):
-    k = ent('-loop', '1', '-r', '24', '-t', str(t), '-i', f'{M}/tx/{q}.png')
-    f.append(f"[{k}:v]format=rgba,fade=in:st={i:.3f}:d=0.12:alpha=1,fade=out:st={o:.3f}:d=0.15:alpha=1[l{j}];[x{j}][l{j}]overlay=enable='between(t,{i:.3f},{o+.2:.3f})'[x{j+1}]")
+    w = o - i + .15
+    k = ent('-loop', '1', '-r', '24', '-t', f'{w:.3f}', '-i', f'{M}/tx/{q}.png')
+    f.append(f"[{k}:v]format=rgba,fade=in:d=0.12:alpha=1,fade=out:st={w-.17:.3f}:d=0.15:alpha=1,setpts=PTS+{i:.3f}/TB[l{j}];[x{j}][l{j}]overlay=eof_action=pass[x{j+1}]")
 f.append(f'[x{len(leg)}]noise=alls=3:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]')
-m = ent('-i', f'{M}/musica.mp3'); c1, c2 = J['musica']['ate'], J['musica']['pula']
-f.append(f"[{m}:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit[m0][m1];[m0]atrim=0:{c1+.08},afade=out:st={c1-.02}:d=0.1[n0];[m1]atrim={c2},asetpts=PTS-STARTPTS,adelay={int(c1*1000)}:all=1[n1];[n0][n1]amix=2:normalize=0:duration=longest,volume={J['musica']['g']}dB[mus]")
-f.append('[voz]asplit[vz][sc];[mus][sc]sidechaincompress=threshold=0.03:ratio=4:attack=40:release=500[mb]')
+for j, o in enumerate(J.get('sobre', [])):  # fala que continua sobre outro plano
+    k = ent('-ss', str(o['e']), '-t', str(o['d']), '-i', f"{M}/{o['v']}.mp4")
+    f.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=80,volume=8dB,afade=in:d=0.08,afade=out:st={o['d']-.12}:d=0.12,adelay={int(o['em']*1000)}:all=1[s{j}]")
+f.append('[voz]' + ''.join(f'[s{j}]' for j in range(len(J['sobre']))) + f"amix={1+len(J['sobre'])}:normalize=0:duration=first[voz2]")
+m = ent('-i', f'{M}/musica.mp3'); R = J['musica']['trechos']; q = 0
+f.append(f"[{m}:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit={len(R)}" + ''.join(f'[m{j}]' for j in range(len(R))))
+for j, (x, y) in enumerate(R):  # emendas de 80 ms
+    z = y - x + (.08 if j < len(R) - 1 else 0)
+    f.append(f"[m{j}]atrim={x}:{x+z},asetpts=PTS-STARTPTS,afade=in:d={.08 if j else .005},afade=out:st={z-.08}:d=0.08,adelay={int(q*1000)}:all=1[n{j}]"); q += y - x
+f.append(''.join(f'[n{j}]' for j in range(len(R))) + f"amix={len(R)}:normalize=0:duration=longest,volume={J['musica']['g']}dB[mus]")
+f.append('[voz2]asplit[vz][sc];[mus][sc]sidechaincompress=threshold=0.03:ratio=4:attack=40:release=500[mb]')
 f.append(f'[vz][mb]amix=2:normalize=0:duration=longest,apad,atrim=0:{t},afade=out:st={t-.6}:d=0.6,loudnorm=I=-15:TP=-1.5:LRA=12,aresample=48000[a]')
 print('duração', round(t, 2))
 sys.exit(subprocess.run(['ffmpeg', '-v', 'error', '-y', *a, '-filter_complex', ';'.join(f), '-map', '[v]', '-map', '[a]', '-t', str(t), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-maxrate', '10M', '-bufsize', '20M', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', SAI]).returncode)
