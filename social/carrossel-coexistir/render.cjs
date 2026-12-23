@@ -1,4 +1,4 @@
-// node render.cjs -> out/02.jpg ... 10.jpg (a capa sai de capas.cjs) (1080x1440)
+// node render.cjs -> out/02.jpg ... 10.jpg (a capa sai de capa-objeto.py) (1080x1440)
 const { chromium } = require('playwright'), path = require('path');
 (async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 1500 } });
   await p.goto('file://' + path.join(__dirname, 'cards.html'), { waitUntil: 'networkidle' }); await p.waitForFunction(() => document.body.dataset.ok); await p.waitForTimeout(400);
