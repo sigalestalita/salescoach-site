@@ -45,6 +45,8 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 
 Tom pedido em 23/12: menos voltado a venda, mais conversa com o empresário e dono de PME. As opções W em diante seguem esse tom. A dor do dono vai no título e a solução da NEXA (tecnologia e IA) vai sempre no manuscrito.
 
+Fundos do post final (`python3 fundos.py`, depois `node render.cjs 2 fundo-janela`...): `fundo-janela`, `fundo-estudio`, `fundo-folhas`, `fundo-concreto` e `fundo-grafite`. Só a luz e a textura da parede mudam; a pessoa é a mesma foto, sem recorte e sem gerar de novo.
+
 ## Visual
 
 - **O texto faz parte da cena** (a Talita reprovou título solto no canto e faixa por cima): a frase fica na parede, atrás dela, recebe a mesma luz da persiana, e a cabeça cruza a última linha.
