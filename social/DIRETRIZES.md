@@ -46,3 +46,9 @@ peça ter profundidade não é a foto, é a **ordem das camadas**:
 7. **Legibilidade antes da profundidade**: o objeto entrelaça com a palavra clara e
    grande; a linha escura que fecha o título fica sobre fundo liso (tinta sobre metal
    escuro some).
+
+## Talita nas peças
+
+- Foto sempre em preto e branco, expressão séria.
+- Referência facial única: `post-talita-cenas/ref/rosto.jpg`. Não usar rosto gerado; seguir o passo a passo do `post-talita-cenas/README.md`.
+- Tatuagens das duas mãos conferidas pelas fotos da mesma pasta.
