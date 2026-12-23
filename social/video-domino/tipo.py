@@ -32,7 +32,7 @@ def quadro(f, esc, am, arq):
         if not a <= t < b: continue
         linhas = []
         for s in tx: L = l.Linha([(s, 1.)], .10, .30); linhas.append((s, LW / (max(q[1] + l.LARG(q[0]) for q in L.L))))
-        linhas = [(s, min(h, 3.9)) for s, h in linhas]; z = .42; deg = []
+        linhas = [(s, min(h, 3.9)) for s, h in linhas]; z = 1.15 if a == 18.5 else .42; deg = []
         for s, h in linhas[::-1]: deg.append((s, h, z)); z += h * 1.17
         degrau = c.mat('degrau', '#e9ebe4', .8, .15); n = 0
         for k, (s, h, z0) in enumerate(deg):
@@ -50,7 +50,7 @@ def quadro(f, esc, am, arq):
                 if s == 'FABRICA' and q[0] == 'I': me = l.letra('I', lim, lim)[0]
                 c.peca(me, M)
         if a == 18.5:   # pintado no chão, na frente do pódio
-            cu = bpy.data.curves.new('p', 'FONT'); cu.font = bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'InterTight-650.ttf')); cu.body = 'sistemas, agentes de IA e integrações'; cu.align_x = 'CENTER'; cu.size = .60; cu.materials.append(c.mat('tinta-chao', c.TINTA, .8, .1)); o = bpy.data.objects.new('p', cu); o.location = (LW / 2 - .1, -1.75, .004); o.scale = (1, 1.75, 1); c.bpy.context.scene.collection.objects.link(o)
+            cu = bpy.data.curves.new('p', 'FONT'); cu.font = bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'InterTight-650.ttf')); cu.body = 'sistemas, agentes de IA e integrações'; cu.align_x = 'CENTER'; cu.size = .535; cu.materials.append(c.mat('tinta-chao', c.TINTA, .8, .1)); o = bpy.data.objects.new('p', cu); o.rotation_euler = (np.pi / 2, 0, 0); o.location = (LW / 2 - .1, -.34 * deg[0][1] * .5 + .07 - .004, .20); c.bpy.context.scene.collection.objects.link(o)
         m = (LW / 2, 0, z * .5 - .15); u = 0.
         # enquadra o bloco inteiro: 10 de largura em ~84% do quadro
         dist = LW / .90 * (1920 / 1080) * 58 / 36; C = ((m[0] + dist * .20, -dist * .955, m[2] + dist * .20), (m[0] + .12, .8, m[2])); c.sol((-.62, .62, -1.05), 2.55, 6); c.camera([C] * 3, 58, None, 8, (0, 0, 1), .0); c.render(arq, esc, am); return
@@ -59,8 +59,8 @@ def quadro(f, esc, am, arq):
     for i, q in enumerate(L.L): c.peca(q[3], [l.matriz(q, a[i]) for a in A])
     for q in S.L: c.peca(q[3], l.matriz(q, 0))
     if t > TP - .5: caixa(muro, muro + esp, -.42, .42, 0, 2.25, lim, [max(0., (TP - (t + d)) * 30) for d in dts])
-    ks = np.mean([K(t + d) for d in np.linspace(-.2, .2, 7)]) ; xs = np.array([q[1] + q[2] * .4 for q in L.L] + [muro + .3]); x = float(np.interp(ks + .9, np.arange(n + 1), xs)); h = float(np.interp(ks, np.arange(n + 1), [q[2] for q in L.L] + [ALVO])); u = io(seg(t, 15.2, 16.0)); v = io(seg(t, 16.35, 17.75)); x = x * (1 - u) + (muro - .2) * u
-    w = 4.15 * h; xa = x; w2 = (S.fim - muro) + 1.2; x2 = (S.fim + muro) / 2 - .25; w = w * (1 - v) + w2 * v; xa = xa * (1 - v) + x2 * v; f_ = 40
+    ks = np.mean([K(t + d) for d in np.linspace(-.2, .2, 7)]) ; xs = np.array([q[1] + q[2] * .4 for q in L.L] + [muro + .3]); x = float(np.interp(ks - .1, np.arange(n + 1), xs)); h = float(np.interp(ks, np.arange(n + 1), [q[2] for q in L.L] + [ALVO])); u = io(seg(t, 15.2, 16.0)); v = io(seg(t, 16.35, 17.75)); x = x * (1 - u) + (muro - .2) * u
+    w = 4.5 * h; xa = x; w2 = (S.fim - muro) + .35; x2 = (S.fim + muro) / 2 - .12; w = w * (1 - v) + w2 * v; xa = xa * (1 - v) + x2 * v; f_ = 40
     # no caos o mundo tomba; quando a peça segura, volta ao nível com o tranco
     tomba = io(seg(t, 10.0, 11.1)) * (1 - (0 if t < 15.72 else min(1.06, 1 - np.exp(-(t - 15.72) * 6) * np.cos((t - 15.72) * 7)))); rol = -np.radians(46) * tomba; dist = w / .95 * (1920 / 1080) * f_ / 36
     def C_(xx): return ((xx + dist * mix(-.34, .13, v), -dist * mix(.90, .96, v), dist * mix(.22, .20, v) + .35 * h), (xx, 0, .48 * h))
