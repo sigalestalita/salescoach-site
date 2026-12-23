@@ -57,3 +57,19 @@ E ela também não ganha com isso, porque não consegue nem desligar o celular n
 Quem é essa pessoa aí na sua empresa?
 
 #nexa #fabricadesolucoes #gestao #inteligenciaartificial #automacao
+
+# Legenda · Quem cobra na mão esquece de cobrar
+
+Quem cobra na mão esquece de cobrar
+
+Ninguém esquece por mal. É que a cobrança fica para depois do atendimento, da entrega, do cliente que ligou. E quando alguém lembra, o boleto já venceu faz tempo
+
+Enquanto isso o dinheiro que é seu fica parado no caixa do outro
+
+E tem a parte chata, que é ter que pedir. Muita gente adia só para não passar por essa conversa
+
+Na NEXA a gente monta uma solução que acompanha cada vencimento, manda o lembrete na hora certa e avisa o time só quando precisa de uma pessoa na conversa
+
+Hoje você sabe de cabeça quanto tem para receber?
+
+#nexa #fabricadesolucoes #fluxodecaixa #gestaofinanceira #inteligenciaartificial

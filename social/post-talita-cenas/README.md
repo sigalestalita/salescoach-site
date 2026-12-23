@@ -17,6 +17,12 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 | `out/n-mao-pra-crescer.jpg` | Mesma cena | Quem faz tudo na mão não tem mão pra crescer / eu solto as suas |
 | `out/o-tira-a-mao.jpg` | Mesma cena | Tira a mão dessa planilha / deixa que eu resolvo |
 | `out/p-cafe.jpg` | Mesma cena | Meu café é passado na mão seu pedido não / esse a IA já lança |
+| `out/q-lucro.jpg` | Mesma cena | Seu lucro está escapando pela mão / eu acho por onde |
+| `out/r-cobranca.jpg` | Mesma cena | Quem cobra na mão esquece de cobrar / e o cliente não avisa |
+| `out/s-caixa.jpg` | Mesma cena | Caixa fechado na mão nunca fecha / sempre falta um tanto |
+| `out/t-orcamento.jpg` | Mesma cena | Orçamento na mão chega depois do concorrente / aí já era |
+| `out/u-margem.jpg` | Mesma cena | Preço na mão come a margem do seu produto / e você só vê no fim do mês |
+| `out/v-sobrou.jpg` | Mesma cena | Vendeu bem e não sabe se sobrou / a planilha não conta |
 
 ## Visual
 
