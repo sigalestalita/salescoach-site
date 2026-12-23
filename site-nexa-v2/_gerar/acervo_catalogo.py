@@ -144,6 +144,10 @@ add(dict(id='talita-prompt', titulo='Talita no front: prompt', produto='nexa', e
          pasta=S + 'post-talita-prompt', telas=[S + 'post-talita-prompt/out/feed.jpg', S + 'post-talita-prompt/out/story.jpg'], medida='4:5 e 9:16',
          legenda=_arq('post-talita-prompt/legenda.md'), serie='Fábrica de soluções',
          nota='Releitura fiel: Talita parada no meio da multidão em movimento, P&B, com o bloco PROMPT e o texto da fábrica.'))
+add(dict(id='talita-nao-prometo', titulo='Talita no front: não prometo resolver o mundo com IA', produto='nexa', editoria='Conteúdo', formato='Post',
+         pasta=S + 'post-talita-cenas', telas=[S + 'post-talita-cenas/out/final-diagnostico.jpg'], medida='4:5 · 1 tela',
+         legenda=_sec('post-talita-cenas/legenda.md', '# Legenda com CTA · Não prometo resolver o mundo com IA'), serie='Fábrica de soluções',
+         nota='Cena gerada por IA com o rosto e a mão reais da Talita: ative o rótulo "Conteúdo feito com IA" ao publicar. CTA pede comentário "diagnóstico" ou mensagem: responder no direct no mesmo dia.'))
 add(dict(id='historias-fabrica', titulo='Carrossel história: a Carla e a planilha de segunda', produto='nexa', editoria='Conteúdo', formato='Carrossel',
          pasta=S + 'carrossel-historias', telas=[S + 'carrossel-historias/out/fabrica-*.jpg'], medida='4:5 · 8 telas',
          legenda=_sec('carrossel-historias/legenda.md', '## Fábrica · a Carla e a planilha de segunda'), serie='Fábrica de soluções',
