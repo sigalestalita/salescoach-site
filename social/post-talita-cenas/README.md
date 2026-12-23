@@ -4,16 +4,14 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 
 | Tela | Foto | Frase |
 | --- | --- | --- |
-| `out/mesa.jpg` | Foto de referência inteira, com mesa, papéis e parede criados em volta | Toda empresa tem um nó + "qual é o seu?" |
-| `out/bracos.jpg` | Mesma foto de partida, braços cruzados | Me mostra o nó que eu desato + "com tecnologia e IA" |
+| `out/bracos.jpg` | Mesma foto de partida, braços cruzados | Toda empresa tem um problema que já virou rotina / eu resolvo com tecnologia e IA |
 
 ## Visual
 
 - Identidade NEXA: preto puxado para a tinta (#10120e), texto osso, P&B contrastado, grão, e a palavra-chave em pincel sobre marca-texto lima.
 - **A frase é a protagonista** (pedido da Talita): degradê tinta por cima da foto, para a pessoa recuar e surgir do escuro.
-- **Storytelling do filme "Desata"** (`../video-desata`, pedido da Talita): toda empresa tem um nó, e a NEXA desata. A corda lima do próprio filme (`img/corda-no.png`, `img/corda-reta.png`) entra com nó na primeira peça e esticada na segunda, na mesma altura, para as pontas se encontrarem no carrossel.
-- Próximas peças: um nó concreto por vez (pedido perdido no WhatsApp, planilha que só uma pessoa entende, relatório que leva a semana toda) e o mesmo nó desatado.
-- Frases soltas de dor foram reprovadas (sistemas e planilha, copia e cola, melhor vendedor, antes de contratar).
+- **Storytelling** (pedido da Talita): o conceito do filme "Desata", sem corda e sem a palavra "nó". A empresa tem um problema e se acostumou com ele; a NEXA resolve com tecnologia e IA. É **um post só**: problema no título, solução na faixa lima. `img/mesa.jpg` fica como foto de partida para outras poses.
+- Reprovados: corda e nó como imagem, e frases soltas de dor (sistemas e planilha, copia e cola, melhor vendedor, antes de contratar).
 
 ## Regra: o rosto não se mexe
 

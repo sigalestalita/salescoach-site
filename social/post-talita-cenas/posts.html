@@ -26,16 +26,13 @@ h1 b{font-weight:700;letter-spacing:-.05em}
 .pincel::before{content:'';position:absolute;left:0;right:0;top:.26em;bottom:.2em;background:#d4f969;border-radius:10px 16px 12px 18px;transform:skewX(-7deg);z-index:-1}
 #mesa h1,#bracos h1{font-size:98px;line-height:1;top:76px;left:68px}#bracos img{top:56px}#mesa img{top:20px}
 .pincel{margin:2px 0 0 -4px}
-/* a corda do filme "Desata": com nó na primeira peça, esticada na segunda; as pontas se encontram lado a lado */
-.slide img.corda{width:1080px;left:0;filter:drop-shadow(0 16px 14px rgba(0,0,0,.6))}
-#mesa img.corda{top:802px}#bracos img.corda{top:1008px}
-#mesa h1,#bracos h1{font-size:112px;line-height:.98}
-#mesa .pincel,#bracos .pincel{font-size:.56em;margin-top:14px}
+#mesa h1,#bracos h1{font-size:100px;line-height:.99}
+#mesa .pincel,#bracos .pincel{font-size:.64em;margin-top:12px}
+#bracos h1{font-size:98px;top:72px}
+#bracos .resposta{position:absolute;left:64px;top:968px;margin:0;font-size:52px;z-index:3}
 </style></head><body>
-<div class="slide" id="mesa"><img src="img/mesa.jpg" alt="">
-<i class="tinta"></i><i class="veu"></i><img class="corda" src="img/corda-no.png" alt=""><i class="grao"></i><h1><b>Toda empresa<br>tem um nó</b><br><span class="pincel">qual é o seu?</span></h1>
-<div class="marca"><svg viewBox="0 0 800 151"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>FÁBRICA DE SOLUÇÕES</span></div></div>
 <div class="slide" id="bracos"><img src="img/bracos.jpg" alt="">
-<i class="tinta"></i><i class="veu"></i><img class="corda" src="img/corda-reta.png" alt=""><i class="grao"></i><h1><b>Me mostra o nó<br>que eu desato</b><br><span class="pincel">com tecnologia e ia</span></h1>
+<i class="tinta"></i><i class="veu"></i><i class="grao"></i><h1><b>Toda empresa tem<br>um problema que<br>já virou rotina</b></h1>
+<span class="pincel resposta">eu resolvo com tecnologia e ia</span>
 <div class="marca"><svg viewBox="0 0 800 151"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>FÁBRICA DE SOLUÇÕES</span></div></div>
 <script>document.fonts.ready.then(()=>{document.querySelectorAll('.marca').forEach(m=>{const s=m.querySelector('span'),w=m.querySelector('svg').getBoundingClientRect().width,n=s.textContent.length;const d=(w-s.getBoundingClientRect().width)/(n-1);s.style.letterSpacing=d+'px';s.style.marginRight=-d+'px'});document.body.dataset.ok=1})</script></body></html>
