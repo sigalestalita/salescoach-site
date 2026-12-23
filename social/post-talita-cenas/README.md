@@ -5,6 +5,10 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 | Tela | Foto | Frase |
 | --- | --- | --- |
 | `out/rotina-{a,b,c,d}.jpg` | Mesma foto de partida, braços cruzados, refotografada em parede cinza | Toda empresa tem um problema que virou rotina + a) esse a IA já resolve, b) eu começo por ele, c) me conta qual é o seu, d) eu construo a saída ("com tecnologia e IA" saiu por repetir o filme) |
+| `out/e-na-mao.jpg` | Mesma cena | Por que isso ainda é feito na mão? / é a primeira coisa que eu pergunto (recomendada) |
+| `out/f-todo-dia.jpg` | Mesma cena | Se dá trabalho todo dia dá pra resolver / e a IA já faz boa parte |
+| `out/g-improviso.jpg` | Mesma cena | Sua empresa cresceu e segue no improviso / é aí que eu entro |
+| `out/h-costume.jpg` | Mesma cena | Quanto tempo o seu time perde por costume? / eu devolvo esse tempo |
 
 ## Visual
 
