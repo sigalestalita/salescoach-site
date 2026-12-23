@@ -8,7 +8,7 @@ O dono pergunta quanto a empresa vendeu e recebe três respostas: CRM, planilha 
 
 1. `node textos.cjs MATERIAL/tx`
 2. `python3 vozes.py MATERIAL`
-3. `python3 monta.py MATERIAL out/nexa-a-pergunta-3.mp4`
+3. `python3 monta.py MATERIAL out/nexa-a-pergunta-3.mp4` (com um vídeo pronto como terceiro argumento, troca só o som)
 4. `node capa.cjs QUADRO out/capa-a-pergunta.jpg`
 
 Legenda do post em `legenda.md`; vídeo em `out/` (fora do git).
