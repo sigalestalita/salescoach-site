@@ -4,7 +4,7 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 
 | Tela | Foto | Frase |
 | --- | --- | --- |
-| `out/rotina.jpg` | Mesma foto de partida, braços cruzados, refotografada em parede cinza | Toda empresa tem um problema que virou rotina / eu resolvo com tecnologia e IA |
+| `out/rotina-{a,b,c,d}.jpg` | Mesma foto de partida, braços cruzados, refotografada em parede cinza | Toda empresa tem um problema que virou rotina + a) esse a IA já resolve, b) eu começo por ele, c) me conta qual é o seu, d) eu construo a saída ("com tecnologia e IA" saiu por repetir o filme) |
 
 ## Visual
 
