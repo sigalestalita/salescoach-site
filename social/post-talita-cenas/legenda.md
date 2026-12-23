@@ -27,3 +27,17 @@ Hoje boa parte disso a tecnologia e a IA já dão conta. Na NEXA eu entendo a su
 O que ainda é feito na mão aí na sua empresa?
 
 #nexa #fabricadesolucoes #gestao #inteligenciaartificial #automacao
+
+# Legenda · Feito à mão só a minha tatuagem
+
+Feito à mão só a minha tatuagem
+
+O resto eu prefiro deixar com quem não cansa de repetir
+
+Copiar pedido do WhatsApp pro sistema. Juntar três planilhas num relatório. Mandar a mesma mensagem de cobrança pra vinte clientes. Tem muita gente boa gastando o dia nisso
+
+Na NEXA eu olho pra rotina da sua empresa, separo o que precisa de gente do que só precisa ser feito, e a gente constrói a solução com tecnologia e IA em volta do que você já usa
+
+O que aí na sua empresa ainda é feito à mão e não precisava ser?
+
+#nexa #fabricadesolucoes #gestao #inteligenciaartificial #automacao

@@ -9,6 +9,10 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 | `out/f-todo-dia.jpg` | Mesma cena | Se dá trabalho todo dia dá pra resolver / e a IA já faz boa parte |
 | `out/g-improviso.jpg` | Mesma cena | Sua empresa cresceu e segue no improviso / é aí que eu entro |
 | `out/h-costume.jpg` | Mesma cena | Quanto tempo o seu time perde por costume? / eu devolvo esse tempo |
+| `out/i-tatuagem.jpg` | Mesma cena, mão mais clara | Feito à mão só a minha tatuagem / o resto eu deixo com a IA (recomendada) |
+| `out/j-time-bom.jpg` | Mesma cena | Seu time é bom demais pra fazer isso na mão / deixa isso com a IA |
+| `out/k-ate-o-dia.jpg` | Mesma cena | Na mão dá certo até o dia que não dá / eu prefiro chegar antes desse dia |
+| `out/l-tem-alguem.jpg` | Mesma cena | Tem alguém aí fazendo na mão o que a IA faz / aposto que tem |
 
 ## Visual
 
@@ -17,6 +21,7 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 - Parede cinza neutra em degradê (sem esverdeado), P&B, grão, luz de persiana suave que se desfaz nas bordas. Pessoa menor e um pouco mais escura que o texto.
 - Lima só na frase manuscrita, pequena, ao lado do rosto, como fala dela. Sem faixa.
 
+- **Viés preferido da Talita: coisas feitas à mão.** Na Rock Salt o "z" parece "r": evitar palavras com z no manuscrito.
 - **Storytelling** (pedido da Talita): o conceito do filme "Desata", sem corda e sem a palavra "nó". A empresa tem um problema e se acostumou com ele; a NEXA resolve com tecnologia e IA. É **um post só**: problema no título, solução na frase manuscrita lima. `img/mesa.jpg` fica como foto de partida para outras poses.
 - Reprovados: corda e nó como imagem, e frases soltas de dor (sistemas e planilha, copia e cola, melhor vendedor, antes de contratar).
 
