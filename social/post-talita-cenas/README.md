@@ -31,6 +31,12 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 | `out/ab-paga-todos.jpg` | Mesma cena | Você paga todos e fica com o que sobrou / a ia mostra onde foi |
 | `out/ac-dorme-menos.jpg` | Mesma cena | Sua empresa cresceu e você dorme menos / a ia fica acordada por você |
 | `out/ad-liberdade.jpg` | Mesma cena | Você abriu a empresa pra ter liberdade / a tecnologia devolve |
+| `out/ae-funcionario.jpg` | Mesma cena | Você virou funcionário da sua empresa / a ia assume esse cargo |
+| `out/af-gargalo.jpg` | Mesma cena | O gargalo da sua empresa pode ser você / a ia abre caminho |
+| `out/ag-um-mes.jpg` | Mesma cena | Sua empresa aguenta um mês sem você? / com ia aguenta |
+| `out/ah-concorrente.jpg` | Mesma cena | Seu concorrente já foi pra casa e você não / ele usa ia |
+| `out/ai-trabalhar-mais.jpg` | Mesma cena | Trabalhar mais não salva empresa nenhuma / põe a ia pra trabalhar |
+| `out/aj-sem-caixa.jpg` | Mesma cena | Empresa que cresce também fica sem caixa / a ia vê antes |
 
 Tom pedido em 23/12: menos voltado a venda, mais conversa com o empresário e dono de PME. As opções W em diante seguem esse tom. A dor do dono vai no título e a solução da NEXA (tecnologia e IA) vai sempre no manuscrito.
 

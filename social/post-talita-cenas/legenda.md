@@ -107,3 +107,19 @@ Isso não é falta de organização sua. A empresa cresceu e o jeito de trabalha
 O que mais tira o seu sono hoje?
 
 #nexa #fabricadesolucoes #empresario #pme #inteligenciaartificial
+
+# Legenda · Você virou funcionário da sua empresa
+
+Você virou funcionário da sua empresa
+
+É o primeiro a chegar, o último a sair, cobre quem falta, confere o que já foi conferido. E no fim do dia ainda sobra a parte que era para ser sua: pensar no próximo passo do negócio
+
+Acontece aos poucos. Você faz uma tarefa porque é mais rápido do que explicar, depois outra, e quando percebe a empresa só anda se você estiver lá
+
+Contratar mais gente nem sempre resolve, porque muita dessa tarefa nem precisava de uma pessoa
+
+É isso que a gente constrói na NEXA: soluções com tecnologia e IA que assumem o que se repete, do jeito que a sua empresa já trabalha. O que é decisão continua com você
+
+Qual tarefa você faz hoje que não deveria ser sua?
+
+#nexa #fabricadesolucoes #empresario #pme #inteligenciaartificial
