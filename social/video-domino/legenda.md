@@ -1,15 +1,15 @@
-Não encosta nessa peça.
+E se a Ana sair de férias?
 
-Toda empresa tem uma. Às vezes é a planilha que só a Ana entende. Às vezes é aquele sistema antigo que ninguém tem coragem de atualizar, ou o grupo de WhatsApp que virou CRM sem ninguém decidir.
+Toda empresa tem uma Ana. É ela que entende a planilha, que sabe mexer no sistema antigo e que lembra o que ficou combinado naquele grupo de WhatsApp.
 
-Enquanto ela tá de pé, parece que tá tudo certo.
+Enquanto ela tá ali, parece que tá tudo certo.
 
-Aí a Ana sai de férias. O pedido atrasa, o cliente cobra e todo mundo larga o que tava fazendo pra apagar incêndio.
+Aí ela sai. A planilha para, o pedido atrasa, a entrega não sai, o cliente cobra e o caixa sente.
 
 O problema nunca foi a Ana. Foi a operação inteira apoiada numa peça só.
 
 Na NEXA a gente encontra esse ponto e fabrica a peça que segura: um sistema sob medida, um agente de IA ou uma integração, o que a sua empresa precisar.
 
-Qual é a peça que não pode cair aí? Conta nos comentários 👇
+Quem é a Ana da sua empresa? Marca aqui nos comentários 👇
 
 #NEXA #FabricaDeSolucoes #InteligenciaArtificial #Automacao #Gestao #Processos #Tecnologia
