@@ -73,3 +73,19 @@ Na NEXA a gente monta uma solução que acompanha cada vencimento, manda o lembr
 Hoje você sabe de cabeça quanto tem para receber?
 
 #nexa #fabricadesolucoes #fluxodecaixa #gestaofinanceira #inteligenciaartificial
+
+# Legenda · Dia 5 é folha, dia 20 é imposto, e o seu dia?
+
+Dia 5 é folha, dia 20 é imposto, e o seu dia?
+
+Quem tem empresa pequena conhece esse calendário de cor. Entre uma data e outra tem fornecedor, aluguel, sistema, e a conta que apareceu do nada
+
+O dono paga todo mundo, olha o que ficou e decide se tira o dele agora ou espera mais um pouco. Quase sempre espera
+
+E quase ninguém em volta sabe disso, porque para o time e para a família a empresa vai bem
+
+Eu converso com muito empresário e essa parte raramente vem na primeira frase. Ela aparece lá pelo meio, meio sem jeito
+
+Se é assim aí também, me conta: você tem um dia certo para receber, ou recebe quando dá?
+
+#nexa #empresario #pme #donodeempresa #fluxodecaixa
