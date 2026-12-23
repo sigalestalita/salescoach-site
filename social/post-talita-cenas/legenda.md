@@ -126,7 +126,7 @@ Qual tarefa você faz hoje que não deveria ser sua?
 
 # Legenda · Não prometo resolver o mundo com IA
 
-Não prometo resolver o mundo com IA
+Não prometo resolver o mundo com IA, mas começo pela sua empresa
 
 Tem muita promessa grande por aí, e eu entendo quem já cansou de ouvir
 
