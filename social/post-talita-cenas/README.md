@@ -5,12 +5,16 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só. Con
 | Tela | Foto | Frase |
 | --- | --- | --- |
 | `out/mesa.jpg` | Foto de referência inteira, com mesa, papéis e parede criados em volta | Eu começo pela planilha que só uma pessoa entende |
+| `out/bracos.jpg` | Mesma foto de partida, braços cruzados | Eu não vou te pedir pra trocar tudo o que você usa |
 
-## Regra: a pessoa não se mexe
+## Regra: o rosto não se mexe
 
 - A referência é sempre `ref/rosto.jpg` (pedido da Talita). A foto entra **inteira e intacta**: rosto, cabelo, ombros, mão e tatuagens. Só o que está fora dela é criado (mesa, objetos, sala, luz).
 - Como fazer: colocar a foto numa tela maior com o resto em cinza liso, pedir ao gerador para estender (outpainting), depois devolver os pixels originais da foto por cima, com borda suave.
 - **Reprovado:** rosto redesenhado pelo gerador (afina, suaviza, muda o formato) e cabeça da foto encaixada em corpo gerado (três tentativas, sempre parece deslocada).
-- Pose nova só com foto nova dela.
+- **Pose nova (funcionou em `bracos`):** partir sempre da cena da foto já ampliada (`mesa`, antes do texto) e pedir ao gerador para mudar **só os braços**, com cabeça, cabelo, pescoço, gola e parede travados. Assim a cabeça nunca sai do corpo. Depois alinhar o rosto com a referência (aqui bateu com correlação de 0,9) e devolver os pixels originais do rosto.
+- Vale para poses com o rosto nesse mesmo ângulo. Perfil, costas ou olhar para o lado pedem foto nova.
+- **Unhas sempre pretas** (pedido da Talita). Se o gerador não fizer, pintar na imagem.
+- Conferir qual mão aparece antes de escolher a tatuagem (de braços cruzados, a mão visível à esquerda da imagem é a esquerda dela). Os números se leem da base para a ponta do dedo; 1987 e 1954 ficam depois da junta do meio, 1983 e 1951 antes.
 - Tatuagens: `ref/mao-direita.jpg` e `ref/mao-esquerda.jpg` (números 1951 no mínimo, 1954 no anelar, 1983 no médio, 1987 no indicador).
 - Render: `node render.cjs [escala] [ids...]`. Legendas em `legenda.md`.

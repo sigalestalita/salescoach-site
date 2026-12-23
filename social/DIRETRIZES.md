@@ -50,5 +50,6 @@ peça ter profundidade não é a foto, é a **ordem das camadas**:
 ## Talita nas peças
 
 - Foto sempre em preto e branco, expressão séria.
-- Referência facial única: `post-talita-cenas/ref/rosto.jpg`. A foto entra inteira e intacta; só o cenário em volta é criado (`post-talita-cenas/README.md`).
+- Referência facial única: `post-talita-cenas/ref/rosto.jpg`. Rosto sempre com os pixels da foto; mudar só cenário ou braços (`post-talita-cenas/README.md`).
+- Unhas pretas.
 - Tatuagens das duas mãos conferidas pelas fotos da mesma pasta.
