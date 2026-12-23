@@ -4,11 +4,12 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 
 | Tela | Foto | Frase |
 | --- | --- | --- |
-| `out/rotina.jpg` | Mesma foto de partida, braços cruzados, recortada sobre parede cinza | Toda empresa tem um problema que virou rotina / eu resolvo com tecnologia e IA |
+| `out/rotina.jpg` | Mesma foto de partida, braços cruzados, refotografada em parede cinza | Toda empresa tem um problema que virou rotina / eu resolvo com tecnologia e IA |
 
 ## Visual
 
 - **O texto faz parte da cena** (a Talita reprovou título solto no canto e faixa por cima): a frase fica na parede, atrás dela, recebe a mesma luz da persiana, e a cabeça cruza a última linha.
+- **Nunca recortar a pessoa** (reprovado: contorno duro no cabelo). A cena é gerada já com a parede cinza, depois os pixels do rosto e da mão voltam da imagem anterior. A frase passa atrás do cabelo por `img/cabelo.png`, máscara tirada da própria luz da foto, e a cor das letras vem de `img/luz.jpg`.
 - Parede cinza neutra em degradê (sem esverdeado), P&B, grão, luz de persiana suave que se desfaz nas bordas. Pessoa menor e um pouco mais escura que o texto.
 - Lima só na frase manuscrita, pequena, ao lado do rosto, como fala dela. Sem faixa.
 
