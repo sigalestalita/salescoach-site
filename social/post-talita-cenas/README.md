@@ -23,16 +23,16 @@ Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com
 | `out/t-orcamento.jpg` | Mesma cena | Orçamento na mão chega depois do concorrente / aí já era |
 | `out/u-margem.jpg` | Mesma cena | Preço na mão come a margem do seu produto / e você só vê no fim do mês |
 | `out/v-sobrou.jpg` | Mesma cena | Vendeu bem e não sabe se sobrou / a planilha não conta |
-| `out/w-dia-cinco.jpg` | Mesma cena | Dia 5 é folha dia 20 é imposto e o seu dia? / dono fica por último |
-| `out/x-sua-mao.jpg` | Mesma cena | Tudo na empresa ainda passa pela sua mão / até quando? |
-| `out/y-domingo.jpg` | Mesma cena | Dono de empresa não tira a mão nem no domingo / a família já percebeu |
-| `out/z-so-o-dono.jpg` | Mesma cena | Tem conta que só o dono sabe que existe / e dorme com ela |
-| `out/aa-descansou.jpg` | Mesma cena | Qual foi a última vez que você descansou? / com celular não vale |
-| `out/ab-paga-todos.jpg` | Mesma cena | Você paga todos e fica com o que sobrou / quando sobra |
-| `out/ac-dorme-menos.jpg` | Mesma cena | Sua empresa cresceu e você dorme menos / não era pra ser assim |
-| `out/ad-liberdade.jpg` | Mesma cena | Você abriu a empresa pra ter liberdade / lembra disso? |
+| `out/w-dia-cinco.jpg` | Mesma cena | Dia 5 é folha dia 20 é imposto e o seu dia? / a ia avisa antes do aperto |
+| `out/x-sua-mao.jpg` | Mesma cena | Tudo na empresa ainda passa pela sua mão / a gente passa pra ia |
+| `out/y-domingo.jpg` | Mesma cena | Dono de empresa não tira a mão nem no domingo / a ia pega o domingo |
+| `out/z-so-o-dono.jpg` | Mesma cena | Tem conta que só o dono sabe que existe / agora a ia sabe também |
+| `out/aa-descansou.jpg` | Mesma cena | Qual foi a última vez que você descansou? / a ia não precisa |
+| `out/ab-paga-todos.jpg` | Mesma cena | Você paga todos e fica com o que sobrou / a ia mostra onde foi |
+| `out/ac-dorme-menos.jpg` | Mesma cena | Sua empresa cresceu e você dorme menos / a ia fica acordada por você |
+| `out/ad-liberdade.jpg` | Mesma cena | Você abriu a empresa pra ter liberdade / a tecnologia devolve |
 
-Tom pedido em 23/12: menos voltado a venda, mais conversa com o empresário e dono de PME. As opções W em diante seguem esse tom.
+Tom pedido em 23/12: menos voltado a venda, mais conversa com o empresário e dono de PME. As opções W em diante seguem esse tom. A dor do dono vai no título e a solução da NEXA (tecnologia e IA) vai sempre no manuscrito.
 
 ## Visual
 

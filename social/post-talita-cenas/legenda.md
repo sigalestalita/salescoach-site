@@ -86,6 +86,24 @@ E quase ninguém em volta sabe disso, porque para o time e para a família a emp
 
 Eu converso com muito empresário e essa parte raramente vem na primeira frase. Ela aparece lá pelo meio, meio sem jeito
 
-Se é assim aí também, me conta: você tem um dia certo para receber, ou recebe quando dá?
+Na NEXA a gente cria uma solução com IA que junta o que entra e o que sai, e mostra no começo do mês como ele deve terminar. Dá tempo de decidir com calma, e de colocar o seu dia no calendário também
+
+Me conta: você tem um dia certo para receber, ou recebe quando dá?
 
 #nexa #empresario #pme #donodeempresa #fluxodecaixa
+
+# Legenda · Sua empresa cresceu e você dorme menos
+
+Sua empresa cresceu e você dorme menos
+
+No começo cabia tudo na sua cabeça. Hoje tem mais cliente, mais gente, mais conta, e a cabeça continua sendo a mesma
+
+Aí você deita e lembra do pagamento que precisa conferir, da mensagem que ficou sem resposta, do relatório que só você sabe montar
+
+Isso não é falta de organização sua. A empresa cresceu e o jeito de trabalhar ficou do tamanho antigo
+
+É aí que a NEXA entra. A gente olha a sua rotina, separa o que se repete e cria a solução com tecnologia e IA, feita para o jeito que a sua empresa funciona. Ela confere, responde, organiza e só chama você quando a decisão é sua
+
+O que mais tira o seu sono hoje?
+
+#nexa #fabricadesolucoes #empresario #pme #inteligenciaartificial
