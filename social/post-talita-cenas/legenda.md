@@ -1,27 +1,31 @@
 # Legendas · Talita no front (novas cenas)
 
-## mesa · Eu começo pela planilha que só uma pessoa entende
-Quase toda empresa tem uma. Foi crescendo com o tempo, ganhou aba, fórmula e cor, e hoje só uma pessoa sabe mexer
+## mesa · Seu melhor vendedor tá preenchendo planilha
+Você contratou alguém que sabe vender
 
-Quando essa pessoa sai de férias, a operação vai junto
+Aí essa pessoa atualiza CRM, monta proposta na mão, copia pedido do WhatsApp e fecha relatório na sexta. O que sobra do dia é o tempo de vender
 
-Eu gosto de começar por ela porque é ali que tá o jeito real da empresa trabalhar: o que o CRM não faz, o que o ERP não mostra, o que alguém resolve na mão todo dia
+E no fim do mês a cobrança é por meta
 
-A partir disso a gente constrói na NEXA uma solução com tecnologia e IA que o time inteiro consegue usar
+Quando eu sento com um time comercial, a primeira coisa que eu olho é isso: quanto do dia vai pro cliente e quanto vai pra tarefa
 
-Na sua empresa, quem é a pessoa que entende a planilha?
+Na NEXA a gente constrói a solução que assume essa segunda parte, com integração e IA, em volta dos sistemas que a sua empresa já usa
 
-#nexa #fabricadesolucoes #gestao #inteligenciaartificial #automacao
+Se o seu melhor vendedor ganhasse duas horas por dia, o que mudava no seu mês?
 
-## bracos · Eu não vou te pedir pra trocar tudo o que você usa
-Você já tem um CRM, um ERP, umas planilhas e um WhatsApp que não para
+#nexa #fabricadesolucoes #vendas #inteligenciaartificial #automacao
 
-Trocar tudo de uma vez custa caro, para a operação e cansa o time
+## bracos · Antes de contratar mais gente, fala comigo
+O time tá sobrecarregado, então a saída parece óbvia: abrir mais uma vaga
 
-Eu prefiro olhar primeiro pro que já funciona e entender onde a informação se perde entre um sistema e outro. Às vezes falta uma integração, às vezes falta uma IA fazendo o que hoje alguém copia e cola
+Só que muitas vezes a pessoa nova entra pra fazer o mesmo que já tava travando. Copiar de um sistema pro outro, conferir, cobrar resposta, montar relatório
 
-Na NEXA a gente constrói a solução em volta do que a sua empresa já tem, e só troca o que realmente está atrapalhando
+A folha cresce e o gargalo continua no mesmo lugar
 
-O que você não trocaria de jeito nenhum aí na sua empresa?
+Antes de abrir a vaga, eu prefiro olhar a rotina com você e separar o que precisa de gente do que a tecnologia já dá conta. Na NEXA a gente constrói essa parte, com integração e IA, do jeito da sua operação
+
+Aí, se ainda precisar contratar, você contrata pra crescer
+
+Qual vaga você tá pensando em abrir agora?
 
 #nexa #fabricadesolucoes #gestao #inteligenciaartificial #automacao

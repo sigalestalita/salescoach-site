@@ -1,11 +1,17 @@
 # Talita no front · novas cenas
 
-Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só. Continuação de `../post-talita-escuro`.
+Posts em primeira pessoa com foto em P&B, expressão séria e uma frase só, com gancho de negócio (dinheiro, retrabalho, pedido perdido). Continuação de `../post-talita-escuro`.
 
 | Tela | Foto | Frase |
 | --- | --- | --- |
-| `out/mesa.jpg` | Foto de referência inteira, com mesa, papéis e parede criados em volta | Eu começo pela planilha que só uma pessoa entende |
-| `out/bracos.jpg` | Mesma foto de partida, braços cruzados | Eu não vou te pedir pra trocar tudo o que você usa |
+| `out/mesa.jpg` | Foto de referência inteira, com mesa, papéis e parede criados em volta | Seu melhor vendedor tá preenchendo planilha |
+| `out/bracos.jpg` | Mesma foto de partida, braços cruzados | Antes de contratar mais gente, fala comigo |
+
+## Visual
+
+- Identidade NEXA: preto puxado para a tinta (#10120e), texto osso, P&B contrastado, grão, e a palavra-chave em pincel sobre marca-texto lima.
+- **A frase é a protagonista** (pedido da Talita): degradê tinta por cima da foto, para a pessoa recuar e surgir do escuro.
+- Frase curta, em três linhas, que provoca o dono do negócio (venda parada, folha, retrabalho). Reprovadas por serem explicativas: "Você paga vários sistemas e ainda decide pela planilha" e "Quanto custa por mês o que o seu time copia e cola?".
 
 ## Regra: o rosto não se mexe
 
