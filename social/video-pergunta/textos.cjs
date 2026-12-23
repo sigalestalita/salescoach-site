@@ -3,15 +3,15 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
 const D = path.resolve(process.argv[2]), F = path.join(__dirname, '../serie-referencias-fabrica/fonts/'), L = 460;
 const logo = `<svg width="${L}" viewBox="2 6 797 139" fill="none" stroke="#10120e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg>`;
 const T = {
-  f1: 'Sua empresa não precisa<br>de mais um sistema.', f2: 'Precisa que<br>eles conversem.', f3: `<div>${logo}<span>FÁBRICA DE SOLUÇÕES</span></div>`,
-  r2: ['Comercial', 'CRM', 84, '#10120e'], r3: ['Financeiro', 'Planilha própria', 425, '#10120e'], r4: ['Operação', 'Grupo no<br>WhatsApp', 84, '#fff'], r6: ['Mês seguinte', 'Tudo conectado', 425, '#fff'],
+  f1: 'Sua empresa não precisa<br>de mais um sistema.', f2: 'Precisa de um<br>feito pra ela.', f3: `<div>${logo}<span>FÁBRICA DE SOLUÇÕES</span></div>`,
+  r2: ['Comercial', 'CRM', 84, '#10120e'], r3: ['Financeiro', 'Planilha própria', 425, '#10120e'], r4: ['Operação', 'Grupo no<br>WhatsApp', 84, '#fff'],
+  r5: ['', logo.replace('width="460"', 'width="330"'), 84, '#10120e'], r6: ['Comercial, financeiro e operação', 'Um sistema só', 250, '#10120e'], r7: ['Pedido do WhatsApp', 'A IA lança sozinha', 84, '#10120e'], r8: ['Mês seguinte', 'Mesma pergunta', 425, '#fff'],
 };
 // falas: um PNG por palavra dita, com a frase inteira já diagramada (as próximas palavras ficam invisíveis)
-const J = require('./plano.json'); let t0 = 0; const linha = []; let z = 0;
-for (const c of J.cortes) {
-  let fr = [], abre = []; const ts = (x) => t0 + x - (c.e || 0);
-  for (const w of c.fala || []) { if (w[1]) { fr.push(w); } else { fr.forEach((_, n) => linha.push([ts(fr[n][0]), `w${z}`, T[`w${z++}`] = { p: fr.map((x) => x[1]), n, cor: c.cor }])); linha.push([ts(w[0]), 'nada']); fr = []; } }
-  t0 += c.d;
+const J = require('./plano.json'); const linha = []; let z = 0; const t0 = J.cortes.reduce((s, c) => s + c.d, 0);
+for (const v of J.vozes) {
+  let fr = []; const ts = (x) => v.em + x / v.t;
+  for (const w of v.p) { if (w[1]) fr.push(w); else { fr.forEach((_, n) => linha.push([ts(fr[n][0]), `w${z}`, T[`w${z++}`] = { p: fr.map((x) => x[1]), n }])); linha.push([ts(w[0]), 'nada']); fr = []; } }
 }
 T.nada = { p: [], n: 0 }; fs.mkdirSync(path.resolve(process.argv[2]), { recursive: true });
 let l = "ffconcat version 1.0\nfile nada.png\nduration " + linha[0][0].toFixed(3) + "\n";
