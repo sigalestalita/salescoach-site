@@ -5,7 +5,7 @@ from scipy.ndimage import gaussian_filter
 import tipo as F
 Q, TX, som, sai = sys.argv[1:5]; T = json.load(open('textos.json')); I = [np.asarray(Image.open(f'{TX}/{i}.png').convert('RGBA'), 'f') / 255 for i in range(len(T))]; r = np.random.default_rng(3); G = []
 for _ in range(8): x = gaussian_filter(r.normal(0, 1, (1920, 1080)), .7); G.append((x / x.std() * 1.7).astype('f')[..., None])
-PL = [(0, 72, 1., 1.10), (72, 132, 1.07, 1.), (132, 192, 1., 1.07), (192, 240, 1.0, 1.06), (426, 444, 1., 1.02), (444, 504, 1.05, 1.), (504, 648, 1., 1.)]
+PL = [(0, 72, 1., 1.04), (72, 132, 1.04, 1.), (132, 192, 1., 1.04), (192, 240, 1.0, 1.04), (426, 444, 1., 1.02), (444, 504, 1.03, 1.), (504, 648, 1., 1.)]
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '24', '-i', '-', '-i', som, '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '18M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', '-t', '27', sai], stdin=subprocess.PIPE); c = (None, None)
 for f in range(F.FIM):
     k = F.chave(f)
