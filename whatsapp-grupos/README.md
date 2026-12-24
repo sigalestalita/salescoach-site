@@ -8,4 +8,4 @@ Evolution API numa VPS, com o número atual da NEXA. Nada é enviado, marcado co
 - O registro da Evolution fica desligado porque ela imprime todas as mensagens.
 - Arquivo acima de 15 MB chega só como aviso.
 
-Testado localmente em 24/12/2026: instalação, filtro, criação do QR code (sem ler) e tabelas. Falta testar: leitura real dos grupos com o número em coexistência com o Compass.
+Tabelas, bucket privado e função `wpp-grupos` publicados e testados no Supabase em 24/12/2026. Instalação, filtro e criação do QR code testados localmente. Falta: gravar o código da VPS em `wpp_config` e testar a leitura real dos grupos com o número em coexistência com o Compass.
