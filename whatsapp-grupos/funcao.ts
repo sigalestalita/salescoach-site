@@ -59,5 +59,18 @@ Deno.serve(async (req) => {
     }, { onConflict: "grupo_id,id", ignoreDuplicates: true });
     return error ? resp(500) : resp(200, { guardada: true });
   }
+  // Avisos para a pessoa responsável: a VPS busca aqui e envia só para o número fixado nela
+  if (j.acao === "avisos") {
+    const parado = new Date(Date.now() - 5 * 60e3).toISOString();
+    const { data } = await db.from("wpp_avisos").select("id, texto, tentativas").lt("tentativas", 3)
+      .or(`situacao.eq.pendente,and(situacao.eq.enviando,atualizado_em.lt.${parado})`).order("id").limit(3);
+    for (const a of data ?? []) await db.from("wpp_avisos").update({ situacao: "enviando", tentativas: a.tentativas + 1, atualizado_em: new Date().toISOString() }).eq("id", a.id);
+    return resp(200, { avisos: (data ?? []).map((a) => ({ id: a.id, texto: a.texto })) });
+  }
+  if (j.acao === "aviso_resultado" && Number.isInteger(j.id)) {
+    const { data: a } = await db.from("wpp_avisos").select("tentativas").eq("id", j.id).maybeSingle();
+    if (a) await db.from("wpp_avisos").update({ situacao: j.ok === true ? "enviado" : a.tentativas >= 3 ? "falhou" : "pendente", atualizado_em: new Date().toISOString() }).eq("id", j.id);
+    return resp(200);
+  }
   return resp(400);
 });

@@ -46,3 +46,15 @@ create table public.wpp_leituras (
 alter table public.wpp_leituras enable row level security;
 revoke all on public.wpp_leituras from anon, authenticated;
 alter table public.wpp_mensagens add column conteudo text; -- transcrição do áudio ou resumo do arquivo
+
+-- Avisos para a pessoa responsável, enviados pela VPS ao número fixado nela (nexa-wpp avisar)
+create table public.wpp_avisos (
+  id bigint generated always as identity primary key,
+  texto text not null check (length(texto) between 1 and 3000),
+  situacao text not null default 'pendente' check (situacao in ('pendente','enviando','enviado','falhou')),
+  tentativas int not null default 0,
+  criado_em timestamptz not null default now(),
+  atualizado_em timestamptz not null default now()
+);
+alter table public.wpp_avisos enable row level security;
+revoke all on public.wpp_avisos from anon, authenticated;

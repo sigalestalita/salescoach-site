@@ -24,9 +24,9 @@ cat > filtro.js <<'E'
 // Recebe os avisos da Evolution dentro do servidor e só deixa sair mensagem de GRUPO.
 // Conversa particular é descartada aqui, sem gravar nem registrar nada.
 const http = require('http');
-const { DESTINO, TOKEN_ENVIO } = process.env;
+const { DESTINO, TOKEN_ENVIO, CHAVE_API, AVISO_NUMERO = '', EVOLUTION = 'http://api:8080' } = process.env;
 const LIMITE = 15 * 1024 * 1024; // arquivo maior que isso segue só como aviso, sem o conteúdo
-const cont = { grupo: 0, descartadas: 0, falhas: 0, ultimo: null };
+const cont = { grupo: 0, descartadas: 0, falhas: 0, ultimo: null, avisos: 0 };
 const TIPOS = { conversation: 'texto', extendedTextMessage: 'texto', imageMessage: 'imagem', videoMessage: 'video', ptvMessage: 'video', audioMessage: 'audio',
   documentMessage: 'documento', stickerMessage: 'figurinha', locationMessage: 'local', contactMessage: 'contato', contactsArrayMessage: 'contato', pollCreationMessageV3: 'enquete', pollCreationMessage: 'enquete' };
 function abre(m = {}) { for (const k of ['ephemeralMessage', 'viewOnceMessage', 'viewOnceMessageV2', 'documentWithCaptionMessage', 'editedMessage']) if (m[k]?.message) return { base64: m.base64, ...abre(m[k].message) }; return m; }
@@ -39,6 +39,23 @@ function monta(d) {
     responde_a: ctx.stanzaId || null, enviada_em: Number(d.messageTimestamp?.low ?? d.messageTimestamp) || null, arquivo_grande: grande, base64: grande ? null : b64 };
 }
 const envia = (corpo) => fetch(DESTINO, { method: 'POST', headers: { 'content-type': 'application/json', 'x-nexa-token': TOKEN_ENVIO }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(50000) });
+// Avisos: única coisa que este número envia, e só para AVISO_NUMERO (definido aqui na VPS, com: nexa-wpp avisar <numero>).
+const PORHORA = 10; let horas = [];
+async function manda(texto) {
+  horas = horas.filter((h) => h > Date.now() - 3600e3); if (horas.length >= PORHORA) throw new Error('limite por hora');
+  const r = await fetch(`${EVOLUTION}/message/sendText/nexa`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: CHAVE_API }, body: JSON.stringify({ number: AVISO_NUMERO, text: String(texto).slice(0, 3000) }), signal: AbortSignal.timeout(40000) });
+  await r.text(); if (!r.ok) throw new Error('evolution ' + r.status); horas.push(Date.now()); cont.avisos++;
+}
+async function avisos() {
+  try {
+    const s = await envia({ acao: 'avisos' }); if (!s.ok) return;
+    for (const a of (await s.json()).avisos || []) {
+      let ok = true; try { await manda(a.texto); } catch (e) { ok = false; console.log('aviso não enviado:', e.message); }
+      await envia({ acao: 'aviso_resultado', id: a.id, ok });
+    }
+  } catch (e) { console.log('avisos:', e.name); }
+}
+if (/^\d{12,13}$/.test(AVISO_NUMERO)) (async () => { for (;;) { await avisos(); await new Promise((k) => setTimeout(k, Number(process.env.INTERVALO) || 60000)); } })();
 http.createServer((q, r) => {
   const fim = (s, o = {}) => { r.writeHead(s, { 'content-type': 'application/json' }); r.end(JSON.stringify(o)); };
   if (q.method === 'GET') return fim(200, cont);
@@ -97,7 +114,7 @@ services:
     user: node
     command: node /app/filtro.js
     volumes: ["./filtro.js:/app/filtro.js:ro"]
-    environment: { DESTINO: "${DESTINO}", TOKEN_ENVIO: "${TOKEN_ENVIO}" }
+    environment: { DESTINO: "${DESTINO}", TOKEN_ENVIO: "${TOKEN_ENVIO}", CHAVE_API: "${CHAVE_API}", AVISO_NUMERO: "${AVISO_NUMERO:-}" }
     ports: ["127.0.0.1:18081:3000"]
     logging: { driver: json-file, options: { max-size: 1m, max-file: "2" } }
   banco:
@@ -132,17 +149,20 @@ case "${1:-ajuda}" in
     [ "$(estado)" = open ] || { echo "Ainda não está conectado."; exit 1; }
     api -m 180 "$A/group/fetchAllGroups/$N?getParticipants=false" > /tmp/.g; jq -e 'type=="array"' /tmp/.g >/dev/null || { rm -f /tmp/.g; echo "O WhatsApp não devolveu os grupos. Tente de novo em alguns minutos."; exit 1; }
     jq -r '.[]|"- \(.subject) (\(.size) pessoas)"' /tmp/.g; curl -sS -m 60 -H 'content-type: application/json' "$F/grupos" -d @/tmp/.g | jq -r 'if .ok then "Lista enviada para a NEXA." else "Não consegui enviar a lista (erro \(.erro))." end'; rm -f /tmp/.g;;
-  status) echo "WhatsApp: $(estado)"; curl -sS -m 5 "$F" | jq -r '"Mensagens de grupo enviadas: \(.grupo)\nDescartadas aqui (particulares e avisos): \(.descartadas)\nFalhas de envio: \(.falhas)\nÚltima: \(.ultimo // "nenhuma")"';;
+  status) echo "WhatsApp: $(estado)"; curl -sS -m 5 "$F" | jq -r '"Mensagens de grupo enviadas: \(.grupo)\nDescartadas aqui (particulares e avisos): \(.descartadas)\nFalhas de envio: \(.falhas)\nÚltima: \(.ultimo // "nenhuma")\nAvisos enviados para você: \(.avisos // 0)"'; echo "Número dos avisos: ${AVISO_NUMERO:-não definido}";;
+  avisar)
+    n="${2:-}"; n="${n//[^0-9]/}"; [[ "$n" =~ ^55[0-9]{10,11}$ ]] || { echo "Uso: nexa-wpp avisar 55DDDNUMERO"; exit 1; }
+    sed -i '/^AVISO_NUMERO=/d' .env; echo "AVISO_NUMERO=$n" >> .env; docker compose up -d filtro 2>&1 | tail -1; echo "Pronto: a NEXA só envia avisos para $n.";;
   codigo) printf '%s' "$TOKEN_ENVIO" | sha256sum | cut -d' ' -f1;;
   desconectar) api -X DELETE "$A/instance/logout/$N" >/dev/null || true; echo "Desconectado. O número volta ao que era antes.";;
-  *) echo "Uso: nexa-wpp conectar | grupos | status | codigo | desconectar";;
+  *) echo "Uso: nexa-wpp conectar | grupos | status | avisar <numero> | codigo | desconectar";;
 esac
 E
 chmod 755 /usr/local/bin/nexa-wpp
 echo "3/4 Baixando e ligando (pode levar alguns minutos)"
 docker compose up -d --quiet-pull 2>&1 | tail -3
+docker compose restart filtro >/dev/null 2>&1
 echo "4/4 Conferindo"
 for i in $(seq 1 60); do curl -fsS -m 3 http://127.0.0.1:18080/ >/dev/null 2>&1 && ok=1 && break; sleep 3; done
 [ "${ok:-}" = 1 ] || { echo "A Evolution não respondeu. Me mande esta mensagem."; exit 1; }
-echo; echo "Tudo instalado. NÃO conecte o WhatsApp ainda."
-echo "Mande este código para o Claude (não é senha, pode mandar):"; echo; echo "   $(nexa-wpp codigo)"; echo
+echo; echo "Tudo instalado."; nexa-wpp status | head -1; echo "Código deste servidor (não é senha): $(nexa-wpp codigo)"
