@@ -9,3 +9,7 @@ Evolution API numa VPS, com o número atual da NEXA. Nada é enviado, marcado co
 - Arquivo acima de 15 MB chega só como aviso.
 
 Tabelas, bucket privado e função `wpp-grupos` publicados e testados no Supabase em 24/12/2026. Instalação, filtro e criação do QR code testados localmente. Falta: gravar o código da VPS em `wpp_config` e testar a leitura real dos grupos com o número em coexistência com o Compass.
+
+## Ler fotos, áudios e arquivos
+
+`python3 ler.py preparar <caminho em wpp_mensagens.arquivo>` mostra um SQL para rodar no banco; depois `python3 ler.py abrir` baixa e lê: áudio e vídeo transcritos localmente (faster-whisper), PDF, Word, Excel e PowerPoint em texto, fotos para olhar. No fim, `python3 ler.py limpar`. Cada chave vale para um arquivo, uma vez, por 15 minutos. A leitura fica gravada em `wpp_mensagens.conteudo`.

@@ -36,3 +36,13 @@ alter table public.wpp_grupos enable row level security;
 alter table public.wpp_mensagens enable row level security;
 revoke all on public.wpp_config, public.wpp_grupos, public.wpp_mensagens from anon, authenticated;
 insert into storage.buckets (id, name, public, file_size_limit) values ('wpp-arquivos', 'wpp-arquivos', false, 20971520) on conflict (id) do nothing;
+
+-- Chave de leitura: vale para um arquivo, uma vez, por pouco tempo. Só o SHA-256 fica no banco.
+create table public.wpp_leituras (
+  token_hash text primary key,
+  arquivo text not null,
+  expira_em timestamptz not null default now() + interval '15 minutes'
+);
+alter table public.wpp_leituras enable row level security;
+revoke all on public.wpp_leituras from anon, authenticated;
+alter table public.wpp_mensagens add column conteudo text; -- transcrição do áudio ou resumo do arquivo

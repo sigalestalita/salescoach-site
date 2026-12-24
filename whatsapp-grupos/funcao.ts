@@ -14,7 +14,19 @@ async function autorizado(req: Request) {
   return !!data && data.token_hash === (await hash(t));
 }
 
+// Leitura de um arquivo com chave de uso único (criada no banco, em wpp_leituras)
+async function ler(req: Request) {
+  const t = req.headers.get("x-nexa-leitura") ?? "";
+  if (!/^[0-9a-f]{64}$/.test(t)) return resp(401);
+  const { data: l } = await db.from("wpp_leituras").delete().eq("token_hash", await hash(t)).gt("expira_em", new Date().toISOString()).select("arquivo").maybeSingle();
+  if (!l) return resp(401);
+  const { data, error } = await db.storage.from("wpp-arquivos").download(l.arquivo);
+  if (error || !data) return resp(404);
+  return new Response(data, { headers: { "content-type": "application/octet-stream", "content-disposition": "attachment", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
+}
+
 Deno.serve(async (req) => {
+  if (req.method === "GET") return await ler(req);
   if (req.method !== "POST") return resp(405);
   if (!(await autorizado(req))) return resp(401);
   let j; try { j = await req.json(); } catch { return resp(400); }
