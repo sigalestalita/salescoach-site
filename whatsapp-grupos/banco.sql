@@ -67,3 +67,6 @@ alter table public.wpp_avisos
   add column resposta_final text,
   add column respondida_em timestamptz,
   add constraint wpp_avisos_resposta_grupo check (resposta is null or grupo_id is not null);
+
+-- Base do projeto do cliente, consultada antes de sugerir respostas (o conteúdo fica só no banco)
+alter table public.wpp_grupos add column contexto text, add column contexto_em timestamptz;
