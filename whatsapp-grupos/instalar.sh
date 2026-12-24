@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+# NEXA · leitor dos grupos de clientes no WhatsApp (Evolution API, só leitura)
+# Rodar na VPS, como root:  bash instalar.sh     (pode rodar de novo: mantém as chaves e a conexão)
+set -euo pipefail
+DESTINO="${NEXA_DESTINO:-https://atzwinvlemkyttkrdumn.supabase.co/functions/v1/wpp-grupos}"
+DIR=/opt/nexa-wpp
+[ "$(id -u)" = 0 ] || { echo "Rode como root: sudo bash instalar.sh"; exit 1; }
+echo "1/4 Preparando o servidor"
+falta=""; for c in curl jq qrencode openssl; do command -v $c >/dev/null || falta="$falta $c"; done
+[ -z "$falta" ] || { apt-get update -qq; DEBIAN_FRONTEND=noninteractive apt-get install -y -qq $falta >/dev/null; }
+command -v docker >/dev/null || curl -fsSL https://get.docker.com | sh >/dev/null
+docker compose version >/dev/null
+mkdir -p "$DIR"; chmod 700 "$DIR"; cd "$DIR"; umask 077
+echo "2/4 Criando chaves (ficam só neste servidor)"
+if [ ! -f .env ]; then
+  cat > .env <<E
+CHAVE_API=$(openssl rand -hex 24)
+SENHA_BANCO=$(openssl rand -hex 24)
+TOKEN_ENVIO=$(openssl rand -hex 32)
+E
+fi
+sed -i '/^DESTINO=/d' .env; echo "DESTINO=$DESTINO" >> .env
+cat > filtro.js <<'E'
+// Recebe os avisos da Evolution dentro do servidor e só deixa sair mensagem de GRUPO.
+// Conversa particular é descartada aqui, sem gravar nem registrar nada.
+const http = require('http');
+const { DESTINO, TOKEN_ENVIO } = process.env;
+const LIMITE = 15 * 1024 * 1024; // arquivo maior que isso segue só como aviso, sem o conteúdo
+const cont = { grupo: 0, descartadas: 0, falhas: 0, ultimo: null };
+const TIPOS = { conversation: 'texto', extendedTextMessage: 'texto', imageMessage: 'imagem', videoMessage: 'video', ptvMessage: 'video', audioMessage: 'audio',
+  documentMessage: 'documento', stickerMessage: 'figurinha', locationMessage: 'local', contactMessage: 'contato', contactsArrayMessage: 'contato', pollCreationMessageV3: 'enquete', pollCreationMessage: 'enquete' };
+function abre(m = {}) { for (const k of ['ephemeralMessage', 'viewOnceMessage', 'viewOnceMessageV2', 'documentWithCaptionMessage', 'editedMessage']) if (m[k]?.message) return { base64: m.base64, ...abre(m[k].message) }; return m; }
+function monta(d) {
+  const m = abre(d.message), k = Object.keys(TIPOS).find((t) => m[t]); if (!k) return null;
+  const c = typeof m[k] === 'string' ? { text: m[k] } : m[k], ctx = c.contextInfo || d.contextInfo || {};
+  const b64 = d.message?.base64 || m.base64 || null, grande = !!b64 && b64.length * 0.75 > LIMITE;
+  return { id: d.key.id, grupo: d.key.remoteJid, autor: d.key.participantAlt || d.key.participant || null, autor_nome: d.pushName || null, do_time: !!d.key.fromMe,
+    tipo: TIPOS[k], texto: c.text || c.caption || c.name || c.displayName || null, mime: c.mimetype || null, arquivo_nome: c.fileName || null,
+    responde_a: ctx.stanzaId || null, enviada_em: Number(d.messageTimestamp?.low ?? d.messageTimestamp) || null, arquivo_grande: grande, base64: grande ? null : b64 };
+}
+const envia = (corpo) => fetch(DESTINO, { method: 'POST', headers: { 'content-type': 'application/json', 'x-nexa-token': TOKEN_ENVIO }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(50000) });
+http.createServer((q, r) => {
+  const fim = (s, o = {}) => { r.writeHead(s, { 'content-type': 'application/json' }); r.end(JSON.stringify(o)); };
+  if (q.method === 'GET') return fim(200, cont);
+  const p = []; q.on('data', (x) => p.push(x)); q.on('error', () => fim(400)); q.on('end', async () => {
+    let j; try { j = JSON.parse(Buffer.concat(p).toString()); } catch { return fim(400); }
+    try {
+      let corpo;
+      if (q.url === '/grupos') corpo = { acao: 'grupos', grupos: j.map((g) => ({ id: g.id, nome: g.subject, pessoas: g.size })) };
+      else {
+        const d = j.data, grupo = j.event === 'messages.upsert' && d?.key?.remoteJid?.endsWith('@g.us'), msg = grupo && monta(d);
+        if (!msg) { cont.descartadas++; return fim(200); }
+        corpo = { acao: 'mensagem', mensagem: msg };
+      }
+      const s = await envia(corpo), t = await s.text();
+      if (s.ok) { if (corpo.acao === 'mensagem') { cont.grupo++; cont.ultimo = new Date().toISOString(); } return fim(200, { ok: true }); }
+      cont.falhas++; if (q.url === '/grupos') return fim(502, { erro: s.status, detalhe: t.slice(0, 200) }); fim(s.status === 401 ? 401 : 503);
+    } catch (e) { cont.falhas++; fim(503, { erro: e.name }); }
+  });
+}).listen(3000);
+E
+cat > docker-compose.yml <<'E'
+name: nexa-wpp
+services:
+  api:
+    image: evoapicloud/evolution-api:v2.3.8
+    restart: always
+    depends_on: { banco: { condition: service_healthy }, filtro: { condition: service_started } }
+    ports: ["127.0.0.1:18080:8080"]   # só acessível de dentro do servidor
+    volumes: [instancias:/evolution/instances]
+    logging: { driver: none }          # a Evolution imprime todas as mensagens: nada fica registrado
+    environment:
+      SERVER_URL: http://localhost:8080
+      TELEMETRY_ENABLED: "false"
+      LOG_LEVEL: ERROR
+      DEL_INSTANCE: "false"
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://evolution:${SENHA_BANCO}@banco:5432/evolution?schema=evolution_api
+      DATABASE_CONNECTION_CLIENT_NAME: nexa
+      DATABASE_SAVE_DATA_INSTANCE: "true"
+      DATABASE_SAVE_DATA_NEW_MESSAGE: "false"
+      DATABASE_SAVE_MESSAGE_UPDATE: "false"
+      DATABASE_SAVE_DATA_CONTACTS: "false"
+      DATABASE_SAVE_DATA_CHATS: "false"
+      DATABASE_SAVE_DATA_LABELS: "false"
+      DATABASE_SAVE_DATA_HISTORIC: "false"
+      DATABASE_SAVE_IS_ON_WHATSAPP: "false"
+      CACHE_REDIS_ENABLED: "false"
+      CACHE_LOCAL_ENABLED: "true"
+      CONFIG_SESSION_PHONE_CLIENT: NEXA grupos
+      CONFIG_SESSION_PHONE_NAME: Chrome
+      AUTHENTICATION_API_KEY: ${CHAVE_API}
+      AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES: "false"
+  filtro:
+    image: node:22-alpine
+    restart: always
+    user: node
+    command: node /app/filtro.js
+    volumes: ["./filtro.js:/app/filtro.js:ro"]
+    environment: { DESTINO: "${DESTINO}", TOKEN_ENVIO: "${TOKEN_ENVIO}" }
+    ports: ["127.0.0.1:18081:3000"]
+    logging: { driver: json-file, options: { max-size: 1m, max-file: "2" } }
+  banco:
+    image: postgres:15-alpine
+    restart: always
+    environment: { POSTGRES_DB: evolution, POSTGRES_USER: evolution, POSTGRES_PASSWORD: "${SENHA_BANCO}" }
+    volumes: [banco:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U evolution"], interval: 5s, timeout: 3s, retries: 20 }
+    logging: { driver: json-file, options: { max-size: 1m, max-file: "2" } }
+volumes: { instancias: {}, banco: {} }
+E
+chmod 644 filtro.js
+cat > /usr/local/bin/nexa-wpp <<'E'
+#!/usr/bin/env bash
+set -euo pipefail
+cd /opt/nexa-wpp; . ./.env; A=http://127.0.0.1:18080; F=http://127.0.0.1:18081; N=nexa
+api() { curl -sS -m 60 -H "apikey: $CHAVE_API" -H 'content-type: application/json' "$@"; }
+estado() { api "$A/instance/connectionState/$N" | jq -r '.instance.state // "sem conexão"' 2>/dev/null || echo "fora do ar"; }
+case "${1:-ajuda}" in
+  conectar)
+    [ "$(estado)" = open ] && { echo "Já está conectado."; exit 0; }
+    if [ "$(api "$A/instance/fetchInstances" | jq "[.[]?|select(.name==\"$N\")]|length")" = 0 ]; then
+      jq -n --arg n $N '{instanceName:$n,integration:"WHATSAPP-BAILEYS",qrcode:false,rejectCall:false,groupsIgnore:false,alwaysOnline:false,readMessages:false,readStatus:false,syncFullHistory:false,
+        webhook:{enabled:true,url:"http://filtro:3000/",byEvents:false,base64:true,events:["MESSAGES_UPSERT"]}}' | api -X POST "$A/instance/create" -d @- | jq -e '.instance.instanceName' >/dev/null || { echo "Não consegui criar a conexão."; exit 1; }
+    fi
+    echo "No celular: WhatsApp Business > Aparelhos conectados > Conectar aparelho"
+    for i in $(seq 1 8); do
+      c=$(api "$A/instance/connect/$N" | jq -r '.code // empty'); [ -n "$c" ] && { echo; qrencode -t ANSIUTF8 -m 2 "$c"; echo "Código $i de 8 (troca sozinho a cada 20 segundos)"; }
+      for s in $(seq 1 10); do sleep 2; [ "$(estado)" = open ] && { echo; echo "Conectado. Agora rode: nexa-wpp grupos"; exit 0; }; done
+    done; echo "O tempo acabou. Rode de novo: nexa-wpp conectar";;
+  grupos)
+    [ "$(estado)" = open ] || { echo "Ainda não está conectado."; exit 1; }
+    api -m 180 "$A/group/fetchAllGroups/$N?getParticipants=false" > /tmp/.g; jq -e 'type=="array"' /tmp/.g >/dev/null || { rm -f /tmp/.g; echo "O WhatsApp não devolveu os grupos. Tente de novo em alguns minutos."; exit 1; }
+    jq -r '.[]|"- \(.subject) (\(.size) pessoas)"' /tmp/.g; curl -sS -m 60 -H 'content-type: application/json' "$F/grupos" -d @/tmp/.g | jq -r 'if .ok then "Lista enviada para a NEXA." else "Não consegui enviar a lista (erro \(.erro))." end'; rm -f /tmp/.g;;
+  status) echo "WhatsApp: $(estado)"; curl -sS -m 5 "$F" | jq -r '"Mensagens de grupo enviadas: \(.grupo)\nDescartadas aqui (particulares e avisos): \(.descartadas)\nFalhas de envio: \(.falhas)\nÚltima: \(.ultimo // "nenhuma")"';;
+  codigo) printf '%s' "$TOKEN_ENVIO" | sha256sum | cut -d' ' -f1;;
+  desconectar) api -X DELETE "$A/instance/logout/$N" >/dev/null || true; echo "Desconectado. O número volta ao que era antes.";;
+  *) echo "Uso: nexa-wpp conectar | grupos | status | codigo | desconectar";;
+esac
+E
+chmod 755 /usr/local/bin/nexa-wpp
+echo "3/4 Baixando e ligando (pode levar alguns minutos)"
+docker compose up -d --quiet-pull 2>&1 | tail -3
+echo "4/4 Conferindo"
+for i in $(seq 1 60); do curl -fsS -m 3 http://127.0.0.1:18080/ >/dev/null 2>&1 && ok=1 && break; sleep 3; done
+[ "${ok:-}" = 1 ] || { echo "A Evolution não respondeu. Me mande esta mensagem."; exit 1; }
+echo; echo "Tudo instalado. NÃO conecte o WhatsApp ainda."
+echo "Mande este código para o Claude (não é senha, pode mandar):"; echo; echo "   $(nexa-wpp codigo)"; echo

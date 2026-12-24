@@ -1,0 +1,51 @@
+// wpp-grupos: recebe da VPS a lista de grupos e as mensagens. Guarda só os grupos liberados.
+import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+
+const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+const resp = (s: number, o: unknown = {}) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
+const corta = (v: unknown, n: number) => (typeof v === "string" && v ? v.slice(0, n) : null);
+const hash = async (t: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+const GRUPO = /^[0-9-]{5,40}@g\.us$/;
+
+async function autorizado(req: Request) {
+  const t = req.headers.get("x-nexa-token") ?? "";
+  if (t.length !== 64) return false;
+  const { data } = await db.from("wpp_config").select("token_hash").maybeSingle();
+  return !!data && data.token_hash === (await hash(t));
+}
+
+Deno.serve(async (req) => {
+  if (req.method !== "POST") return resp(405);
+  if (!(await autorizado(req))) return resp(401);
+  let j; try { j = await req.json(); } catch { return resp(400); }
+
+  if (j.acao === "grupos" && Array.isArray(j.grupos)) {
+    const linhas = j.grupos.filter((g: any) => GRUPO.test(g?.id)).slice(0, 2000)
+      .map((g: any) => ({ id: g.id, nome: corta(g.nome, 200), pessoas: Number.isInteger(g.pessoas) ? g.pessoas : null, visto_em: new Date().toISOString() }));
+    if (linhas.length) { const { error } = await db.from("wpp_grupos").upsert(linhas); if (error) return resp(500); } // não mexe em "ativo"
+    return resp(200, { grupos: linhas.length });
+  }
+
+  if (j.acao === "mensagem" && j.mensagem) {
+    const m = j.mensagem;
+    if (!GRUPO.test(m.grupo) || !corta(m.id, 120)) return resp(400);
+    const { data: g, error: eg } = await db.from("wpp_grupos").select("ativo").eq("id", m.grupo).maybeSingle();
+    if (eg) return resp(500);
+    if (!g?.ativo) return resp(200, { guardada: false });
+    let arquivo: string | null = null;
+    if (typeof m.base64 === "string" && m.base64) {
+      const bytes = Uint8Array.from(atob(m.base64), (c) => c.charCodeAt(0));
+      const ext = (/\.([a-z0-9]{1,8})$/i.exec(m.arquivo_nome ?? "")?.[1] ?? String(m.mime ?? "").split(";")[0].split("/")[1] ?? "bin").replace(/[^a-z0-9]/gi, "").slice(0, 8) || "bin";
+      arquivo = `${m.grupo.replace(/[^0-9-]/g, "")}/${String(m.id).replace(/[^\w-]/g, "")}.${ext.toLowerCase()}`;
+      const { error } = await db.storage.from("wpp-arquivos").upload(arquivo, bytes, { contentType: String(m.mime ?? "application/octet-stream").split(";")[0], upsert: true });
+      if (error) return resp(500);
+    }
+    const { error } = await db.from("wpp_mensagens").upsert({
+      id: String(m.id).slice(0, 120), grupo_id: m.grupo, autor: corta(m.autor, 80), autor_nome: corta(m.autor_nome, 120), do_time: m.do_time === true,
+      tipo: corta(m.tipo, 20) ?? "outro", texto: corta(m.texto, 20000), arquivo, arquivo_nome: corta(m.arquivo_nome, 200), mime: corta(m.mime, 100),
+      arquivo_grande: m.arquivo_grande === true, responde_a: corta(m.responde_a, 120), enviada_em: new Date((Number(m.enviada_em) || Date.now() / 1000) * 1000).toISOString(),
+    }, { onConflict: "grupo_id,id", ignoreDuplicates: true });
+    return error ? resp(500) : resp(200, { guardada: true });
+  }
+  return resp(400);
+});
