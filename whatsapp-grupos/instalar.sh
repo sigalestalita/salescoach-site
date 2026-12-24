@@ -165,4 +165,4 @@ docker compose restart filtro >/dev/null 2>&1
 echo "4/4 Conferindo"
 for i in $(seq 1 60); do curl -fsS -m 3 http://127.0.0.1:18080/ >/dev/null 2>&1 && ok=1 && break; sleep 3; done
 [ "${ok:-}" = 1 ] || { echo "A Evolution não respondeu. Me mande esta mensagem."; exit 1; }
-echo; echo "Tudo instalado."; nexa-wpp status | head -1; echo "Código deste servidor (não é senha): $(nexa-wpp codigo)"
+echo; echo "Tudo instalado."; nexa-wpp status | sed -n 1p; echo "Código deste servidor (não é senha): $(nexa-wpp codigo)"
