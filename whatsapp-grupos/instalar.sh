@@ -39,12 +39,35 @@ function monta(d) {
     responde_a: ctx.stanzaId || null, enviada_em: Number(d.messageTimestamp?.low ?? d.messageTimestamp) || null, arquivo_grande: grande, base64: grande ? null : b64 };
 }
 const envia = (corpo) => fetch(DESTINO, { method: 'POST', headers: { 'content-type': 'application/json', 'x-nexa-token': TOKEN_ENVIO }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(50000) });
-// Avisos: única coisa que este número envia, e só para AVISO_NUMERO (definido aqui na VPS, com: nexa-wpp avisar <numero>).
-const PORHORA = 10; let horas = [];
-async function manda(texto) {
-  horas = horas.filter((h) => h > Date.now() - 3600e3); if (horas.length >= PORHORA) throw new Error('limite por hora');
-  const r = await fetch(`${EVOLUTION}/message/sendText/nexa`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: CHAVE_API }, body: JSON.stringify({ number: AVISO_NUMERO, text: String(texto).slice(0, 3000) }), signal: AbortSignal.timeout(40000) });
-  await r.text(); if (!r.ok) throw new Error('evolution ' + r.status); horas.push(Date.now()); cont.avisos++;
+// O que este número envia: avisos para AVISO_NUMERO (definido aqui na VPS, com: nexa-wpp avisar <numero>)
+// e, no grupo, só a resposta que AVISO_NUMERO aprovar respondendo ao aviso (OK, TROCA ou NÃO).
+const LIM = { aviso: 10, conversa: 20, grupo: 20 }, horas = { aviso: [], conversa: [], grupo: [] };
+async function manda(texto, tipo = 'aviso', para = AVISO_NUMERO) {
+  horas[tipo] = horas[tipo].filter((h) => h > Date.now() - 3600e3); if (horas[tipo].length >= LIM[tipo]) throw new Error('limite por hora');
+  const r = await fetch(`${EVOLUTION}/message/sendText/nexa`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: CHAVE_API }, body: JSON.stringify({ number: para, text: String(texto).slice(0, 3000) }), signal: AbortSignal.timeout(40000) });
+  const t = await r.text(); if (!r.ok) throw new Error('evolution ' + r.status); horas[tipo].push(Date.now()); if (tipo === 'aviso') cont.avisos++;
+  try { return JSON.parse(t).key?.id || null; } catch { return null; }
+}
+// 55 + DDD + 8 últimos dígitos: o WhatsApp às vezes guarda o número sem o 9
+const curto = (n) => { const d = String(n).split('@')[0].split(':')[0].replace(/\D/g, ''); return d.length >= 12 ? d.slice(0, 4) + d.slice(-8) : ''; };
+const doResponsavel = (k) => !k.fromMe && /^\d{12,13}$/.test(AVISO_NUMERO) && [k.remoteJid, k.remoteJidAlt].some((j) => String(j || '').endsWith('@s.whatsapp.net') && curto(j) === curto(AVISO_NUMERO));
+function comando(txt) {
+  const x = String(txt || '').trim(); let m;
+  if ((m = /^(?:ok|okay|sim|pode mandar|manda|pode enviar|envia|👍)\s*#?(\d{1,9})?\s*[.!]*$/iu.exec(x))) return { tipo: 'ok', codigo: m[1] ? +m[1] : null };
+  if ((m = /^(?:n[ãa]o|cancela|cancelar)\s*#?(\d{1,9})?\s*[.!]*$/iu.exec(x))) return { tipo: 'nao', codigo: m[1] ? +m[1] : null };
+  if ((m = /^(?:troca|trocar|muda|mudar)\s*#?(\d{1,9})?\s*[:\-]\s*([\s\S]+)$/iu.exec(x))) return { tipo: 'troca', codigo: m[1] ? +m[1] : null, texto: m[2].trim() };
+  return null;
+}
+const vistos = new Set();
+async function aprovacao(d) {
+  const m = abre(d.message), c = comando(m.conversation || m.extendedTextMessage?.text);
+  if (!c || vistos.has(d.key.id) || Date.now() / 1000 - Number(d.messageTimestamp?.low ?? d.messageTimestamp) > 3600) return;
+  vistos.add(d.key.id); if (vistos.size > 500) vistos.delete(vistos.values().next().value);
+  const s = await envia({ acao: 'comando', ...c }); if (!s.ok) return manda('Tive um problema aqui e não mandei nada no grupo. Tenta de novo daqui a pouco.', 'conversa');
+  const j = await s.json(); if (j.dizer) return manda(j.dizer, 'conversa'); if (!j.grupo?.endsWith('@g.us') || !j.texto) return;
+  let ok = true, id = null; try { id = await manda(j.texto, 'grupo', j.grupo); } catch (e) { ok = false; console.log('resposta não enviada:', e.message); }
+  await envia({ acao: 'comando_resultado', id: j.id, ok, msg: id }).catch(() => {});
+  await manda(ok ? `Enviado no grupo ${j.nome || ''} ✅` : 'Não consegui mandar no grupo. Confere lá antes de tentar de novo, por favor.', 'conversa');
 }
 async function avisos() {
   try {
@@ -66,7 +89,10 @@ http.createServer((q, r) => {
       if (q.url === '/grupos') corpo = { acao: 'grupos', grupos: j.map((g) => ({ id: g.id, nome: g.subject, pessoas: g.size })) };
       else {
         const d = j.data, grupo = j.event === 'messages.upsert' && d?.key?.remoteJid?.endsWith('@g.us'), msg = grupo && monta(d);
-        if (!msg) { cont.descartadas++; return fim(200); }
+        if (!msg) {
+          if (j.event === 'messages.upsert' && d?.key && doResponsavel(d.key)) { fim(200); return aprovacao(d).catch((e) => console.log('aprovação:', e.message)); }
+          cont.descartadas++; return fim(200);
+        }
         corpo = { acao: 'mensagem', mensagem: msg };
       }
       const s = await envia(corpo), t = await s.text();

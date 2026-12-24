@@ -58,3 +58,12 @@ create table public.wpp_avisos (
 );
 alter table public.wpp_avisos enable row level security;
 revoke all on public.wpp_avisos from anon, authenticated;
+
+-- Resposta sugerida que a pessoa responsável aprova pelo WhatsApp pessoal (OK <id>)
+alter table public.wpp_avisos
+  add column grupo_id text references public.wpp_grupos(id) on delete cascade,
+  add column resposta text check (length(resposta) between 1 and 2000),
+  add column resposta_situacao text check (resposta_situacao in ('aguardando','aprovada','enviada','falhou','cancelada')),
+  add column resposta_final text,
+  add column respondida_em timestamptz,
+  add constraint wpp_avisos_resposta_grupo check (resposta is null or grupo_id is not null);

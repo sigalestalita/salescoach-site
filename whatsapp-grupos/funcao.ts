@@ -25,6 +25,26 @@ async function ler(req: Request) {
   return new Response(data, { headers: { "content-type": "application/octet-stream", "content-disposition": "attachment", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
 }
 
+const comResposta = (a: { id: number; texto: string; resposta: string | null }) => !a.resposta ? a.texto
+  : `${a.texto}\n\n*Resposta sugerida para o grupo:*\n${a.resposta}\n\nPara eu mandar assim, responda: *OK ${a.id}*\nPara mandar outro texto: *TROCA ${a.id}: seu texto*\nPara não mandar nada: *NÃO ${a.id}*`;
+
+// Resposta da pessoa responsável ao aviso. A VPS só repassa se veio do número fixado nela.
+async function comando(j: any) {
+  const agora = new Date().toISOString(), codigo = Number.isInteger(j.codigo) ? j.codigo : null;
+  let q = db.from("wpp_avisos").select("id, resposta, grupo_id, wpp_grupos(nome, ativo)").eq("resposta_situacao", "aguardando").gt("criado_em", new Date(Date.now() - 24 * 3600e3).toISOString());
+  if (codigo !== null) q = q.eq("id", codigo);
+  const { data, error } = await q.order("id").limit(5);
+  if (error) return resp(500);
+  if (!data.length) return resp(200, codigo === null ? {} : { dizer: `Não achei a resposta ${codigo} esperando. Ela já foi mandada, cancelada ou passou de 24 horas.` });
+  if (data.length > 1) return resp(200, { dizer: `Tem mais de uma resposta esperando: ${data.map((d) => d.id).join(", ")}. Me diz o número junto, por exemplo: OK ${data[0].id}` });
+  const a = data[0], g = a.wpp_grupos as any, final = j.tipo === "ok" ? a.resposta : j.tipo === "troca" ? corta(j.texto, 2000) : null;
+  if (j.tipo !== "nao" && !final) return resp(400);
+  if (j.tipo !== "nao" && !g?.ativo) return resp(200, { dizer: "Esse grupo não está liberado, então não mandei nada." });
+  const { data: feito } = await db.from("wpp_avisos").update({ resposta_situacao: j.tipo === "nao" ? "cancelada" : "aprovada", resposta_final: final, respondida_em: agora }).eq("id", a.id).eq("resposta_situacao", "aguardando").select("id");
+  if (!feito?.length) return resp(200, {}); // outra mensagem igual já cuidou disso
+  return resp(200, j.tipo === "nao" ? { dizer: `Combinado, não mando a resposta ${a.id}.` } : { id: a.id, grupo: a.grupo_id, nome: g.nome, texto: final });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "GET") return await ler(req);
   if (req.method !== "POST") return resp(405);
@@ -62,14 +82,20 @@ Deno.serve(async (req) => {
   // Avisos para a pessoa responsável: a VPS busca aqui e envia só para o número fixado nela
   if (j.acao === "avisos") {
     const parado = new Date(Date.now() - 5 * 60e3).toISOString();
-    const { data } = await db.from("wpp_avisos").select("id, texto, tentativas").lt("tentativas", 3)
+    const { data } = await db.from("wpp_avisos").select("id, texto, tentativas, resposta").lt("tentativas", 3)
       .or(`situacao.eq.pendente,and(situacao.eq.enviando,atualizado_em.lt.${parado})`).order("id").limit(3);
     for (const a of data ?? []) await db.from("wpp_avisos").update({ situacao: "enviando", tentativas: a.tentativas + 1, atualizado_em: new Date().toISOString() }).eq("id", a.id);
-    return resp(200, { avisos: (data ?? []).map((a) => ({ id: a.id, texto: a.texto })) });
+    return resp(200, { avisos: (data ?? []).map((a) => ({ id: a.id, texto: comResposta(a) })) });
   }
   if (j.acao === "aviso_resultado" && Number.isInteger(j.id)) {
-    const { data: a } = await db.from("wpp_avisos").select("tentativas").eq("id", j.id).maybeSingle();
-    if (a) await db.from("wpp_avisos").update({ situacao: j.ok === true ? "enviado" : a.tentativas >= 3 ? "falhou" : "pendente", atualizado_em: new Date().toISOString() }).eq("id", j.id);
+    const { data: a } = await db.from("wpp_avisos").select("tentativas, resposta").eq("id", j.id).maybeSingle();
+    if (a) await db.from("wpp_avisos").update({ ...(j.ok === true && a.resposta ? { resposta_situacao: "aguardando" } : {}), situacao: j.ok === true ? "enviado" : a.tentativas >= 3 ? "falhou" : "pendente", atualizado_em: new Date().toISOString() }).eq("id", j.id);
+    return resp(200);
+  }
+  if (j.acao === "comando" && ["ok", "troca", "nao"].includes(j.tipo)) return await comando(j);
+  if (j.acao === "comando_resultado" && Number.isInteger(j.id)) {
+    const { data: a } = await db.from("wpp_avisos").update({ resposta_situacao: j.ok === true ? "enviada" : "falhou" }).eq("id", j.id).eq("resposta_situacao", "aprovada").select("grupo_id, resposta_final").maybeSingle();
+    if (a && j.ok === true && corta(j.msg, 120)) await db.from("wpp_mensagens").upsert({ id: corta(j.msg, 120), grupo_id: a.grupo_id, autor_nome: "NEXA", do_time: true, tipo: "texto", texto: a.resposta_final, situacao: "triada", enviada_em: new Date().toISOString() }, { onConflict: "grupo_id,id", ignoreDuplicates: true });
     return resp(200);
   }
   return resp(400);

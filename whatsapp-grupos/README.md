@@ -1,6 +1,6 @@
 # Grupos de clientes no WhatsApp (só leitura)
 
-Evolution API numa VPS, com o número atual da NEXA. Nos grupos, só lê: nada é enviado, marcado como lido ou respondido. A única coisa que envia são avisos (`wpp_avisos`) para um número fixado na VPS com `nexa-wpp avisar <numero>`, no máximo 10 por hora. O número não fica no repositório nem no banco.
+Evolution API numa VPS, com o número atual da NEXA. Só envia duas coisas: avisos (`wpp_avisos`) para o número fixado na VPS com `nexa-wpp avisar <numero>` e, no grupo, a resposta sugerida que esse mesmo número aprovar no WhatsApp (`OK 12`, `TROCA 12: texto`, `NÃO 12`; vale 24 h, uma vez). O número não fica no repositório nem no banco.
 
 - `instalar.sh`: instala na VPS e cria o comando `nexa-wpp` (conectar, grupos, status, codigo, desconectar). As chaves nascem e ficam na VPS; nenhuma porta fica aberta para a internet.
 - `banco.sql` e `funcao.ts`: tabelas e função `wpp-grupos` do Supabase da NEXA (publicar com `verify_jwt` desligado; a função confere o token da VPS pelo SHA-256 em `wpp_config`).
