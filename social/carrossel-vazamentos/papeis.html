@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Papéis dos remendos</title><style>
+@font-face{font-family:IT;font-weight:400;src:url(../serie-referencias-fabrica/fonts/inter-tight-400-latin.woff2)}
+@font-face{font-family:IT;font-weight:600;src:url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2)}
+@font-face{font-family:MO;src:url(../serie-referencias-fabrica/fonts/JetBrainsMono-Medium.ttf)}
+@font-face{font-family:CV;src:url(../serie-referencias-fabrica/fonts/caveat-600-latin.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#fff;color:#20221e}
+.f{width:2400px;height:1200px;overflow:hidden;position:relative;background:#f1eee4}
+.r{display:flex}.r>*{flex:none}
+.pd{width:800px;height:1200px;padding:46px 60px;border-right:3px dashed #a9a69a;font:400 40px/1.5 MO}
+.pd h2{font:600 74px/1 IT;letter-spacing:-.03em;margin-bottom:22px}.pd hr{border:0;border-top:3px solid #20221e;margin:20px 0}
+.pd em{font:64px/1 CV;font-style:normal;color:#26407a}
+table{border-collapse:collapse;font:400 38px/1 IT;width:2400px}td,th{border:2px solid #b9b7ac;height:80px;padding:0 20px;text-align:left;white-space:nowrap}
+th{background:#dcdacd;font-weight:600}.er{color:#a5281b;font-weight:600}.am{background:#efe2a6}
+.nt{width:800px;height:1200px;padding:50px 60px;font:92px/1.12 CV;color:#22304f;background:repeating-linear-gradient(#f1eee4 0 97px,#c5cbd3 97px 100px);border-right:3px solid #cfccc0}
+.nt s{text-decoration-thickness:7px;opacity:.75}
+</style></head><body>
+<div class="f" id="pedido"><div class="r">PED1PED2PED3</div></div>
+<div class="f" id="planilha">TAB</div>
+<div class="f" id="recado"><div class="r">REC</div></div>
+<script>
+function P(n,l,o){return '<div class="pd"><h2>Pedido '+n+'</h2>veio pelo WhatsApp<hr>'+l.join('<br>')+'<hr><em>'+o+'</em><hr>entrega: quinta<br>pagto: a combinar<hr>obs: ______________<br>conferido: ( ) sim ( ) não</div>'}
+document.querySelector('#pedido .r').innerHTML=P(1041,['4 cx  tinta branca','1 un  rolo 23 cm','2 un  fita crepe'],'lançar no sistema!')+P(1042,['3 cx  parafuso 6 mm','2 un  broca aço','1 cx  bucha 8'],'lançar no sistema!')+P(1043,['6 un  cabo 10 m','1 cx  tomada dupla','3 un  disjuntor'],'confirmar endereço');
+var h=['Cliente','Pedido','Valor','Status','Venc.','Obs.'],L=[['Mercado Sul','1038','2.480,00','pago','05/12','ok'],['Casa Lima','1039','#REF!','???','08/12','ver com a Ana'],['Oficina Reis','1040','1.150,00','aberto','10/12','cobrar'],['Padaria Sol','1041','890,00','pago','11/12','ok'],['Loja Norte','1042','#REF!','aberto','12/12','não mexer'],['Clínica Vida','1043','3.720,00','???','15/12','ver com a Ana'],['Studio Mar','1044','640,00','pago','18/12','ok'],['Auto Peças JR','1045','2.050,00','aberto','19/12','cobrar'],['Bar do Zé','1046','#REF!','???','20/12','não mexer'],['Ótica Boa','1047','1.980,00','pago','21/12','ok'],['Mercado Sul','1048','760,00','aberto','22/12','cobrar']];
+document.querySelector('#planilha').innerHTML='<div style="font:600 58px/108px IT;padding-left:20px;letter-spacing:-.02em;display:flex;justify-content:space-between;padding-right:700px"><span>controle_FINAL_v7 (2)</span><span>controle_FINAL_v7 (2)</span></div><table><tr>'+h.concat(h).map(function(x){return '<th>'+x}).join('')+'</tr>'+L.map(function(r,i){var q=L[(i+4)%L.length];return '<tr>'+r.concat(q).map(function(c){return '<td class="'+(c=='#REF!'?'er':c=='???'||c=='não mexer'?'am':'')+'">'+c}).join('')}).join('')+'</table>';
+var N=[['responder o orçamento da Carla','<s>segunda</s>','<s>quarta</s>','amanhã','mandar valor','pro Marcos'],['cliente pediu preço ontem','retornar!!','<s>ligar terça</s>','ligar amanhã','ver se ainda','quer fechar'],['orçamento 218','<s>sem resposta</s>','cobrar retorno','<s>sexta</s>','semana que vem','não esquecer']];
+document.querySelector('#recado .r').innerHTML=N.map(function(n){return '<div class="nt">'+n.join('<br>')+'<br>'+n.slice(0,4).join('<br>')+'</div>'}).join('');
+document.fonts.ready.then(function(){document.body.dataset.ok=1});
+</script></body></html>
