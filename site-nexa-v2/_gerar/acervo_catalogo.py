@@ -148,7 +148,7 @@ add(dict(id='talita-nao-prometo', titulo='Talita no front: não prometo resolver
          pasta=S + 'post-talita-cenas', telas=[S + 'post-talita-cenas/out/final-diagnostico.jpg'], medida='4:5 · 1 tela',
          legenda=_sec('post-talita-cenas/legenda.md', '# Legenda com CTA · Não prometo resolver o mundo com IA'), serie='Fábrica de soluções',
          nota='Cena gerada por IA com o rosto e a mão reais da Talita: ative o rótulo "Conteúdo feito com IA" ao publicar. CTA pede comentário "diagnóstico" ou mensagem: responder no direct no mesmo dia.'))
-add(dict(id='vazamentos', titulo='Carrossel: o dinheiro que falta no fim do mês está vazando por aqui', produto='nexa', editoria='Comercial', formato='Carrossel',
+add(dict(id='vazamentos', titulo='Carrossel: todo mundo manda pôr IA no negócio, ninguém diz por onde começar', produto='nexa', editoria='Comercial', formato='Carrossel',
          pasta=S + 'carrossel-vazamentos', telas=[S + 'carrossel-vazamentos/out/0*.jpg'], medida='4:5 · 5 telas',
          legenda=_arq('carrossel-vazamentos/legenda.md'), serie='Fábrica de soluções',
          nota='O cano emenda de um card para o outro: publicar na ordem. Render 3D próprio. CTA pede comentário "diagnóstico" ou mensagem: responder no direct no mesmo dia.'))

@@ -1,13 +1,13 @@
-# Legenda · O dinheiro que falta no fim do mês está vazando por aqui
+# Legenda · Todo mundo manda pôr IA no negócio. Ninguém diz por onde começar
 
-Você vendeu o mês inteiro. O time correu o mês inteiro. E na hora de fechar a conta, cadê?
+Todo mundo manda pôr IA no negócio. Ninguém diz por onde começar
 
-Quase nunca é um rombo. É pingo. O pedido que o cliente mandou no WhatsApp e ninguém lançou. A planilha que só a Ana entende. O orçamento que ficou pra responder amanhã, e o cliente fechou com outro
+Aí você assina uma ferramenta, o time testa uma semana e tudo volta a ser como era. O pedido do WhatsApp continua esperando alguém lançar. A planilha continua na cabeça da Ana. O orçamento continua pra responder amanhã
 
-Cada um parece pouco. Juntos, levam o que era pra ter sobrado
+A IA não entrou no lugar errado por falta de vontade. É que ninguém olhou antes por onde o negócio está vazando
 
-Na NEXA a gente encontra por onde está vazando e constrói o conserto com tecnologia e IA, em volta do que você já usa
+É por aí que a NEXA começa. A gente encontra o vazamento, escolhe o que vale consertar primeiro e constrói a solução com tecnologia e IA, em volta do que você já usa
 
-Vai deixar vazar até quando? Comenta diagnóstico ou nos manda uma mensagem que a gente começa
+Onde o seu negócio está vazando mais? Comenta diagnóstico ou nos manda uma mensagem que a gente começa
 
 #nexa #fabricadesolucoes #inteligenciaartificial #gestao #automacao
