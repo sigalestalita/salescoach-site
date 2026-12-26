@@ -1,13 +1,13 @@
-# Legenda · 3 vazamentos que a sua empresa já se acostumou a secar
+# Legenda · O dinheiro que falta no fim do mês está vazando por aqui
 
-Vazamento pequeno ninguém conserta. Alguém coloca um pano embaixo e a vida segue
+Você vendeu o mês inteiro. O time correu o mês inteiro. E na hora de fechar a conta, cadê?
 
-Na empresa é igual. O pedido que chega no WhatsApp e ninguém lança. A planilha que só uma pessoa entende. O orçamento que ficou sem resposta. Cada um parece pouco, e todo mês tem dinheiro e hora do time indo embora por ali
+Quase nunca é um rombo. É pingo. O pedido que o cliente mandou no WhatsApp e ninguém lançou. A planilha que só a Ana entende. O orçamento que ficou pra responder amanhã, e o cliente fechou com outro
 
-O problema é que remendo também dá trabalho. Alguém precisa lembrar, conferir, cobrar, refazer
+Cada um parece pouco. Juntos, levam o que era pra ter sobrado
 
 Na NEXA a gente encontra por onde está vazando e constrói o conserto com tecnologia e IA, em volta do que você já usa
 
-Onde a sua empresa está vazando? Comenta diagnóstico ou nos manda uma mensagem que a gente começa
+Vai deixar vazar até quando? Comenta diagnóstico ou nos manda uma mensagem que a gente começa
 
 #nexa #fabricadesolucoes #inteligenciaartificial #gestao #automacao
