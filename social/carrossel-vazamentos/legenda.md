@@ -2,7 +2,7 @@
 
 Todo mundo manda pôr IA no negócio. Ninguém diz por onde começar
 
-Aí você assina uma ferramenta, o time testa uma semana e tudo volta a ser como era. O pedido do WhatsApp continua esperando alguém lançar. A planilha continua na cabeça da Ana. O orçamento continua pra responder amanhã
+Aí você assina uma ferramenta, o time testa uma semana e tudo volta a ser como era. O serviço extra continua saindo de graça. O fornecedor aumentou e o seu preço ficou igual. E aquele cliente que comprava todo mês sumiu sem ninguém perceber
 
 A IA não entrou no lugar errado por falta de vontade. É que ninguém olhou antes por onde o negócio está vazando
 
