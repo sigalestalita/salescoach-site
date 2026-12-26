@@ -1,0 +1,11 @@
+{
+ "endpoint": "higgsfield-ai/soul/cinema",
+ "args": {
+  "prompt": "A modern Brazilian marketing agency meeting room with glass walls and post-its: in the foreground a woman around 30 in a casual blazer sits with arms crossed and lips pressed, holding back her opinion, while blurred colleagues in their late 20s and 30s brainstorm and laugh in front of a screen behind her. Candid documentary photograph, natural light, 35mm lens, shallow depth of field, warm natural colors, realistic skin texture, modern Brazilian corporate workplace, genuine emotion, not posed like a stock photo, subject in the upper two thirds of the frame, no text, no logos, no watermarks.",
+  "aspect_ratio": "3:4",
+  "resolution": "1080p",
+  "batch_size": 1
+ },
+ "url": "https://d3u0tzju9qaucj.cloudfront.net/266d8d97-07d5-4e92-897d-d70270f9fb4a/b85f9787-fcd1-49aa-b7ec-88cd195cdb9b.png",
+ "request_id": "e45514f3-1e25-4e9b-8e1e-91811a94ced4"
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NEXA · Carrossel OpenAI Skydive</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(../serie-referencias-fabrica/fonts/inter-tight-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(../serie-referencias-fabrica/fonts/inter-tight-800-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(../serie-referencias-fabrica/fonts/inter-tight-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F; }
+@font-face { font-family: 'Pincel'; src: url(../serie-referencias-fabrica/fonts/RockSalt.ttf) format('truetype'); }
+:root { --tinta: #10120e; --lima: #d4f969; --osso: #f3f4ee; --texto: #4f5547; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #333; display: flex; flex-wrap: wrap; gap: 30px; padding: 30px; -webkit-font-smoothing: antialiased; }
+.card { position: relative; width: 1080px; height: 1440px; overflow: hidden; background: var(--osso); color: var(--tinta); font-family: 'Inter Tight', sans-serif; flex: none; }
+.abs { position: absolute; }
+.rotulo { left: 64px; top: 64px; display: flex; align-items: center; gap: 12px; font: 600 22px/1 'Inter Tight'; letter-spacing: .14em; text-transform: uppercase; color: rgba(16,18,14,.6); }
+.rotulo::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: var(--tinta); box-shadow: 0 0 0 3px var(--lima); }
+.pag { right: 64px; top: 64px; font: 600 22px/1 'Inter Tight'; letter-spacing: .1em; color: rgba(16,18,14,.45); }
+.midia { left: 20px; top: 128px; width: 1040px; height: 828px; border-radius: 40px; overflow: hidden; }
+.midia.vazia { background: #888; }
+.titulo { left: 64px; top: 1004px; width: 952px; font: 800 66px/1 'Inter Tight'; letter-spacing: -.05em; }
+.texto { left: 64px; top: 1096px; width: 900px; font: 400 31px/1.42 'Inter Tight'; letter-spacing: -.015em; color: var(--texto); }
+.marca { left: 64px; bottom: 64px; display: inline-block; }
+.marca svg { display: block; width: var(--w, 150px); height: auto; }
+.marca svg path { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: round; }
+.marca span { display: inline-block; white-space: nowrap; font: 600 calc(var(--w, 150px) * .071)/1 'Inter Tight'; text-transform: uppercase; margin-top: calc(var(--w, 150px) * .085); }
+
+/* número em destaque, sobre tinta */
+.num { background: var(--tinta); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+.num b { font: 800 300px/.9 'Inter Tight'; letter-spacing: -.07em; }
+.num b i { font-style: normal; color: var(--lima); margin-left: .04em; }
+.num p { font: 600 38px/1.2 'Inter Tight'; letter-spacing: -.02em; }
+.num small { font: 400 26px/1 'Inter Tight'; color: rgba(255,255,255,.62); padding: 12px 22px; border: 1.5px solid rgba(255,255,255,.2); border-radius: 99px; }
+.num::after { content: ''; position: absolute; right: -120px; bottom: -160px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, rgba(212,249,105,.22), rgba(212,249,105,0)); }
+
+/* capa: cena do crime */
+.capa { background: var(--tinta); color: #fff; }
+.capa .foto { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.capa .sombra { inset: 0; background: linear-gradient(180deg, rgba(16,18,14,.55) 0%, rgba(16,18,14,0) 16%, rgba(16,18,14,0) 44%, rgba(16,18,14,.92) 64%, var(--tinta) 78%); }
+.capa .rotulo { color: rgba(255,255,255,.7); z-index: 2; }
+.capa .rotulo::before { background: var(--lima); box-shadow: none; }
+.capa .pag { color: rgba(255,255,255,.55); z-index: 2; }
+.capa h1 { left: 64px; top: 868px; width: 960px; font: 800 96px/.98 'Inter Tight'; letter-spacing: -.058em; z-index: 2; }
+.capa h1 .riscado { position: relative; white-space: nowrap; }
+.capa h1 .riscado::after { content: ''; position: absolute; left: -.04em; right: -.04em; top: 52%; height: .09em; background: var(--lima); transform: rotate(-3deg); border-radius: 99px; }
+.capa .sub { left: 60px; top: 1236px; font: 400 54px/1.3 'Pincel'; color: var(--lima); transform: rotate(-3deg); transform-origin: left; z-index: 2; white-space: nowrap; }
+.capa .marca { color: #fff; left: auto; right: 64px; bottom: 72px; z-index: 2; }
+.capa .suspeito { left: 64px; top: 730px; z-index: 2; display: flex; align-items: center; gap: 16px; }
+.capa .suspeito img { width: 96px; height: 96px; border-radius: 26px; box-shadow: 0 0 0 1.5px rgba(243,244,238,.22), 0 8px 20px rgba(0,0,0,.45); }
+
+.capa .suspeito span { font: 600 22px/1 'Inter Tight'; letter-spacing: .16em; text-transform: uppercase; color: rgba(243,244,238,.75); }
+.capa .suspeito span b { color: var(--lima); font-weight: 700; }
+/* fechamento */
+.fim { background: var(--osso); color: var(--tinta); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 72px; }
+.fim .marca { position: static; --w: 380px; }
+.fim .linha { width: 48px; height: 1.5px; background: rgba(16,18,14,.28); }
+.fim p { font: 400 26px/1 'Inter Tight'; letter-spacing: .34em; text-transform: uppercase; color: rgba(16,18,14,.6); margin-right: -.34em; }
+</style>
+<script src="cards.js"></script>
+</head>
+<body>
+<script>
+var LOGO = '<svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span>';
+var modo = new URLSearchParams(location.search).get('modo'); // "fundo": área do vídeo vazia (o vídeo entra depois no ffmpeg)
+var total = CARDS.length;
+CARDS.forEach(function (c) {
+  var d = document.createElement('div'); d.className = 'card'; d.id = 'c' + c.id;
+  var topo = '';
+  if (c.tipo === 'capa') {
+    d.classList.add('capa');
+    d.innerHTML = '<img class="abs foto" src="midia/capa-crime.jpg" alt=""><div class="abs sombra"></div>' + topo
+      + '<div class="abs suspeito"><img src="midia/icone-chatgpt.png" alt=""><img src="midia/icone-skydive.png" alt=""></div>'
+      + '<h1 class="abs">O Skydive, da OpenAI, vai matar o <span class="riscado">teclado</span> e o <span class="riscado">mouse</span></h1>'
+      + '<p class="abs sub">será mesmo?</p>'
+      + '<div class="abs marca">' + LOGO + '</div>';
+  } else if (c.tipo === 'fim') {
+    d.classList.add('fim');
+    d.innerHTML = '<div class="marca">' + LOGO + '</div><div class="linha"></div><p>IA &amp; tecnologia</p>';
+  } else {
+    var midia = c.tipo === 'numero'
+      ? '<div class="abs midia num"><b>' + c.num + '<i>' + c.un + '</i></b><p>' + c.legenda + '</p><small>' + c.nota + '</small></div>'
+      : (modo === 'fundo' ? '<div class="abs midia vazia"></div>' : '<video class="abs midia" src="midia/v' + c.id + '.mp4" muted autoplay loop playsinline style="object-fit:cover"></video>');
+    d.innerHTML = topo + midia + '<h2 class="abs titulo">' + c.titulo + '</h2><p class="abs texto">' + c.texto + '</p><div class="abs marca">' + LOGO + '</div>';
+  }
+  document.body.appendChild(d);
+});
+document.fonts.ready.then(function () {
+  document.querySelectorAll('.marca').forEach(function (m) {
+    var svg = m.querySelector('svg'), t = m.querySelector('span'), n = t.textContent.length;
+    t.style.letterSpacing = '0px';
+    var s = svg.getBoundingClientRect().width - t.getBoundingClientRect().width;
+    t.style.letterSpacing = (s / (n - 1)) + 'px'; t.style.marginRight = (-s / (n - 1)) + 'px';
+  });
+  return Promise.all([].map.call(document.images, function (i) { return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); }));
+}).then(function () { document.body.dataset.ok = 1; });
+</script>
+</body>
+</html>

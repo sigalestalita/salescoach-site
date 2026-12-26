@@ -1,0 +1,120 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Todo mundo quer IA</title><style>
+@font-face { font-family: 'Anton'; src: url(fonts/Anton.ttf) format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: url(fonts/JetBrainsMono-Medium.ttf) format('truetype'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 500; src: url(fonts/inter-tight-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(fonts/inter-tight-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 700; src: url(fonts/inter-tight-700-latin.woff2) format('woff2'); }
+:root { --tinta: #10120e; --lima: #d4f969; --osso: #f3f4ee; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #222; display: flex; flex-direction: column; gap: 20px; }
+.card { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: 'Inter Tight', sans-serif; }
+.abs { position: absolute; }
+.big { font-family: 'Anton'; line-height: .86; text-transform: uppercase; white-space: nowrap; }
+.mono { font: 500 15px/1.3 'JetBrains Mono'; text-transform: uppercase; letter-spacing: .06em; }
+.logo { left: 64px; top: 64px; width: 176px; }
+.tag { left: 64px; top: 108px; font: 600 12.5px/1 'Inter Tight'; text-transform: uppercase; white-space: nowrap; }
+.claro { background: var(--osso); color: var(--tinta); background-image: linear-gradient(rgba(16,18,14,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(16,18,14,.06) 1px, transparent 1px); background-size: 54px 54px; background-position: 10px 10px; }
+.escuro { background: radial-gradient(75% 60% at 70% 30%, #232a15 0%, #12140f 60%, #0b0c09 100%); color: var(--osso); }
+.oliva { background: radial-gradient(80% 60% at 70% 25%, #46600a 0%, #26340a 55%, #121707 100%); color: var(--osso); }
+.lima { background: radial-gradient(90% 70% at 30% 25%, #e3fb93 0%, #d4f969 45%, #bfe63f 100%); color: var(--tinta); }
+/* destaque por fundo */
+.escuro .num, .oliva .num { color: var(--lima); }
+.trilho { height: 22px; border-radius: 22px; background: rgba(16,18,14,.12); overflow: hidden; }
+.escuro .trilho, .oliva .trilho { background: rgba(243,244,238,.14); }
+.trilho i { display: block; height: 100%; border-radius: 22px; background: var(--tinta); }
+.escuro .trilho i, .oliva .trilho i { background: var(--lima); }
+.num { left: 48px; top: 300px; font-size: 470px; letter-spacing: -.01em; }
+.trilho.grande { left: 64px; right: 64px; top: 760px; height: 30px; }
+.txt { left: 64px; right: 90px; top: 850px; font: 600 60px/1.1 'Inter Tight'; letter-spacing: -.035em; }
+.fonte { left: 64px; bottom: 64px; opacity: .6; }
+/* capa */
+.k1 { left: 56px; top: 280px; font-size: 200px; }
+.k2 { left: 56px; top: 452px; font-size: 200px; }
+.k3 { left: 64px; top: 660px; font: 600 70px/1.05 'Inter Tight'; letter-spacing: -.04em; color: var(--lima); }
+.barras { left: 64px; right: 64px; top: 960px; }
+.barras .b { display: grid; grid-template-columns: 220px 1fr 90px; align-items: center; gap: 20px; margin-bottom: 26px; }
+.barras .b b { font: 400 44px/1 'Anton'; color: var(--lima); text-align: right; }
+.barras .mono { opacity: .75; }
+.arraste { right: 64px; bottom: 64px; color: var(--lima); }
+/* 3 passos */
+.p0 { left: 56px; top: 250px; font-size: 150px; line-height: .95; }
+.passos { left: 64px; right: 64px; top: 640px; }
+.passos div { display: grid; grid-template-columns: 110px 1fr; align-items: center; padding: 30px 0; border-top: 2px solid var(--tinta); }
+.passos b { font: 400 110px/.8 'Anton'; }
+.passos p { font: 500 30px/1.3 'Inter Tight'; letter-spacing: -.02em; }
+.passos strong { display: block; font: 700 44px/1.1 'Inter Tight'; letter-spacing: -.03em; margin-bottom: 6px; }
+.passos div:first-child b { background: var(--lima); width: 84px; height: 100px; display: grid; place-items: center; border-radius: 10px; font-size: 80px; }
+/* fecho */
+.z1 { left: 56px; top: 280px; font-size: 210px; line-height: .92; }
+.z2 { left: 64px; top: 700px; font: 600 72px/1 'Inter Tight'; letter-spacing: -.04em; }
+.z3 { left: 64px; right: 160px; top: 860px; font: 500 34px/1.3 'Inter Tight'; letter-spacing: -.02em; }
+.z4 { left: 64px; bottom: 64px; opacity: .65; }
+</style></head><body>
+<section class="card oliva" id="s1">
+  <img class="abs logo" src="img/nexa-claro.svg" alt="NEXA"><div class="abs tag">Fábrica de soluções</div>
+  <div class="abs big k1">Todo mundo</div>
+  <div class="abs big k2">quer IA.</div>
+  <p class="abs k3">Quase ninguém<br>tem plano.</p>
+  <div class="abs barras">
+    <div class="b"><span class="mono">IA é essencial</span><div class="trilho"><i style="width:79%"></i></div><b>79%</b></div>
+    <div class="b"><span class="mono">Falta plano</span><div class="trilho"><i style="width:60%"></i></div><b>60%</b></div>
+  </div>
+  <div class="abs mono arraste">Arraste →</div>
+</section>
+<section class="card lima" id="s2">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs tag">Fábrica de soluções</div>
+  <div class="abs big num">79%</div>
+  <div class="abs trilho grande"><i style="width:79%"></i></div>
+  <p class="abs txt">dos líderes dizem que adotar IA é essencial para continuar competitivo.</p>
+  <div class="abs mono fonte">Fonte: Microsoft e LinkedIn, Work Trend Index 2024</div>
+</section>
+<section class="card escuro" id="s3">
+  <img class="abs logo" src="img/nexa-claro.svg" alt="NEXA"><div class="abs tag">Fábrica de soluções</div>
+  <div class="abs big num">60%</div>
+  <div class="abs trilho grande"><i style="width:60%"></i></div>
+  <p class="abs txt">dizem que a empresa não tem visão nem plano para implantar IA.</p>
+  <div class="abs mono fonte">Fonte: Microsoft e LinkedIn, Work Trend Index 2024</div>
+</section>
+<section class="card claro" id="s4">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs tag">Fábrica de soluções</div>
+  <div class="abs big num">75%</div>
+  <div class="abs trilho grande"><i style="width:75%"></i></div>
+  <p class="abs txt">dos profissionais já usam IA no trabalho. Com plano ou sem.</p>
+  <div class="abs mono fonte">Fonte: Microsoft e LinkedIn, Work Trend Index 2024</div>
+</section>
+<section class="card oliva" id="s5">
+  <img class="abs logo" src="img/nexa-claro.svg" alt="NEXA"><div class="abs tag">Fábrica de soluções</div>
+  <div class="abs big num">39%</div>
+  <div class="abs trilho grande"><i style="width:39%"></i></div>
+  <p class="abs txt">receberam treinamento da empresa para usar IA.</p>
+  <div class="abs mono fonte">Fonte: Microsoft e LinkedIn, Work Trend Index 2024</div>
+</section>
+<section class="card claro" id="s6">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs tag">Fábrica de soluções</div>
+  <div class="abs big p0">O plano cabe<br>em 3 passos.</div>
+  <div class="abs passos">
+    <div><b>1</b><p><strong>Escolha um processo</strong>que hoje custa horas do seu time.</p></div>
+    <div><b>2</b><p><strong>Construa com regra</strong>dado protegido, acesso controlado, registro.</p></div>
+    <div><b>3</b><p><strong>Meça antes e depois</strong>tempo, erro e custo, em número.</p></div>
+  </div>
+</section>
+<section class="card lima" id="s7">
+  <img class="abs logo" src="img/nexa-escuro.svg" alt="NEXA"><div class="abs tag">Fábrica de soluções</div>
+  <div class="abs big z1">Comece<br>pelo plano.</div>
+  <p class="abs z2">A IA vem depois.</p>
+  <p class="abs z3">A fábrica de soluções da NEXA desenha o plano com você e constrói o sistema, com segurança desde o primeiro dia.</p>
+  <div class="abs mono z4">Salva · Manda para quem decide · @ai.nexatech</div>
+</section>
+<script>
+document.fonts.ready.then(async () => {
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)));
+  document.querySelectorAll('.card').forEach(c => {
+    const tag = c.querySelector('.tag'), logo = c.querySelector('.logo');
+    const n = tag.textContent.length, alvo = logo.getBoundingClientRect().width;
+    tag.style.letterSpacing = '0px';
+    const sobra = alvo - tag.getBoundingClientRect().width;
+    tag.style.letterSpacing = (sobra / (n - 1)) + 'px';
+  });
+  document.body.dataset.ok = 1;
+});
+</script></body></html>

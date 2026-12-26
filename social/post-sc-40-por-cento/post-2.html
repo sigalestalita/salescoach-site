@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>NEXA · Sales Coach · de onde vem o dado dos 40% (card 2)</title>
+<link rel="stylesheet" href="inter.css">
+<link rel="stylesheet" href="poppins.css">
+<style>
+/* Card 2 do carrossel: explica o dado do card 1, no visual da referência enviada: fundo escuro com degradê
+   verde granulado (o grão aparece no degradê de baixo e some no preto do alto), curva luminosa com uma esfera, tipografia fina. O contraste com o card 1 (branco) é
+   intencional. A curva é o tempo do vendedor: os primeiros 40% (até a esfera) brilham em lima, o resto
+   segue apagado e cai. Fatos conferidos na página da Salesforce (State of Sales 2026): 40% do tempo
+   vendendo, 4.050 profissionais, 22 países, gargalos administrativos como principal freio. */
+@font-face{font-family:'Inter Tight';font-weight:200;src:url(fonts/InterTight-200.ttf)}
+@font-face{font-family:'Inter Tight';font-weight:300;src:url(fonts/InterTight-300.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(760px 620px at 108% 104%,rgba(196,204,200,.62) 0,rgba(150,160,152,.2) 45%,transparent 72%),
+    radial-gradient(980px 760px at -6% 80%,#256b28 0,rgba(30,88,34,.55) 38%,transparent 72%),
+    radial-gradient(900px 520px at 62% 62%,rgba(52,110,40,.42) 0,transparent 70%),
+    linear-gradient(#030604 0,#050a06 42%,#0c1a0d 100%)}
+.abs{position:absolute}
+.grao{inset:0;width:1080px;height:1350px;pointer-events:none;mix-blend-mode:overlay;opacity:.9;
+  -webkit-mask-image:linear-gradient(transparent 30%,rgba(0,0,0,.55) 52%,#000 78%);mask-image:linear-gradient(transparent 30%,rgba(0,0,0,.55) 52%,#000 78%)}
+.grao.claro{mix-blend-mode:soft-light;opacity:.6}
+.rot{left:0;right:0;top:166px;display:flex;justify-content:center;align-items:center;gap:16px;font-weight:300;font-size:40px;letter-spacing:-.01em;color:rgba(255,255,255,.72)}
+.rot svg{width:42px;height:42px}
+.num{left:0;right:0;top:198px;text-align:center;font-weight:200;font-size:330px;line-height:1;letter-spacing:-.045em}
+svg.curva{left:0;top:0;width:1080px;height:1350px}
+.lb{font-weight:300;font-size:32px;letter-spacing:.01em;white-space:nowrap}
+.seis{left:742px;top:568px;font-weight:200;font-size:92px;line-height:1;letter-spacing:-.04em;color:rgba(255,255,255,.62)}
+.t{left:80px;right:80px;top:926px;text-align:center;font-weight:300;font-size:54px;line-height:1.06;letter-spacing:-.025em}
+.p{left:100px;right:100px;top:1006px;text-align:center;text-wrap:balance;font-weight:300;font-size:31px;line-height:1.34;letter-spacing:0;color:rgba(255,255,255,.86)}
+.p b{font-weight:500;color:#fff}
+.fonte{left:0;right:0;top:1178px;text-align:center;font-weight:300;font-size:23px;letter-spacing:.01em;color:rgba(255,255,255,.6);white-space:nowrap}
+.marca{left:0;right:0;top:34px;display:flex;justify-content:center;align-items:center;gap:13px;z-index:6;font-family:'Poppins',sans-serif}
+.marca .q{width:58px;height:58px;border-radius:17px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.marca .q img{width:34px;height:34px;object-fit:contain}
+.marca strong{display:block;font-weight:400;font-size:27px;line-height:1.1;letter-spacing:-.01em;color:#fff}
+.marca strong b{font-weight:700}
+.marca small{display:flex;align-items:center;gap:7px;margin-top:3px;font-weight:400;font-size:21px;line-height:1.1;color:rgba(255,255,255,.78)}
+.marca small img{height:13.5px;opacity:1}
+.marca{top:52px}.marca .nx{height:26px;display:block}
+</style></head><body>
+<div class="slide">
+  <div class="abs marca"><img class="nx" src="img/nexa-claro.svg" alt="NEXA"></div>
+  <svg class="abs grao" viewBox="0 0 1080 1350"><filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" seed="7"/><feColorMatrix values="3.6 0 0 0 -1.3  3.6 0 0 0 -1.3  3.6 0 0 0 -1.3  0 0 0 0 1"/></filter><rect width="1080" height="1350" filter="url(#n)"/></svg>
+  <svg class="abs grao claro" viewBox="0 0 1080 1350"><filter id="n2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="19"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.4 0 0 0 -1.95"/></filter><rect width="1080" height="1350" filter="url(#n2)"/></svg>
+  <div class="abs rot">tempo vendendo</div>
+  <div class="abs num">40%</div>
+  <svg class="abs curva" viewBox="0 0 1080 1350">
+    <defs>
+      <filter id="g1" x="-30%" y="-120%" width="160%" height="340%"><feGaussianBlur stdDeviation="30"/></filter>
+      <filter id="g2" x="-30%" y="-120%" width="160%" height="340%"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="g3" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="22"/></filter>
+      <radialGradient id="esf" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fbffe9"/><stop offset=".45" stop-color="#e4fba6"/><stop offset="1" stop-color="#9fcf3a"/></radialGradient>
+      <linearGradient id="some" x1="432" x2="1100" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+    </defs>
+    <path d="M432 606C560 634 640 806 860 806C960 806 1040 788 1110 772" fill="none" stroke="url(#some)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-30 716C150 744 250 566 432 606" fill="none" stroke="#b8f04a" stroke-width="20" stroke-linecap="round" filter="url(#g1)" opacity=".26"/>
+    <path d="M-30 716C150 744 250 566 432 606" fill="none" stroke="#d4f969" stroke-width="8" stroke-linecap="round" filter="url(#g2)" opacity=".5"/>
+    <path d="M-30 716C150 744 250 566 432 606" fill="none" stroke="#d4f969" stroke-width="5" stroke-linecap="round" opacity=".92"/>
+    <circle cx="432" cy="606" r="34" fill="#c8f55c" filter="url(#g3)" opacity=".3"/>
+    <circle cx="432" cy="606" r="24" fill="url(#esf)"/>
+  </svg>
+  <div class="abs lb" style="left:104px;top:742px;color:#d4f969">vendendo</div>
+  <div class="abs seis">60%</div>
+  <div class="abs lb" style="left:748px;top:668px;color:rgba(255,255,255,.62)">operacional</div>
+  <div class="abs t">O resto é trabalho administrativo.</div>
+  <div class="abs p">A Salesforce ouviu <b>4.050 profissionais de vendas em 22 países</b>, Brasil incluído. A conclusão: o que trava a produtividade não é esforço nem habilidade. São os gargalos administrativos.</div>
+  <div class="abs fonte">Fonte: Salesforce · State of Sales 2026</div>
+</div>
+<script>document.fonts.ready.then(()=>{document.body.dataset.ok=1})</script>
+</body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Opções de capa</title><style>
+@font-face{font-family:IT;font-weight:800;src:url(../serie-referencias-fabrica/fonts/inter-tight-800-latin.woff2)}
+@font-face{font-family:IT;font-weight:600;src:url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2)}
+@font-face{font-family:Pincel;src:url(../serie-referencias-fabrica/fonts/RockSalt.ttf)}
+:root{--tinta:#10120e;--osso:#f3f4ee;--lima:#d4f969}*{margin:0;box-sizing:border-box}
+.card{position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--tinta);color:var(--osso);font-family:IT;margin-bottom:30px}
+h1{position:absolute;font:800 150px/.93 IT;letter-spacing:-.055em;word-spacing:.03em}h1 em{display:block;font:400 150px/1.4 Pincel;letter-spacing:-.02em;color:var(--lima);transform:rotate(-4deg);transform-origin:left}
+.marca{position:absolute;left:64px;bottom:68px;width:176px}.marca svg{display:block;width:100%}.marca path{fill:none;stroke:currentColor;stroke-width:12;stroke-linecap:round}.marca span{display:block;white-space:nowrap;font:600 12.5px/1 IT;letter-spacing:.93px;text-transform:uppercase;margin-top:15px}
+/* a: dois círculos, a empresa é o que está no meio */
+#a{background:var(--osso);color:var(--tinta)}#a h1{left:64px;top:84px;font-size:114px;line-height:.92}#a>svg{position:absolute;inset:0}
+#a p{position:absolute;left:224px;right:0;text-align:center;font:800 50px/1.02 IT;letter-spacing:-.04em}#a .e{position:absolute;left:224px;right:0;text-align:center;font:400 88px/1 Pincel;letter-spacing:-.02em;color:var(--tinta);transform:rotate(-4deg)}
+/* b: chaves de configuração, todas ligadas ao mesmo tempo */
+#b h1{left:64px;top:92px;font-size:132px;line-height:.92}#b em{font-size:136px;line-height:1.3;margin-top:0}
+#b ul{position:absolute;left:64px;right:64px;top:668px;list-style:none;padding:0}#b li{display:flex;align-items:center;justify-content:space-between;height:118px;border-top:2px solid #34372f;font:600 47px/1 IT;letter-spacing:-.03em}
+#b li:after{content:'';width:112px;height:62px;border-radius:40px;background:radial-gradient(circle at 81px 31px,var(--tinta) 23px,transparent 24px),var(--lima)}#b li:last-child{border-bottom:2px solid #34372f}
+/* c: a B em vidro */
+#c{background:var(--tinta) url(midia/01-vidro.jpg) 0 0/100% 100%}#c h1{left:64px;top:96px;font-size:126px;line-height:.94}#c em{font-size:82px;line-height:1.5;margin-top:26px;white-space:nowrap;transform:rotate(-3deg)}
+#c ul{position:absolute;left:104px;top:676px;list-style:none;padding:0}#c li{height:102px;margin-bottom:16px;display:flex;align-items:center;font:600 43px/1 IT;letter-spacing:-.025em}
+</style></head><body>
+<div class="card" id="a"><svg viewBox="0 0 1080 1440"><defs><clipPath id="k"><circle cx="652" cy="790" r="350"/></clipPath></defs><circle cx="652" cy="790" r="350" fill="#10120e"/><circle cx="652" cy="1170" r="350" fill="#c6c9be"/><circle cx="652" cy="1170" r="350" fill="#d4f969" clip-path="url(#k)"/></svg>
+<h1>Sim, tudo isso<br>coexiste na mesma</h1><p style="top:560px;color:var(--osso)">Fatura bem,<br>anuncia e<br>paga CRM caro</p><div class="e" style="top:934px">empresa</div><p style="top:1204px">Não sabe quanto<br>sobrou e decide<br>no achismo</p></div>
+<div class="card" id="b"><h1>Sim, tudo isso<br>coexiste na<br>mesma<em>empresa</em></h1><ul><li>Faturar bem</li><li>Não saber quanto sobrou</li><li>Pagar um CRM caro</li><li>Controlar tudo em planilha</li><li>Decidir no achismo</li></ul></div>
+<div class="card" id="c"><h1>Sim, tudo isso<br>pode existir na<br>sua empresa<em>ao mesmo tempo</em></h1><ul><li>Faturar bem</li><li>Não saber quanto sobrou</li><li>Pagar um CRM caro</li><li>Controlar tudo em planilha</li><li>Decidir no achismo</li></ul></div>
+<script>var L='<div class="marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>';
+document.querySelectorAll('.card').forEach(function(c){c.insertAdjacentHTML('beforeend',L)});</script></body></html>

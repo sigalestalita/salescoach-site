@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NEXA · Talita no front (processo)</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 300; src: url(../serie-referencias-fabrica/fonts/inter-tight-300-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(../serie-referencias-fabrica/fonts/inter-tight-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 800; src: url(../serie-referencias-fabrica/fonts/inter-tight-800-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Pincel'; src: url(../serie-referencias-fabrica/fonts/RockSalt.ttf) format('truetype'); }
+:root { --tinta: #10120e; --lima: #d4f969; --osso: #f3f4ee; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #333; padding: 40px; display: flex; gap: 40px; flex-wrap: wrap; -webkit-font-smoothing: antialiased; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: 'Inter Tight', sans-serif; color: var(--tinta); background: #e6e3dc; }
+.abs { position: absolute; }
+.foto { inset: 0; z-index: 0; }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.12) brightness(1.02); }
+.neutro .foto::after { content: ''; position: absolute; inset: 0; background: #b9ad98; mix-blend-mode: soft-light; opacity: .55; }
+.vela { inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(10,10,10,.78) 0%, rgba(10,10,10,.42) 30%, rgba(10,10,10,0) 46%), linear-gradient(180deg, rgba(10,10,10,.28) 0%, rgba(10,10,10,0) 16%); }
+.topo { left: 80px; right: 80px; top: 80px; display: flex; justify-content: space-between; align-items: center; color: #fff; z-index: 2; }
+.topo .rot { font: 400 26px/1 'Inter Tight'; letter-spacing: -.02em; }
+.marca { color: #fff; display: inline-block; }
+.marca svg { display: block; width: 140px; height: auto; }
+.marca svg path { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: round; }
+.marca span { display: inline-block; white-space: nowrap; font: 600 9.9px/1 'Inter Tight'; text-transform: uppercase; margin-top: 11.9px; }
+.texto { left: 80px; right: 80px; bottom: 96px; color: #fff; z-index: 2; }
+.esq { font: 300 44px/1.12 'Inter Tight'; letter-spacing: -.03em; margin-bottom: 30px; }
+.esq b { font-weight: 800; letter-spacing: -.05em; }
+.dir { font: 300 92px/1.04 'Inter Tight'; letter-spacing: -.045em; }
+.dir b { font-weight: 800; letter-spacing: -.05em; }
+.marcador { color: var(--tinta); background: linear-gradient(transparent 10%, var(--lima) 10% 94%, transparent 94%); padding: 0 .1em; margin-left: -.1em; display: inline-block; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="slide" id="post">
+  <div class="abs foto"><img src="img/talita.jpg" alt=""></div>
+  <div class="abs vela"></div>
+  <div class="abs topo">
+    <div class="marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
+  </div>
+  <div class="abs texto">
+    <div class="esq">Se nem você entende o seu <b>processo,</b></div>
+    <div class="dir">por que um <b>sistema</b><br><b class="marcador">entenderia?</b></div>
+  </div>
+</div>
+<div class="slide neutro" id="neutro">
+  <div class="abs foto"><img src="img/talita.jpg" alt=""></div>
+  <div class="abs vela"></div>
+  <div class="abs topo">
+    <div class="marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>
+  </div>
+  <div class="abs texto">
+    <div class="esq">Se nem você entende o seu <b>processo,</b></div>
+    <div class="dir">por que um <b>sistema</b><br><b class="marcador">entenderia?</b></div>
+  </div>
+</div>
+<script>
+document.fonts.ready.then(() => {
+  for (const m of document.querySelectorAll('.marca')) {
+    const svg = m.querySelector('svg'), tag = m.querySelector('span'), n = tag.textContent.length;
+    tag.style.letterSpacing = '0px';
+    const sobra = svg.getBoundingClientRect().width - tag.getBoundingClientRect().width;
+    tag.style.letterSpacing = (sobra / (n - 1)) + 'px';
+    tag.style.marginRight = (-sobra / (n - 1)) + 'px';
+  }
+  return Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => i.onload = i.onerror = r)));
+}).then(() => document.body.dataset.ok = 1);
+</script>
+</body>
+</html>

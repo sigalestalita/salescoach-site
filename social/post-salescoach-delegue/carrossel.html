@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel Sales Coach · premium</title>
+<link rel="stylesheet" href="poppins.css">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Carrossel de 11 cards (1080×1350) que continua o post "Seu time vende. O Sales Coach faz o resto.":
+   cards de foto, de frase e de funcionalidade. As funcionalidades usam as telas reais do app (as mesmas
+   do vídeo de lançamento, capturadas por ../reel-lancamento-sales-sprint/captura-telas.mjs): a janela
+   inteira para dar contexto e o elemento-chave ampliado por cima, para ler no celular.
+   "um produto NEXA" em todos os cards. ?s=1..11 escolhe o card. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body { position: relative; font-family: 'Poppins', sans-serif; color: #fff; -webkit-font-smoothing: antialiased;
+  background: radial-gradient(70% 40% at 50% 112%, rgba(30,103,200,.55), transparent 70%), radial-gradient(40% 22% at 50% 104%, rgba(90,160,255,.28), transparent 70%), #04060A; }
+body.foto { background: #04060A; }
+.mono { font-family: 'JetBrains Mono', monospace; letter-spacing: .2em; text-transform: uppercase; }
+.lima { color: #d4f969; }
+.dim { color: rgba(255,255,255,.55); }
+.card { display: none; position: absolute; inset: 0; }
+.card.on { display: block; }
+
+/* Moldura: marca no topo, seta para deslizar e "um produto NEXA" */
+#bar { position: absolute; left: 80px; top: 64px; display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 500; letter-spacing: -.02em; z-index: 5; }
+#bar i { width: 44px; height: 44px; border-radius: 13px; background: #fff; display: grid; place-items: center; }
+#bar i b { width: 28px; height: 26px; background: #071A34; -webkit-mask: url(img/mark-white.png) center / contain no-repeat; }
+#seta { position: absolute; right: 80px; bottom: 50px; width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.28); display: grid; place-items: center; z-index: 5; }
+#nexa { position: absolute; left: 80px; bottom: 68px; display: flex; align-items: center; gap: 12px; font-size: 20px; color: rgba(255,255,255,.6); z-index: 5; }
+#nexa img { height: 16px; }
+#nexa.topo { left: 0; right: 0; bottom: auto; top: 70px; justify-content: center; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+
+/* Tipografia */
+.olho { font-size: 20px; color: #d4f969; }
+.tit { font-size: 68px; font-weight: 600; line-height: 1.06; letter-spacing: -.035em; }
+.tit .dim { font-weight: 500; }
+.txt { font-size: 30px; line-height: 1.4; color: rgba(255,255,255,.62); letter-spacing: -.01em; }
+.topo { position: absolute; left: 80px; right: 80px; top: 170px; }
+
+/* Telas reais: a janela do app e o destaque ampliado */
+.janela { position: absolute; left: 60px; top: 470px; width: 960px; border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 50px 100px -30px rgba(0,0,0,.85), 0 0 140px -30px rgba(63,140,240,.45); }
+.dest { position: absolute; border-radius: 22px; box-shadow: 0 0 0 1.5px rgba(212,249,105,.55), 0 50px 90px -20px rgba(0,0,0,.85), 0 0 80px -10px rgba(63,140,240,.5); }
+
+/* Fotos */
+.ft { position: absolute; inset: 0; background-size: cover; background-position: 50% 100%; }
+.ft::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,5,8,.75) 0%, rgba(3,5,8,.45) 28%, rgba(3,5,8,0) 55%); }
+.ft.base::after { background: linear-gradient(180deg, rgba(3,5,8,.75) 0%, rgba(3,5,8,.45) 28%, rgba(3,5,8,0) 50%, rgba(3,5,8,0) 72%, rgba(3,5,8,.7) 100%); }
+</style>
+</head>
+<body>
+<div id="bar"><i><b></b></i>Sales Coach</div>
+<div id="seta"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div id="nexa"><span>um produto</span><img src="img/nexa-claro.svg" alt="NEXA"></div>
+
+<!-- Capa (foto) -->
+<section class="card" data-foto data-nexa-topo>
+  <div class="ft" style="background-image:url(fotos/homem.jpg)"></div>
+  <div style="position:absolute;left:0;right:0;top:170px;text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:26px"><span style="width:104px;height:104px;border-radius:30px;background:#fff;display:grid;place-items:center"><b style="width:66px;height:62px;background:#071A34;-webkit-mask:url(img/mark-white.png) center/contain no-repeat"></b></span><span style="font-size:92px;font-weight:500;letter-spacing:-.03em">Sales Coach</span></div>
+    <div style="margin-top:56px;font-size:52px;line-height:1.24;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,0,0,.45)">Seu time vende.<br>O Sales Coach faz o resto.</div>
+  </div>
+</section>
+
+<!-- Frase -->
+<section class="card">
+  <div style="position:absolute;left:80px;right:80px;top:330px">
+    <div class="txt" style="font-size:40px">Seu time fez</div>
+    <div style="font-size:168px;font-weight:600;letter-spacing:-.05em;line-height:1;margin-top:6px">412</div>
+    <div class="txt" style="font-size:40px;margin-top:8px">reuniões este mês.</div>
+    <div style="height:1px;background:rgba(255,255,255,.14);margin:72px 0"></div>
+    <div style="font-size:96px;font-weight:600;letter-spacing:-.04em;line-height:1">Você ouviu <span class="lima">3.</span></div>
+  </div>
+</section>
+
+<!-- Funcionalidades: tela real + destaque -->
+<section class="card" data-tela="c1" data-dest="500,740,520"><div class="topo"><div class="olho mono">Gravação</div><div class="tit" style="margin-top:22px">Grava cada reunião.<br><span class="dim">Sem robô na chamada.</span></div></div></section>
+<section class="card" data-tela="c2" data-dest="520,660,480"><div class="topo"><div class="olho mono">Coach ao vivo</div><div class="tit" style="margin-top:22px">A resposta certa<br><span class="dim">na hora da objeção.</span></div></div></section>
+<section class="card" data-tela="c3" data-dest="380,860,620"><div class="topo"><div class="olho mono">Análise</div><div class="tit" style="margin-top:22px">Nota e diagnóstico<br><span class="dim">de toda reunião.</span></div></div></section>
+<section class="card" data-tela="c4" data-dest="470,640,530"><div class="topo"><div class="olho mono">CRM</div><div class="tit" style="margin-top:22px">O CRM se preenche<br><span class="dim">sozinho.</span></div></div></section>
+
+<!-- Treino (foto + tela real) -->
+<section class="card" data-foto>
+  <div class="ft base" style="background-image:url(fotos/mulher.jpg)"></div>
+  <div class="topo" style="top:180px;text-align:center"><div class="olho mono">Treino</div><div class="tit" style="margin-top:22px;text-shadow:0 2px 30px rgba(0,0,0,.4)">Treine antes do<br>cliente de verdade.</div></div>
+  <img class="dest" src="telas/c5-destaque.png" alt="" style="left:80px;top:1000px;width:520px">
+</section>
+
+<section class="card" data-tela="c6" data-dest="90,880,900"><div class="topo"><div class="olho mono">Argumentos</div><div class="tit" style="margin-top:22px">O argumento certo<br><span class="dim">para cada lead.</span></div></div></section>
+<section class="card" data-tela="c7" data-dest="580,620,440"><div class="topo"><div class="olho mono">Gestão</div><div class="tit" style="margin-top:22px">Pergunte sobre<br><span class="dim">todas as reuniões.</span></div></div></section>
+
+<!-- Frase -->
+<section class="card">
+  <div style="position:absolute;left:80px;right:80px;top:420px">
+    <div style="font-size:124px;font-weight:600;letter-spacing:-.05em;line-height:1.02">Cada reunião<br>vira <span style="background:linear-gradient(transparent 70%, rgba(212,249,105,.9) 70%, rgba(212,249,105,.9) 88%, transparent 88%)">método.</span></div>
+    <div class="mono dim" style="font-size:20px;margin-top:64px;line-height:2">Grava · Sopra · Avalia · Preenche · Treina</div></div>
+</section>
+
+<!-- Preço -->
+<section class="card" data-sem-bar>
+  <div style="position:absolute;left:0;right:0;top:220px;text-align:center">
+    <span style="display:inline-grid;place-items:center;width:120px;height:120px;border-radius:34px;background:#fff;box-shadow:0 0 120px -10px rgba(63,140,240,.6)"><b style="width:76px;height:71px;background:#071A34;-webkit-mask:url(img/mark-white.png) center/contain no-repeat"></b></span>
+    <div style="font-size:64px;font-weight:500;letter-spacing:-.03em;margin-top:30px;line-height:1">Sales Coach</div>
+    <div class="txt" style="margin-top:110px;font-size:34px">a partir de</div>
+    <div style="margin-top:8px;display:inline-flex;align-items:flex-start;gap:10px;line-height:1"><span style="font-size:58px;font-weight:500;margin-top:22px">R$</span><span style="font-size:200px;font-weight:600;letter-spacing:-.05em">89</span><span style="font-size:76px;font-weight:600;margin-top:22px">,90</span></div>
+    <div class="txt" style="font-size:34px;margin-top:6px">por usuário/mês</div>
+    <div style="margin-top:44px;display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:500;padding:14px 30px;border-radius:999px;background:rgba(212,249,105,.12);color:#d4f969;box-shadow:inset 0 0 0 1.5px rgba(212,249,105,.5)">Sem limites de uso</div>
+    <div style="margin-top:64px"><span style="display:inline-block;background:#fff;color:#071A34;font-size:30px;font-weight:600;padding:22px 52px;border-radius:999px">Cadastre-se</span></div></div>
+</section>
+
+<script>
+const n = +(new URLSearchParams(location.search).get('s') || 1), cards = document.querySelectorAll('.card'), c = cards[n - 1];
+c.classList.add('on'); document.body.classList.toggle('foto', c.hasAttribute('data-foto'));
+const id = c.dataset.tela;
+if (id) { const [x, y, w] = c.dataset.dest.split(',').map(Number);
+  c.insertAdjacentHTML('beforeend', `<img class="janela" src="telas/${id}-janela.png" alt=""><img class="dest" src="telas/${id}-destaque.png" alt="" style="left:${x}px;top:${y}px;width:${w}px">`); }
+document.getElementById('bar').style.display = n === 1 || c.hasAttribute('data-sem-bar') ? 'none' : 'flex';   // capa e preço já têm a marca grande
+document.getElementById('seta').style.display = n === cards.length ? 'none' : 'grid';
+document.getElementById('nexa').classList.toggle('topo', c.hasAttribute('data-nexa-topo'));
+if (n === cards.length) Object.assign(document.getElementById('nexa').style, { left: '0', right: '0', justifyContent: 'center' });
+window.ready = Promise.all([document.fonts.ready, ...[...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))]);
+</script>
+</body>
+</html>
