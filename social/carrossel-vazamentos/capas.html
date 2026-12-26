@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NEXA · Carrossel 3 vazamentos</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(../serie-referencias-fabrica/fonts/inter-tight-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 500; src: url(../serie-referencias-fabrica/fonts/inter-tight-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2) format('woff2'); }
+:root { --tinta: #10120e; --lima: #d4f969; --osso: #f3f4ee; --m: 80px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #333; display: flex; flex-wrap: wrap; gap: 30px; padding: 30px; -webkit-font-smoothing: antialiased; }
+.card { position: relative; width: 1080px; height: 1440px; overflow: hidden; flex: none; background: var(--tinta); color: var(--osso); font-family: 'Inter Tight', sans-serif; }
+.foto { position: absolute; inset: 0; width: 100%; height: 100%; }
+.b { position: absolute; left: var(--m); width: 555px; }
+.t { font-weight: 500; letter-spacing: -.042em; line-height: 1.02; }
+.k { font-weight: 500; font-size: 27px; line-height: 1; letter-spacing: -.01em; margin-bottom: 22px; opacity: .62; }
+.fix { border-top: 2px solid var(--lima); padding-top: 26px; }
+.fix .k { color: var(--lima); opacity: 1; margin-bottom: 16px; }
+.p { font-weight: 400; font-size: 37px; line-height: 1.28; text-wrap: pretty; letter-spacing: -.018em; }
+.marca { position: absolute; left: var(--m); top: 72px; }
+.marca svg { display: block; width: 138px; height: auto; }
+.marca svg path { fill: none; stroke: currentColor; stroke-width: 11; stroke-linecap: round; }
+.marca span { display: inline-block; white-space: nowrap; font: 600 9.8px/1 'Inter Tight'; text-transform: uppercase; margin-top: 11.7px; }
+b { font-weight: 600; color: var(--lima); }
+</style>
+</head>
+<body>
+<script>
+var LOGO = '<div class="marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>';
+function card(id, html) { var d = document.createElement('div'); d.className = 'card'; d.id = 'c' + id; d.innerHTML = '<img class="foto" src="img/cano1.png" alt="">' + html + LOGO; document.body.appendChild(d); }
+function vaza(id, n, top, prob, fix) { card(id, '<div class="b" style="' + top + '"><p class="k">Vazamento ' + n + '</p><p class="t" style="font-size:78px">' + prob + '</p><div class="fix" style="margin-top:46px"><p class="k">Conserto NEXA</p><p class="p">' + fix + '</p></div></div>'); }
+card('01', '<div class="b" style="bottom:84px;width:530px"><p class="t" style="font-size:88px">Apostar em IA sem saber como<br>também é vazamento</p><p class="p" style="margin-top:44px">Antes de mais uma ferramenta, conserte estes 3</p></div>');
+card('02', '<div class="b" style="bottom:84px;width:530px"><p class="t" style="font-size:88px">Todo mundo manda usar IA. Ninguém diz por onde</p><p class="p" style="margin-top:44px">Comece por estes 3 vazamentos da sua empresa</p></div>');
+card('03', '<div class="b" style="bottom:84px;width:530px"><p class="t" style="font-size:88px">Você já paga por IA. E a empresa continua vazando</p><p class="p" style="margin-top:44px">3 consertos que a NEXA faz com tecnologia e IA</p></div>');
+document.fonts.ready.then(function () {
+  document.querySelectorAll('.marca').forEach(function (m) {
+    var svg = m.querySelector('svg'), t = m.querySelector('span'), n = t.textContent.length;
+    var s = svg.getBoundingClientRect().width - t.getBoundingClientRect().width;
+    t.style.letterSpacing = (s / (n - 1)) + 'px'; t.style.marginRight = (-s / (n - 1)) + 'px';
+  });
+  return Promise.all([].map.call(document.images, function (i) { return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); }));
+}).then(function () { document.body.dataset.ok = 1; });
+</script>
+</body>
+</html>
