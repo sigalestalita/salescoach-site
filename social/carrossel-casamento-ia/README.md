@@ -2,10 +2,14 @@
 
 7 cards em 1080×1440, versão clara da identidade. A notícia é só o gancho; o assunto é a IA contratada sem trabalho definido.
 
-- `node render.cjs [01 02 ...]` → `out/NN.jpg`. Textos em `cards.html`, legenda em `legenda.md`.
-- A parede do topo de `bolo` e `maos` foi esticada (75 e 85 px) para o objeto descer e não tocar no texto.
-- Cenas geradas por IA (`img/`), todas na mesma mesa: alianças sobre pedidos, bolo com dois processadores, mãos digitando pedidos, mesa vazia.
-  Nenhuma imagem do jogo, da OpenAI ou de outros perfis.
+**Versão final: editorial** (`editorial.html`, `out-editorial/`): fotografia de estúdio em tons de osso, letra fina, lima só no CTA.
+
+- `PAGINA=editorial.html SAIDA=out-editorial node render.cjs [01 02 ...]`. Legenda em `legenda.md`.
+- Cenas geradas por IA em `img/editorial/` (PNG original em 2K): mãos de porcelana e aliança, wafer de silício com alianças, fim de festa,
+  torre de papel, véu preto. O pedestal vazio do card 7 é a foto da torre sem a torre (`tirar-torre.py`, precisa de Pillow e NumPy).
+- `wafer.jpg` e `festa.jpg` têm a parede do topo esticada (150 e 130 px) para o objeto não encostar no texto.
+- Primeira versão (`cards.html`, `out/`, `img/`): descartada, título pesado e mesa de escritório.
+- Nenhuma imagem do jogo, da OpenAI ou de outros perfis.
 - Ao publicar: ativar o rótulo "Conteúdo feito com IA".
 
 ## Fatos conferidos (26/12/2026)

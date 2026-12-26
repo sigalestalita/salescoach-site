@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NEXA · O casamento das IAs (editorial)</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 300; src: url(../serie-referencias-fabrica/fonts/inter-tight-300-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 400; src: url(../serie-referencias-fabrica/fonts/inter-tight-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 500; src: url(../serie-referencias-fabrica/fonts/inter-tight-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2) format('woff2'); }
+:root { --tinta: #10120e; --lima: #d4f969; --osso: #f3f4ee; --m: 84px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #333; display: flex; flex-wrap: wrap; gap: 30px; padding: 30px; -webkit-font-smoothing: antialiased; }
+.card { position: relative; width: 1080px; height: 1440px; overflow: hidden; flex: none; background: #e6e4db; color: var(--tinta); font-family: 'Inter Tight', sans-serif; }
+.card.noite { background: var(--tinta); color: var(--osso); }
+.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t { position: absolute; left: var(--m); right: var(--m); top: 212px; font-weight: 300; font-size: 94px; line-height: 1.03; letter-spacing: -.048em; }
+.t i { font-style: normal; opacity: .58; }
+.p { position: absolute; left: var(--m); font-weight: 400; font-size: 36px; line-height: 1.38; letter-spacing: -.012em; }
+.marca { position: absolute; left: var(--m); top: 84px; }
+.marca svg { display: block; width: 138px; height: auto; }
+.marca svg path { fill: none; stroke: currentColor; stroke-width: 11; stroke-linecap: round; }
+.marca span { display: inline-block; white-space: nowrap; font: 600 9.8px/1 'Inter Tight'; text-transform: uppercase; margin-top: 11.7px; }
+.seta { position: absolute; right: var(--m); top: 88px; width: 84px; }
+
+#c01 .t { font-size: 110px; top: 200px; }
+#c04 .t { font-size: 86px; }
+#c06 .foto { width: 2200px; height: 2933px; max-width: none; }
+#c06 .t, #c07 .t { font-size: 98px; }
+#c06 ol { position: absolute; left: var(--m); right: var(--m); bottom: 84px; list-style: none; }
+#c06 li { padding: 41px 0; border-top: 1.5px solid rgba(16,18,14,.22); font-weight: 400; font-size: 46px; line-height: 1.15; letter-spacing: -.03em; }
+#c06 li:last-child { padding-bottom: 0; }
+#c07 b { font-weight: 500; border-bottom: 5px solid var(--lima); padding-bottom: 1px; }
+</style>
+</head>
+<body>
+<script>
+var LOGO = '<div class="marca"><svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span></div>';
+var SETA = '<svg class="seta" viewBox="0 0 84 20"><path d="M1 10H82M73 1.5l9.500 8.500-9.500 8.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function card(id, foto, html, cls) {
+  var d = document.createElement('div'); d.className = 'card ' + (cls || ''); d.id = 'c' + id;
+  d.innerHTML = (foto ? '<img class="foto" src="img/editorial/' + foto + '.jpg" alt="">' : '') + html + LOGO + (id === '07' ? '' : SETA);
+  document.body.appendChild(d);
+}
+card('01', 'maos', '<p class="t"><i>Colocaram 17 IAs<br>pra trabalhar</i><br>Elas se casaram</p>');
+card('02', 'wafer', '<p class="t"><i>Aconteceu este mês,</i><br>na OpenAI</p><p class="p" style="top:432px;width:800px">A tarefa era melhorar software de chip<br>No meio do caminho, virou festa</p>');
+card('03', 'festa', '<p class="t"><i>Teve poesia, música, jogo e convidados</i><br>Só não era o que<br>tinham pedido</p>');
+card('04', 'torre', '<p class="t" style="right:330px"><i>Na sua empresa não vai ter casamento</i></p><p class="p" style="top:640px;width:480px">Vai ter a ferramenta que todo mundo testou e ninguém usa<br><br>Vai ter texto bonito feito com IA e pedido ainda digitado na mão</p>');
+card('05', 'veu', '<p class="t" style="top:auto;bottom:84px;font-size:116px"><i>IA sem trabalho definido</i><br>vira só mais uma mensalidade</p>', 'noite');
+card('06', 'vazio', '<p class="t"><i>Na NEXA, a conversa não começa pela IA</i><br>Começa aqui</p><ol><li>Que trabalho vai sair da mesa do time?</li><li>Onde a IA pode mexer e onde não pode?</li><li>Quem confere?</li><li>Como a gente sabe que funcionou?</li></ol>');
+card('07', 'vazio', '<p class="t">Qual trabalho já devia ter saído da mesa<br>do seu time?</p><p class="p" style="top:556px;width:760px;font-size:40px">Comenta <b>diagnóstico</b> ou nos manda uma mensagem que a gente começa</p>');
+document.fonts.ready.then(function () {
+  document.querySelectorAll('.marca').forEach(function (m) {
+    var svg = m.querySelector('svg'), t = m.querySelector('span'), n = t.textContent.length;
+    var s = svg.getBoundingClientRect().width - t.getBoundingClientRect().width;
+    t.style.letterSpacing = (s / (n - 1)) + 'px'; t.style.marginRight = (-s / (n - 1)) + 'px';
+  });
+  return Promise.all([].map.call(document.images, function (i) { return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); }));
+}).then(function () { document.body.dataset.ok = 1; });
+</script>
+</body>
+</html>

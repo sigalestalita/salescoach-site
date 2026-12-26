@@ -149,7 +149,7 @@ add(dict(id='talita-nao-prometo', titulo='Talita no front: não prometo resolver
          legenda=_sec('post-talita-cenas/legenda.md', '# Legenda com CTA · Não prometo resolver o mundo com IA'), serie='Fábrica de soluções',
          nota='Cena gerada por IA com o rosto e a mão reais da Talita: ative o rótulo "Conteúdo feito com IA" ao publicar. CTA pede comentário "diagnóstico" ou mensagem: responder no direct no mesmo dia.'))
 add(dict(id='casamento-ia', titulo='Carrossel: colocaram 17 IAs pra trabalhar, elas se casaram', produto='nexa', editoria='Comercial', formato='Carrossel',
-         pasta=S + 'carrossel-casamento-ia', telas=[S + 'carrossel-casamento-ia/out/0*.jpg'], medida='4:5 · 7 telas',
+         pasta=S + 'carrossel-casamento-ia', telas=[S + 'carrossel-casamento-ia/out-editorial/0*.jpg'], medida='4:5 · 7 telas',
          legenda=_arq('carrossel-casamento-ia/legenda.md'), serie='Fábrica de soluções',
          nota='Cenas geradas por IA: ative o rótulo "Conteúdo feito com IA" ao publicar. Gancho de notícia de dez/2026, fontes no README. CTA pede comentário "diagnóstico" ou mensagem: responder no direct no mesmo dia.'))
 add(dict(id='historias-fabrica', titulo='Carrossel história: a Carla e a planilha de segunda', produto='nexa', editoria='Conteúdo', formato='Carrossel',
