@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Papéis dos remendos</title><style>
+@font-face{font-family:IT;font-weight:400;src:url(../serie-referencias-fabrica/fonts/inter-tight-400-latin.woff2)}
+@font-face{font-family:IT;font-weight:600;src:url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2)}
+@font-face{font-family:MO;src:url(../serie-referencias-fabrica/fonts/JetBrainsMono-Medium.ttf)}
+@font-face{font-family:CV;src:url(../serie-referencias-fabrica/fonts/caveat-600-latin.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#fff;color:#20221e}
+.f{width:2400px;height:1200px;overflow:hidden;position:relative;background:#f1eee4}
+.r{display:flex}.r>*{flex:none}
+.pd{width:800px;height:1200px;padding:46px 60px;border-right:3px dashed #a9a69a;font:400 40px/1.5 MO}
+.pd h2{font:600 74px/1 IT;letter-spacing:-.03em;margin-bottom:22px}.pd hr{border:0;border-top:3px solid #20221e;margin:20px 0}
+.pd em{font:64px/1 CV;font-style:normal;color:#26407a}
+table{border-collapse:collapse;font:400 38px/1 IT;width:2400px}td,th{border:2px solid #b9b7ac;height:80px;padding:0 20px;text-align:left;white-space:nowrap}
+th{background:#dcdacd;font-weight:600}.er{color:#a5281b;font-weight:600}.am{background:#efe2a6}
+.nt{width:800px;height:1200px;padding:50px 60px;font:92px/1.12 CV;color:#22304f;background:repeating-linear-gradient(#f1eee4 0 97px,#c5cbd3 97px 100px);border-right:3px solid #cfccc0}
+.nt s{text-decoration-thickness:7px;opacity:.75}
+</style></head><body>
+<div class="f" id="pedido"><div class="r">PED1PED2PED3</div></div>
+<div class="f" id="planilha">TAB</div>
+<div class="f" id="recado"><div class="r">REC</div></div>
+<script>
+function P(n,l,o,q){return '<div class="pd"><h2>Serviço '+n+'</h2>combinado no contrato<hr>'+l.join('<br>')+'<hr><em>'+o+'</em><hr><em>'+q+'</em><hr>valor: o mesmo<br>conferido: ( ) sim ( ) não<hr>nota: já emitida<br>extra: fora da nota<hr><em>falar com o cliente</em></div>'}
+document.querySelector('#pedido .r').innerHTML=P(217,['pintura da sala','2 demãos','material incluso'],'+ pintou o corredor','cobrar depois!')+P(218,['troca de 4 lâmpadas','revisão do quadro','1 visita'],'+ 2 visitas extras','cobrar depois!')+P(219,['instalação 3 splits','suporte e dreno','teste final'],'+ 6 m de tubulação','ver se cobra');
+var h=['Produto','Custo antes','Custo hoje','Meu preço'],L=[['Tinta 18 L','212,00','259,00','289,00'],['Cabo 10 m','38,00','47,50','52,00'],['Broca aço','9,80','12,40','13,90'],['Tomada dupla','11,00','14,20','15,50'],['Disjuntor','16,50','21,00','22,90'],['Fita crepe','4,10','5,60','5,90'],['Rolo 23 cm','13,20','16,80','18,00'],['Bucha 8','6,00','7,90','8,50'],['Silicone','14,00','18,60','19,90'],['Lixa 120','1,10','1,60','1,70'],['Massa 5 kg','27,00','34,00','36,00']];
+document.querySelector('#planilha').innerHTML='<div style="font:600 58px/108px IT;padding-left:20px;letter-spacing:-.02em;display:flex;justify-content:space-between;padding-right:560px"><span>Tabela de preços 2024</span><span>Tabela de preços 2024</span></div><table><tr>'+h.concat(h).map(function(x){return '<th>'+x}).join('')+'</tr>'+L.map(function(r,i){var q=L[(i+4)%L.length];return '<tr>'+r.concat(q).map(function(c,j){return '<td class="'+(j%4==2?'er':j%4==3?'am':'')+'">'+c}).join('')}).join('')+'</table>';
+var N=[['Mercado Sul','última compra:','<s>março</s> maio','ver o que houve','ligar um dia'],['Oficina Reis','comprava todo mês','sumiu em junho','<s>ligar</s>','depois eu vejo'],['Padaria Sol','não pediu mais','<s>mandar oi</s>','foi pro concorrente?','perguntar']];
+document.querySelector('#recado .r').innerHTML=N.map(function(n){return '<div class="nt">'+n.join('<br>')+'<br>'+n.join('<br>')+'</div>'}).join('');
+document.fonts.ready.then(function(){document.body.dataset.ok=1});
+</script></body></html>

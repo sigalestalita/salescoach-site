@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>NEXA · Carrossel Implementar IA (colagem)</title>
+<style>
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(../serie-referencias-fabrica/fonts/inter-tight-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 600; src: url(../serie-referencias-fabrica/fonts/inter-tight-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-024F; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #333; display: flex; flex-wrap: wrap; gap: 30px; padding: 30px; }
+.card { position: relative; width: 1080px; height: 1440px; overflow: hidden; flex: none; }
+.card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.marca { position: absolute; left: 80px; bottom: 76px; color: #10120e; }
+.marca svg { display: block; width: 150px; height: auto; }
+.marca svg path { fill: none; stroke: currentColor; stroke-width: 12; stroke-linecap: round; }
+.marca span { display: inline-block; white-space: nowrap; font: 600 10.65px/1 'Inter Tight'; text-transform: uppercase; margin-top: 12.75px; }
+</style></head><body>
+<script>
+var LOGO = '<svg viewBox="0 0 800 150"><path d="M8 139V12L175 139V12M200 12H366M200 12V139H366M200 75H366M390 12L558 139M558 12L390 139M580 139L685 12L792 139M618 95H755"/></svg><span>Fábrica de soluções</span>';
+['01','02','03','04','05','06'].forEach(function (id) {
+  var d = document.createElement('div'); d.className = 'card'; d.id = 'c' + id;
+  d.innerHTML = '<img src="colagem/g' + (+id) + '.png" alt=""><div class="marca">' + LOGO + '</div>'; document.body.appendChild(d);
+});
+document.fonts.ready.then(function () {
+  document.querySelectorAll('.marca').forEach(function (m) {
+    var svg = m.querySelector('svg'), t = m.querySelector('span'), n = t.textContent.length;
+    var s = svg.getBoundingClientRect().width - t.getBoundingClientRect().width;
+    t.style.letterSpacing = (s / (n - 1)) + 'px'; t.style.marginRight = (-s / (n - 1)) + 'px';
+  });
+  return Promise.all([].map.call(document.images, function (i) { return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); }));
+}).then(function () { document.body.dataset.ok = 1; });
+</script></body></html>
