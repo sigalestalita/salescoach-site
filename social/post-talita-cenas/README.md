@@ -47,7 +47,7 @@ Tom pedido em 23/12: menos voltado a venda, mais conversa com o empresário e do
 
 Post final com CTA de diagnóstico (fundo de concreto, escolhido pela Talita): `out/cta-mao.jpg` (manuscrito, abaixo do sorriso) e `out/cta-rodape.jpg` = `out/final-diagnostico.jpg`, escolhido (rodapé alinhado ao logo no topo e na base, frase da Talita: "Comenta diagnóstico ou nos manda uma mensagem que a gente começa").
 
-Contorno da testa: a Talita achou pesado demais em 29/12. `testa.py` suaviza a passagem da testa para o cabelo e abre o preto do cabelo; o rosto não muda. Gera `img/cena-testa.jpg` e `img/cabelo-testa.png`, usadas em `cta-rodape`.
+Contorno da testa: a Talita achou pesado demais em 29/12. `testa.py` tira o resto da sombra de persiana da foto original (ela viu como mancha), suaviza a passagem para o cabelo e abre um pouco o preto; das sobrancelhas para baixo nada muda. Gera `img/cena-testa.jpg` e `img/cabelo-testa.png`, usadas em `cta-rodape`.
 
 Fundos do post final: `out/cena-reboco.jpg` (parede de reboco, luz de janela suave) e `out/cena-concreto.jpg` (concreto mais escuro). A cena inteira é refeita na mesma luz e o rosto e a mão voltam pixel a pixel de `img/rotina.jpg`. Reprovado pela Talita ("ficou bem artificial"): sombra de janela ou folhas e textura desenhadas por cálculo atrás da foto.
 
